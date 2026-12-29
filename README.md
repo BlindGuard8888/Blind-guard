@@ -1,5 +1,7 @@
 # BlindGuard — Confidential Approval Firewall
 
+> **$40 passes, $900 is blocked at $0 — and nobody can see the limit.**
+
 **▶ Live demo (one click, REAL transactions, no wallet, no coins): https://blindguard8888.github.io/Blind-guard/**
 · [Video demo](evidence/blindguard-v12-web-live-demo.mp4)
 · [HackQuest — BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon)

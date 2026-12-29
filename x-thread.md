@@ -4,7 +4,7 @@ Fill the [CẦN NGƯỜI DÙNG CUNG CẤP: ...] fields before posting (demo/GitH
 
 ---
 
-1/ 24 Dec 2026: ButterSwap router exploit reportedly drained ~$3.2M via standing unlimited approvals; victims signed nothing new. Source: https://x.com/ButterNetworkio/status/2136063113070047456
+1/ BlindGuard 🛡️ $40 passes, $900 is blocked at $0 — and nobody can see the limit. Encrypted spending policy on @zama FHE, BSC testnet. Try it, no wallet: https://blindguard8888.github.io/Blind-guard/ #ZamaDeveloperProgram
 
 2/ A public limited approval bounds loss, but its threshold is readable — attackers drain right up to it. BlindGuard 🛡️ is a confidential approval firewall on @zama FHE for @BNBCHAIN Privacy Hackathon. #ZamaDeveloperProgram
 
@@ -20,6 +20,6 @@ Fill the [CẦN NGƯỜI DÙNG CUNG CẤP: ...] fields before posting (demo/GitH
 
 8/ Proof: v12 live BSC testnet 0x107f59483Dd816CFa36797527704c74c22373F61 · 202 contract + 96 frontend tests · Sourcify exact_match + BscScan verified (vault, factory, router, multisig).
 
-9/ Video: [CẦN NGƯỜI DÙNG CUNG CẤP: video URL] · Demo: [CẦN NGƯỜI DÙNG CUNG CẤP: demo URL] · Code: [CẦN NGƯỜI DÙNG CUNG CẤP: GitHub URL]
+9/ Video: [CẦN NGƯỜI DÙNG CUNG CẤP: video URL] · Demo: https://blindguard8888.github.io/Blind-guard/ · Code: https://github.com/BlindGuard8888/Blind-guard
 
 10/ BlindGuard protects vault funds only; old approvals elsewhere still need revoking. Approvals you can't read. Limits attackers can't read at rest — probing gets only a binary pass/fail oracle. 🛡️ @zama @BNBCHAIN #ZamaDeveloperProgram
