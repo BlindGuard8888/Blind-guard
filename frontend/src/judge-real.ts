@@ -122,14 +122,14 @@ async function runReal() {
   running = true;
   const btn = $('judgeRealBtn') as HTMLButtonElement;
   btn.disabled = true;
-  btn.textContent = '⏳ Running REAL lifecycle on BSC testnet…';
+  btn.textContent = 'Running REAL lifecycle on BSC testnet…';
   $('judgeLog').innerHTML = '';
   const t0 = Date.now();
   try {
     const owner = privateKeyToAccount(generatePrivateKey());
     const spender = privateKeyToAccount(generatePrivateKey());
     const auditor = privateKeyToAccount(generatePrivateKey());
-    log(`▶ <b>REAL run started.</b> Throwaway wallets created in your browser — owner ${addrLink(owner.address)}, ` +
+    log(`<b>REAL run started.</b> Throwaway wallets created in your browser — owner ${addrLink(owner.address)}, ` +
       `spender/router ${addrLink(spender.address)}. No wallet extension, no coins, no signup.`);
     // Sponsor gas (capped testnet-only faucet wallet).
     const sponsor = privateKeyToAccount(sponsorKey());
@@ -144,14 +144,14 @@ async function runReal() {
     ] as const) {
       const h = await sw.sendTransaction({ to, value: parseEther(amt) });
       await pub.waitForTransactionReceipt({ hash: h });
-      log(`⛽ Sponsor paid ${amt} tBNB gas to ${label} — ${txLink(h)}`);
+      log(`Sponsor paid ${amt} tBNB gas to ${label} — ${txLink(h)}`);
     }
     const ow = walletOf(owner);
     const send = async (wc: any, account: Account, label: string, req: any) => {
       const hash = await wc.writeContract({ ...req, account, chain });
       const r = await pub.waitForTransactionReceipt({ hash });
       if (r.status !== 'success') throw new Error(`${label} reverted: ${hash}`);
-      log(`✅ <b>${label}</b> — gas ${r.gasUsed}, ${r.logs.length} logs · ${txLink(hash)}`, 'good');
+      log(`<b>${label}</b> — gas ${r.gasUsed}, ${r.logs.length} logs · ${txLink(hash)}`, 'good');
       return { hash, receipt: r };
     };
     // 1. Create vault
@@ -165,7 +165,7 @@ async function runReal() {
     }) as readonly string[];
     const vault = pickLatestVault(page) as Address;
     if (!vault) throw new Error('Factory lists no vault for the throwaway owner.');
-    log(`🏭 Your vault: ${addrLink(vault)} (you are the owner; shared vault untouched)`);
+    log(`Your vault: ${addrLink(vault)} (you are the owner; shared vault untouched)`);
     // 2. Encrypted policy before funds
     const sdk = sdkFor(owner);
     const encrypt = (values: bigint[], user: Address, s: any = sdk) =>
@@ -173,7 +173,7 @@ async function runReal() {
         values: values.map((value) => ({ value, type: 'euint64' as const })),
         contractAddress: vault, userAddress: user,
       });
-    log('🔐 Encrypting policy with Zama FHE in your browser (first call loads keys/WASM)…');
+    log('Encrypting policy with Zama FHE in your browser (first call loads keys/WASM)…');
     const gc = await encrypt([dollarsToBase(200n)], owner.address);
     await send(ow, owner, 'Set encrypted global cap $200', {
       address: vault, abi: blindGuardAbi, functionName: 'setGlobalCap',
@@ -228,7 +228,7 @@ async function runReal() {
         encryptedValue: encryptedValue as any, contractAddress: vault,
       })));
     const moved = BigInt(values[lastTransferred as any] ?? 0);
-    log(`👤 <b>Owner decrypts:</b> cap $50/tx · $120/day · spent $${Number(BigInt(values[spent as any] ?? 0)) / 1e6} · ` +
+    log(`<b>Owner decrypts:</b> cap $50/tx · $120/day · spent $${Number(BigInt(values[spent as any] ?? 0)) / 1e6} · ` +
       `last attempt ($900 drain): ${values[lastResult as any] ? 'passed' : '<b>blocked, moved $' + (Number(moved) / 1e6) + '</b>'}. ` +
       `Pass receipt ${legit.receipt.logs.length} logs vs block ${drain.receipt.logs.length} logs — same generic Activity event, no amount or limit revealed. ` +
       `<b>0 policy numbers publicly decrypted.</b>`, 'good');
@@ -246,14 +246,14 @@ async function runReal() {
       address: vault, abi: blindGuardAbi, functionName: 'enableTimelock', args: [3600n],
     });
     const secs = Math.round((Date.now() - t0) / 1000);
-    log(`🏁 <b>Done in ${secs}s.</b> You just ran a full BlindGuard lifecycle with real transactions — ` +
+    log(`<b>Done in ${secs}s.</b> You just ran a full BlindGuard lifecycle with real transactions — ` +
       `vault ${addrLink(vault)}. Switch Owner / Attacker / Auditor views above to see who can decrypt what. ` +
       `Sponsor ${addrLink(SPONSOR)} holds capped valueless tBNB only.`, 'good');
-    btn.textContent = '▶ Run it again — real transactions, no wallet';
+    btn.textContent = 'Run it again — real transactions, no wallet';
   } catch (e: any) {
-    log(`⛔ Real run stopped: ${e?.shortMessage ?? e?.message ?? String(e)} ` +
+    log(`Real run stopped: ${e?.shortMessage ?? e?.message ?? String(e)} ` +
       '— nothing of yours was used. Try again, or verify the recorded lifecycle below.', 'bad');
-    btn.textContent = '▶ Run REAL lifecycle — no wallet, no coins';
+    btn.textContent = 'Run REAL lifecycle — no wallet, no coins';
   } finally {
     btn.disabled = false;
     running = false;

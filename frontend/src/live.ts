@@ -302,7 +302,7 @@ async function verifyStoredVault(): Promise<void> {
     guard = BLINDGUARD_ADDRESS as Address;
     try { window.localStorage.removeItem(MY_VAULT_STORAGE_KEY); } catch { /* ignore */ }
     renderGuardInfo();
-    out(`⚠️ Stored vault ${bad} FAILED onchain re-verification ` +
+    out(`Stored vault ${bad} FAILED onchain re-verification ` +
       `(${errText(e)}). Record discarded; active ` +
       `vault is the shared inspect-only vault. Create your own vault in Step 2.`);
     logLive(`Stored vault discarded after failed re-verification: ${bad}`);
@@ -339,13 +339,13 @@ function applyFactoryButtonState() {
 function renderGuardInfo() {
   const { source } = selectActiveVault(myVault, BLINDGUARD_ADDRESS, preferMine);
   $('liveModeBadge').textContent = isLiveConfigured
-    ? `🟢 LIVE MODE — BlindGuard ${guard} (${source === 'mine' ? 'your vault' : 'shared inspect-only vault — create your own in Step 2'}) on BSC testnet (ERC-7984 cUSDCMock settlement)`
-    : '🟡 DEMO MODE — local simulation. Live mode activates after BSC-testnet deployment (VITE_BLINDGUARD_ADDRESS).';
+    ? `LIVE MODE — BlindGuard ${guard} (${source === 'mine' ? 'your vault' : 'shared inspect-only vault — create your own in Step 2'}) on BSC testnet (ERC-7984 cUSDCMock settlement)`
+    : 'DEMO MODE — local simulation. Live mode activates after BSC-testnet deployment (VITE_BLINDGUARD_ADDRESS).';
   if (!isLiveConfigured) return;
   $('contractAddr').replaceChildren(explorerLink(guard));
   $('vaultSource').textContent = source === 'mine'
-    ? `🏭 YOUR vault (owner ${myVault!.owner}) — Steps 3–7 act on it${myVaultVerified ? '' : ' (re-verifying onchain…)'}`
-    : '⚠️ shared v12 vault — multisig-owned + timelocked (3600s), INSPECT-ONLY. ' +
+    ? `YOUR vault (owner ${myVault!.owner}) — Steps 3–7 act on it${myVaultVerified ? '' : ' (re-verifying onchain…)'}`
+    : 'Shared v12 vault — multisig-owned + timelocked (3600s), INSPECT-ONLY. ' +
       'Owner actions/shielding are blocked here; creating your own vault (Step 2) is REQUIRED to use BlindGuard.';
   const sourcify = document.createElement('a');
   sourcify.href = sourcifyUrl(getAddress(guard));
@@ -374,7 +374,7 @@ export function initLive() {
     $('factoryAddr').replaceChildren(explorerLink(FACTORY_ADDRESS));
   } else {
     $('factoryAddr').textContent = factoryConfig.error
-      ? '⚠️ misconfigured (see below)'
+      ? 'misconfigured (see below)'
       : 'not configured — VITE_FACTORY_ADDRESS unset';
     const help = $('factoryHelp');
     help.textContent = factoryConfig.error ?? FACTORY_NOT_CONFIGURED_HELP;
@@ -440,7 +440,7 @@ export function initLive() {
       guard = myVault.vault as Address;
       renderGuardInfo();
       void refreshChainPanel();
-      out(`🏭 Your BlindGuard vault is live: ${guard}\nYou are the owner. Continue with Step 3 (set policy) — every live step now acts on YOUR vault.`);
+      out(`Your BlindGuard vault is live: ${guard}\nYou are the owner. Continue with Step 3 (set policy) — every live step now acts on YOUR vault.`);
       logLive(`My BlindGuard deployed: ${guard} (factory ${factory}, tx ${hash})`);
     } catch (e: any) { out(`Deploy my BlindGuard failed: ${errText(e)}`); }
   });
@@ -637,7 +637,7 @@ export function initLive() {
         `Vault balance: ${fmt(BigInt(values[balance as any] ?? 0))}\n` +
         `Per-tx cap: ${fmt(BigInt(values[capTx as any] ?? 0))} · Period cap: ${fmt(BigInt(values[capPeriod as any] ?? 0))}\n` +
         `Spent: ${fmt(BigInt(values[spent as any] ?? 0))}\n` +
-        `Last attempt: ${values[lastResult as any] ? '✅ passed' : '⛔ blocked'} · moved ${fmt(BigInt(values[lastTransferred as any] ?? 0))}\n` +
+        `Last attempt: ${values[lastResult as any] ? 'passed' : 'blocked'} · moved ${fmt(BigInt(values[lastTransferred as any] ?? 0))}\n` +
         `Your cUSDCMock balance: ${fmt(ownBalance)}`,
       );
     } catch (e: any) { out(`Decrypt failed: ${errText(e)}`); }
@@ -742,7 +742,7 @@ export function initLive() {
         [capTx, capPeriod, spent].map((encryptedValue) => ({ encryptedValue: encryptedValue as any, contractAddress: guard })),
       );
       out(
-        `👁️ Auditor read-only view (caps/spent only — vault balance NOT shared)\n` +
+        `Auditor read-only view (caps/spent only — vault balance NOT shared)\n` +
         `Per-tx cap: ${fmt(BigInt(values[capTx as any] ?? 0))} · Period cap: ${fmt(BigInt(values[capPeriod as any] ?? 0))}\n` +
         `Spent: ${fmt(BigInt(values[spent as any] ?? 0))}\n(no fund-movement rights, no balance access)`,
       );

@@ -25,13 +25,13 @@ function attackerLog(msg: string) {
   attackerLogEl.prepend(li);
 }
 function render() {
-  const enc = '🔒 encrypted';
+  const enc = 'Encrypted';
   $('balance').textContent = state.decrypted ? `$${state.balance.toFixed(2)}` : enc;
   $('capTx').textContent = state.decrypted ? `$${state.capTx}` : enc;
   $('capPeriod').textContent = state.decrypted ? `$${state.capPeriod}` : enc;
   $('spent').textContent = state.decrypted ? `$${state.spent.toFixed(2)}` : enc;
-  $('status').textContent = state.frozen ? '🧊 FROZEN by owner' : '🟢 active';
-  $('auditorStatus').textContent = state.auditor ? '👁️ read-only · expires in 7 days · cannot move funds' : '🚫 none';
+  $('status').textContent = state.frozen ? 'FROZEN by owner' : 'Active';
+  $('auditorStatus').textContent = state.auditor ? 'Read-only · expires in 7 days · cannot move funds' : 'None';
   $('auditorView').textContent = state.auditor
     ? `auditor sees (read-only): capPerTx $${state.capTx} · capPeriod $${state.capPeriod} · spent $${state.spent.toFixed(2)} · balance NOT shared (includeBalance=false)`
     : 'auditor sees: nothing (no grant)';
@@ -40,11 +40,11 @@ function attempt(amount: number, who: string) {
   // Identical public event for pass and block — attacker view only.
   attackerLog(demoAttackerEvent(who));
   const result = attemptDemoSpend(state, amount);
-  if (!result.ok && result.blockedBy === 'frozen') return log('⛔ BLOCKED — policy frozen', 'bad');
+  if (!result.ok && result.blockedBy === 'frozen') return log('BLOCKED — policy frozen', 'bad');
   if (result.ok) {
-    log(`✅ $${amount} spend executed (amount was encrypted onchain)`, 'good');
+    log(`PASS — $${amount} spend executed (amount was encrypted onchain)`, 'good');
   } else {
-    log(`⛔ BLOCKED — attacker learns only "no", not which limit or how close`, 'bad');
+    log(`BLOCKED — attacker learns only "no", not which limit or how close`, 'bad');
   }
   render();
 }
@@ -55,16 +55,16 @@ $('slowBtn').onclick = () => attempt(50, 'router (probing)');
 $('strangerBtn').onclick = () => {
   // Frozen/expired settle zero with generic Activity event; only NoPolicy reverts.
   attackerLog('tx reverted (NoPolicy) — whitelist state is public by design');
-  log('⛔ REVERT NoPolicy — spender not whitelisted', 'bad');
+  log('REVERT NoPolicy — spender not whitelisted', 'bad');
 };
 $('decryptBtn').onclick = () => {
   state.decrypted = !state.decrypted;
-  log(state.decrypted ? '🔓 Owner decrypted own policy (ACL: owner only)' : '🔒 Policy hidden again');
+  log(state.decrypted ? 'Owner decrypted own policy (ACL: owner only)' : 'Policy hidden again');
   render();
 };
 $('freezeBtn').onclick = () => {
   state.frozen = !state.frozen;
-  log(state.frozen ? '🧊 Owner panic-froze the router — instant, no approval to chase' : '🟢 Router unfrozen');
+  log(state.frozen ? 'Owner panic-froze the router — instant, no approval to chase' : 'Router unfrozen');
   render();
 };
 $('resetBtn').onclick = () => {
@@ -91,12 +91,12 @@ render();
 
 $('grantAuditorBtn').onclick = () => {
   state.auditor = true;
-  log('👁️ Owner granted auditor READ-ONLY disclosure (caps/spent only, no balance, 7d expiry, no fund movement)');
+  log('Owner granted auditor READ-ONLY disclosure (caps/spent only, no balance, 7d expiry, no fund movement)');
   render();
 };
 $('revokeAuditorBtn').onclick = () => {
   state.auditor = false;
-  log('🚫 Auditor revoked — future handles stop being shared (already-granted handles cannot be un-granted onchain)');
+  log('Auditor revoked — future handles stop being shared (already-granted handles cannot be un-granted onchain)');
   render();
 };
 

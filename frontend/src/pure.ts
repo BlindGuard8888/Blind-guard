@@ -231,7 +231,7 @@ export function isAddressOverride(address: unknown): boolean {
 export function addressOverrideWarning(address: unknown): string | null {
   if (!isAddressOverride(address)) return null;
   return (
-    `⚠️ OVERRIDE: VITE_BLINDGUARD_ADDRESS points at ${address}, NOT the ` +
+    `OVERRIDE: VITE_BLINDGUARD_ADDRESS points at ${address}, NOT the ` +
     `shipped BlindGuard v12 (${DEFAULT_BLINDGUARD_ADDRESS}). Every write is ` +
     `blocked unless that contract's token() is the expected cUSDCMock ` +
     `(${CUSDC_MOCK}). Unset the env var to use v12.`

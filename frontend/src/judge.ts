@@ -110,7 +110,7 @@ async function verifyDeployment() {
     token.toLowerCase() === EXPECTED_TOKEN.toLowerCase() &&
     owner.toLowerCase() === EXPECTED_OWNER.toLowerCase();
   judgeLog(
-    `${ok ? '✅' : '⛔'} Live RPC check: chain ${chainId} · shared v12 vault ` +
+    `${ok ? 'PASS' : 'FAIL'} — Live RPC check: chain ${chainId} · shared v12 vault ` +
       `<a href="${EXPLORER}/address/${SHARED_VAULT}" target="_blank" rel="noopener">${SHARED_VAULT}</a> ` +
       `code ${(code.length - 2) / 2} bytes · token() ${token} · owner() ${owner} (multisig 2-of-3)`,
     ok ? 'good' : 'bad',
@@ -123,7 +123,7 @@ async function verifyStep(step: (typeof STEPS)[number]) {
   if (!r) throw new Error(`receipt not found for ${step.hash}`);
   const ok = r.status === '0x1';
   judgeLog(
-    `${ok ? '✅' : '⛔'} <b>${step.title}</b> — block ${parseInt(r.blockNumber, 16)}, ` +
+    `${ok ? 'PASS' : 'FAIL'} — <b>${step.title}</b> — block ${parseInt(r.blockNumber, 16)}, ` +
       `gas ${parseInt(r.gasUsed, 16)}, ${r.logs.length} logs · ` +
       `<a href="${EXPLORER}/tx/${step.hash}" target="_blank" rel="noopener">open on BscScan</a><br>${step.note}`,
     ok ? 'good' : 'bad',
@@ -137,10 +137,10 @@ async function runJudgeDemo() {
   running = true;
   const btn = $('judgeRunBtn') as HTMLButtonElement;
   btn.disabled = true;
-  btn.textContent = '⏳ Verifying live on BSC testnet…';
+  btn.textContent = 'Verifying live on BSC testnet…';
   $('judgeLog').innerHTML = '';
   try {
-    judgeLog('▶ Judge mode started. No wallet connected, no coins needed, no signature requested. Every check below is fetched live from BSC testnet RPC now.');
+    judgeLog('Judge mode started. No wallet connected, no coins needed, no signature requested. Every check below is fetched live from BSC testnet RPC now.');
     await verifyDeployment();
     const results: Record<string, { ok: boolean; logs: number }> = {};
     for (const step of STEPS) {
@@ -149,15 +149,15 @@ async function runJudgeDemo() {
     }
     const sameShape = results.legit.logs === results.drain.logs;
     judgeLog(
-      `🏁 Done. Passing $40 and blocked $900 receipts both carry ${results.legit.logs} logs ` +
+      `Done. Passing $40 and blocked $900 receipts both carry ${results.legit.logs} logs ` +
         `(identical shape: ${sameShape ? 'yes' : 'no'}). 0 policy numbers were publicly decrypted. ` +
         `Want to send your own transactions? Use the LIVE panel below with a BSC testnet wallet.`,
       'good',
     );
-    btn.textContent = '▶ Run judge demo again — no wallet, no coins';
+    btn.textContent = 'Run judge demo again — no wallet, no coins';
   } catch (e: any) {
-    judgeLog(`⛔ Judge check failed: ${e?.message ?? String(e)}. Public RPC may be busy — click again, or open any BscScan link in the evidence below.`, 'bad');
-    btn.textContent = '▶ Run judge demo — no wallet, no coins';
+    judgeLog(`Judge check failed: check failed: ${e?.message ?? String(e)}. Public RPC may be busy — click again, or open any BscScan link in the evidence below.`, 'bad');
+    btn.textContent = 'Run judge demo — no wallet, no coins';
   } finally {
     btn.disabled = false;
     running = false;

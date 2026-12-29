@@ -46,7 +46,7 @@ export const isLiveConfigured = isLiveConfiguredFor(BLINDGUARD_ADDRESS);
 export const isOverridden =
   BLINDGUARD_ADDRESS.toLowerCase() !== DEFAULT_BLINDGUARD_V12_ADDRESS.toLowerCase();
 export const overrideWarning = isOverridden
-  ? `⚠️ OVERRIDE: VITE_BLINDGUARD_ADDRESS points at ${BLINDGUARD_ADDRESS}, NOT the ` +
+  ? `OVERRIDE: VITE_BLINDGUARD_ADDRESS points at ${BLINDGUARD_ADDRESS}, NOT the ` +
     `shipped BlindGuard v12 (${DEFAULT_BLINDGUARD_V12_ADDRESS}). Every write is ` +
     `blocked unless that contract's token() is the expected cUSDCMock. ` +
     `Unset the env var to use v12.`
