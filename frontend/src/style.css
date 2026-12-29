@@ -24,3 +24,8 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:none}
 #judgeRunBtn{font-size:16px;padding:13px 18px}
 #judgeLog{max-height:none}
 #judgeLog a{color:#f0b90b}
+.links{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.links a{color:#f0b90b;font-weight:700;text-decoration:none}
+.links a:hover{text-decoration:underline}
+#judgeRealBtn{font-size:17px;padding:14px 20px}
+details.card summary{cursor:pointer;color:#9aa3b8}

@@ -11,19 +11,29 @@
   <div class="logo">🛡️ BlindGuard</div>
   <div class="tag">Approvals you can't read. Limits attackers can't read.</div>
   <div class="badge" id="liveModeBadge">Zama FHE · BNB Smart Chain Testnet · ERC-7984 cUSDCMock settlement</div>
+  <nav class="links">
+    <a href="https://blindguard8888.github.io/Blind-guard/">▶ Live demo</a>
+    <a href="https://github.com/BlindGuard8888/Blind-guard">GitHub</a>
+    <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">▶ Video demo (1:59)</a>
+    <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">HackQuest — BNB Privacy Hackathon</a>
+    <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">Vault on BscScan</a>
+    <a href="https://sourcify.dev/#/lookup/0x107f59483Dd816CFa36797527704c74c22373F61">Sourcify exact_match</a>
+  </nav>
 </header>
 
 <main>
   <section class="card judge">
-    <h2>▶ JUDGE MODE — no wallet, no coins, under 1 minute</h2>
-    <p class="muted">One click replays a real BlindGuard v12 lifecycle and <b>re-verifies every step live
-    against BSC testnet (chain 97) public RPC in your browser</b>: deployment, legit $40 spend,
-    $900 drain blocked at $0, panic freeze, auditor grant, timelock. No wallet is connected,
-    no signature is requested and no new transaction is sent — each step links to its real
-    BscScan receipt so you can check it yourself. <b>0 policy numbers are publicly decrypted.</b>
-    To send your own transactions instead, use the LIVE panel further down with a testnet wallet.</p>
+    <h2>▶ JUDGE MODE — click once, REAL transactions, no wallet, no coins</h2>
+    <p class="muted"><b>One click runs a full BlindGuard lifecycle with real BSC-testnet (chain 97)
+    transactions sent from your browser</b>: throwaway wallets are created locally, a capped
+    testnet-only sponsor pays their gas, then create vault → encrypted policy ($50/tx, $120/day)
+    → shield $1,000 → legit $40 passes → <b>$900 drain blocked at $0</b> → panic freeze →
+    auditor grant → timelock. Every step links its live BscScan receipt.
+    <b>0 policy numbers are publicly decrypted.</b> No wallet extension, no coins, no signup.
+    Prefer not to send? Verify the recorded lifecycle instead — same receipts, re-checked live.</p>
     <div class="btns">
-      <button id="judgeRunBtn">▶ Run judge demo — no wallet, no coins</button>
+      <button id="judgeRealBtn">▶ Run REAL lifecycle — no wallet, no coins</button>
+      <button id="judgeRunBtn">Verify recorded lifecycle (no new tx)</button>
       <button id="judgeView-owner">👤 Owner view</button>
       <button id="judgeView-attacker">⚔️ Attacker / public view</button>
       <button id="judgeView-auditor">👁️ Auditor view</button>
@@ -39,6 +49,7 @@
     BlindGuard keeps the limit itself <b>encrypted</b>.</p>
   </section>
 
+  <details class="card"><summary><b>Local simulation (optional, collapsed)</b> — the real run above and LIVE panel below are the proof</summary>
   <div class="grid">
     <section class="card">
       <h2>👤 DEMO — Owner vault (local simulation, no wallet, no transactions)</h2>
@@ -85,6 +96,8 @@ balance:   ████████ (encrypted)
     <ul id="log" class="loglist"></ul>
   </section>
 
+  </details>
+
   <section class="card">
     <h2>🔐 What stays encrypted / who can decrypt</h2>
     <table>
@@ -122,9 +135,9 @@ balance:   ████████ (encrypted)
     inspect-only.</b> Owner actions there revert for you and shielding into it would trap
     funds, so this page blocks them. <b>Creating your own vault (Step 2) is REQUIRED</b>
     to use BlindGuard; it is not optional.</p>
-    <div class="row"><span>Active BlindGuard vault (EIP-55 checksummed)</span><b id="contractAddr">deployed on BSC testnet — see README deploy steps</b></div>
+    <div class="row"><span>Active BlindGuard vault (EIP-55 checksummed)</span><b id="contractAddr"><a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">0x107f59483Dd816CFa36797527704c74c22373F61</a></b></div>
     <div class="row"><span>Active vault source</span><b id="vaultSource">shared inspect-only vault — create your own (Step 2, required)</b></div>
-    <div class="row"><span>Source verification</span><b id="sourcifyLink">—</b></div>
+    <div class="row"><span>Source verification</span><b id="sourcifyLink"><a href="https://sourcify.dev/#/lookup/0x107f59483Dd816CFa36797527704c74c22373F61">Sourcify exact_match (creation + runtime) — verify source</a> · <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61#code">BscScan verified</a></b></div>
 
     <h3>LIVE Step 1 — Connect (0 transactions)</h3>
     <div class="btns">
@@ -141,7 +154,7 @@ balance:   ████████ (encrypted)
     <code>owner()</code> is you before switching, and remembers it in this browser
     (<code>localStorage</code>); on later visits the stored vault is re-verified onchain
     (code/token/owner/factory listing) before any write is allowed. Connect your wallet (Step 1) first.</p>
-    <div class="row"><span>BlindGuardFactory</span><b id="factoryAddr">not configured</b></div>
+    <div class="row"><span>BlindGuardFactory</span><b id="factoryAddr"><a href="https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096">0x11c5fabe3f31b3549d8a90a857c90986b712f096</a></b></div>
     <div class="row"><span>My vault</span><b id="myVaultAddr">none yet</b></div>
     <p class="warn" id="factoryHelp" hidden></p>
     <div class="btns">
@@ -258,7 +271,7 @@ balance:   ████████ (encrypted)
     <ul id="liveLog" class="loglist"></ul>
   </section>
 </main>
-<footer>BlindGuard · Zama Developer Program Season 6 · BNB Privacy Hackathon (HackQuest)</footer>
+<footer>BlindGuard · Zama Developer Program Season 6 · BNB Privacy Hackathon<br><nav class="links"><a href="https://blindguard8888.github.io/Blind-guard/">Live demo</a> <a href="https://github.com/BlindGuard8888/Blind-guard">GitHub</a> <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">Video demo</a> <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">HackQuest</a> <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">BscScan vault</a> <a href="https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096">BscScan factory</a></nav></footer>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

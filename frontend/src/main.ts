@@ -1,4 +1,5 @@
 import { initJudge } from './judge';
+import { initJudgeReal } from './judge-real';
 import { initLive } from './live';
 import { attemptDemoSpend, createDemoState, demoAttackerEvent, resetDemoState } from './pure';
 
@@ -100,4 +101,5 @@ $('revokeAuditorBtn').onclick = () => {
 };
 
 initJudge();
+initJudgeReal();
 initLive();
