@@ -9,9 +9,9 @@
 <meta property="og:title" content="BlindGuard — Confidential Approval Firewall" />
 <meta property="og:description" content="$40 passes, $900 is blocked at $0 — and nobody can see the limit. One click runs a real BSC-testnet lifecycle — no wallet, no coins." />
 <meta property="og:image" content="https://blindguard8888.github.io/Blind-guard/logo.webp" />
-  <script type="module" crossorigin src="./assets/index-BpYLalY_.js"></script>
+  <script type="module" crossorigin src="./assets/index-DX4fV_gW.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BrYIpvk5.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DHfKjyS4.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Dk6en0rs.css">
 </head>
 <body>
 <header class="topnav">
@@ -81,9 +81,9 @@
     <div class="btns">
       <button id="judgeRealBtn">▶ Run REAL lifecycle — no wallet, no coins</button>
       <button id="judgeRunBtn">Verify recorded lifecycle (no new tx)</button>
-      <button id="judgeView-owner">👤 Owner view</button>
-      <button id="judgeView-attacker">⚔️ Attacker / public view</button>
-      <button id="judgeView-auditor">👁️ Auditor view</button>
+      <button id="judgeView-owner" class="view-btn"><span class="view-icon owner" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span><span>Owner view</span></button>
+      <button id="judgeView-attacker" class="view-btn"><span class="view-icon attacker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L17.5 6.5"/><path d="M14 4l6 6"/><path d="M20 20L6.5 6.5"/><path d="M10 4L4 10"/><path d="M3 21l3-1-2-2-1 3z"/><path d="M21 21l-3-1 2-2 1 3z"/></svg></span><span>Attacker / public view</span></button>
+      <button id="judgeView-auditor" class="view-btn"><span class="view-icon auditor" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span>Auditor view</span></button>
     </div>
     <pre id="judgePerspective"></pre>
     <ul id="judgeLog" class="loglist"></ul>
@@ -134,7 +134,7 @@
   <details class="card"><summary><b>Local simulation (optional, collapsed)</b> — the real run above and LIVE panel below are the proof</summary>
   <div class="grid">
     <section class="card">
-      <h2>👤 DEMO — Owner vault (local simulation, no wallet, no transactions)</h2>
+      <h2>DEMO — Owner vault (local simulation, no wallet, no transactions)</h2>
       <div class="row"><span>Vault balance</span><b id="balance">🔒 encrypted</b></div>
       <div class="row"><span>Per-tx cap (router)</span><b id="capTx">🔒 encrypted</b></div>
       <div class="row"><span>Period cap</span><b id="capPeriod">🔒 encrypted</b></div>
@@ -151,7 +151,7 @@
     </section>
 
     <section class="card">
-      <h2>⚔️ DEMO — Router / attacker attempts (simulation)</h2>
+      <h2>DEMO — Router / attacker attempts (simulation)</h2>
       <p class="muted">Every attempt submits an <b>encrypted amount</b>. The contract checks it homomorphically.
       Pass and block emit the <b>identical generic event</b>.</p>
       <div class="btns col">
@@ -190,14 +190,14 @@ balance:   ████████ (encrypted)
       <tr><td>Pass / block result</td><td>✅</td><td>inferable from spent/balance deltas</td><td>✅ binary only</td><td>generic event only</td></tr>
       <tr><td>Whitelist, expiry, freeze</td><td>✅</td><td>✅</td><td>✅</td><td>✅ plaintext by design</td></tr>
     </table>
-    <h3>👁️ DEMO — Auditor selective disclosure (simulation)</h3>
+    <h3>DEMO — Auditor selective disclosure (simulation)</h3>
     <p class="muted">Owner grants an auditor <b>read-only</b> decrypt access to one spender's caps/spent <b>only</b> (includeBalance=false — no vault balance), with an expiry.
     The auditor can never move funds. Honest ACL limit: revocation stops <b>future</b> handles being shared;
     handles already granted cannot be un-granted onchain.</p>
     <div class="row"><span>Auditor access</span><b id="auditorStatus">🚫 none</b></div>
     <pre id="auditorView">auditor sees: nothing (no grant)</pre>
     <div class="btns">
-      <button id="grantAuditorBtn">DEMO 👁️ Grant auditor read-only (7 days)</button>
+      <button id="grantAuditorBtn">DEMO · Grant auditor read-only (7 days)</button>
       <button id="revokeAuditorBtn" class="danger">DEMO 🚫 Revoke auditor</button>
     </div>
     <p class="muted">Honest limit: BlindGuard protects funds inside the vault. Approvals you already granted
@@ -341,7 +341,7 @@ balance:   ████████ (encrypted)
     after revoke/re-scope before granting a replacement auditor.</p>
     <div class="btns">
       <input id="auditorInput" placeholder="Auditor address 0x… (EIP-55 checksummed, read-only, 7 days)" size="44">
-      <button id="liveGrantAuditorBtn">LIVE 👁️ Grant auditor (1 tx)</button>
+      <button id="liveGrantAuditorBtn">LIVE · Grant auditor (1 tx)</button>
       <button id="liveRevokeAuditorBtn" class="danger">LIVE 🚫 Revoke auditor (1 tx)</button>
       <button id="liveAuditorDecryptBtn">LIVE 🔓 Decrypt as auditor (1 tx + up to 1 signature)</button>
     </div>
