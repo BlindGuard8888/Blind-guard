@@ -438,3 +438,25 @@ table{display:block;max-width:100%;overflow-x:auto}
 .packet{font-size:12px;padding:3px 10px}
 @keyframes packetPass{0%,6%{left:28%;opacity:0}14%{opacity:.97}38%{left:46%;opacity:.97}48%{left:54%;opacity:.97}66%{left:72%;opacity:.97}76%,100%{left:74%;opacity:0}}
 @keyframes packetBounce{0%,14%{left:28%;opacity:0}22%{opacity:.97}42%{left:43%;opacity:.97}47%{left:41%;transform:translate(-50%,-50%) rotate(-5deg)}56%{left:31%;transform:translate(-50%,-50%) rotate(4deg)}66%{left:28%;opacity:.97}76%,100%{left:28%;opacity:0}}
+
+/* Compact balanced hero pass 30/12: phone hero fits one screen, no giant type,
+   no long uppercase address spilling across the screen. */
+.badge{overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:640px){
+  .hero{padding:18px 16px 14px}
+  .hero-grid{gap:18px}
+  .eyebrow{font-size:10.5px;letter-spacing:.11em;line-height:1.45}
+  .hero h1{font-size:27px;line-height:1.16;margin:10px 0 10px;letter-spacing:-.3px}
+  .hero-oneliner{font-size:16.5px;line-height:1.4;margin:8px 0}
+  .hero-sub{font-size:14px;line-height:1.55}
+  .badge{font-size:11px;letter-spacing:.02em;text-transform:none;margin:14px 0 0;
+    padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#0d1424}
+  .hero-cta{gap:9px;margin:14px 0 0}
+  .hero-cta .cta{padding:12px 14px;font-size:14.5px;line-height:1.35;border-radius:12px}
+  .hero-art{padding:14px;border-radius:18px}
+  .hero-logo{width:min(150px,48%)}
+  .hero-art-note{margin-top:10px}
+  .hero-art-note b{font-size:14px}
+  .hero-art-note span{font-size:12.5px}
+  .stats{margin-top:18px}
+}

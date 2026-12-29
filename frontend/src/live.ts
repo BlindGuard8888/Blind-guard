@@ -339,8 +339,8 @@ function applyFactoryButtonState() {
 function renderGuardInfo() {
   const { source } = selectActiveVault(myVault, BLINDGUARD_ADDRESS, preferMine);
   $('liveModeBadge').textContent = isLiveConfigured
-    ? `LIVE MODE — BlindGuard ${guard} (${source === 'mine' ? 'your vault' : 'shared inspect-only vault — create your own in Step 2'}) on BSC testnet (ERC-7984 cUSDCMock settlement)`
-    : 'DEMO MODE — local simulation. Live mode activates after BSC-testnet deployment (VITE_BLINDGUARD_ADDRESS).';
+    ? `Live · BSC testnet 97 · ERC-7984 cUSDCMock · ${source === 'mine' ? 'your vault' : 'shared vault'} ${guard.slice(0, 6)}…${guard.slice(-4)}`
+    : 'Demo mode — local simulation';
   if (!isLiveConfigured) return;
   $('contractAddr').replaceChildren(explorerLink(guard));
   $('vaultSource').textContent = source === 'mine'
