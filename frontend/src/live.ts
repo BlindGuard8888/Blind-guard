@@ -478,8 +478,18 @@ export function initLive() {
   on('connectBtn', async () => {
     setConnectState('connecting', 'Connecting…', 'Approve the connection in your wallet', 'Connecting');
     try {
-      const ethereum = (window as any).ethereum;
-      if (!ethereum) throw new Error('No injected wallet found. Install MetaMask or similar.');
+      const injected = (window as any).ethereum;
+      const ethereum = injected?.providers?.find((p: any) => p?.isMetaMask) ?? injected;
+      if (!ethereum) {
+        // Phone Safari/Chrome have no injected wallet: offer wallet-app
+        // deep links that reopen this page inside the wallet browser,
+        // where window.ethereum exists and Connect works for real.
+        const opts = document.getElementById('walletOpenOptions');
+        if (opts) opts.hidden = false;
+        setConnectState('idle', 'Connect Wallet BSC test', 'BSC testnet · chain 97', 'Not connected');
+        out('No wallet in this browser. Tap "Open in MetaMask app" or "Open in Trust Wallet app" below, then tap Connect Wallet BSC test again inside the wallet app.');
+        return;
+      }
       const [addr] = (await ethereum.request({ method: 'eth_requestAccounts' })) as Address[];
       try {
         await ethereum.request({
