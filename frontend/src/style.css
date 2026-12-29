@@ -366,3 +366,19 @@ td .ico{margin-right:4px}
   .gate-wall code{font-size:8.5px}
 }
 @media(max-width:760px){.gate-wall code{white-space:nowrap;font-size:8.8px}}
+
+/* balanced professional buttons 30/12: uniform grid, left-aligned, equal heights */
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.btns.col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.btns button{display:flex;align-items:center;justify-content:flex-start;gap:9px;text-align:left;
+  min-height:52px;padding:12px 16px;font-size:14px;line-height:1.3;border-radius:14px;
+  letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.btns button .ico{flex:0 0 auto;margin-right:0}
+.btns button:active{transform:translateY(1px)}
+#judgeRealBtn,#judgeRunBtn{justify-content:center;text-align:center}
+.view-btn{justify-content:center!important;text-align:center!important}
+@media(max-width:640px){
+  .btns,.btns.col{grid-template-columns:1fr;gap:9px}
+  .btns button{width:100%;min-height:50px;padding:11px 15px;font-size:14px}
+  #judgeRealBtn{font-size:16px;min-height:58px}
+}

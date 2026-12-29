@@ -9,9 +9,9 @@
 <meta property="og:title" content="BlindGuard — Confidential Approval Firewall" />
 <meta property="og:description" content="$40 passes, $900 is blocked at $0 — and nobody can see the limit. One click runs a real BSC-testnet lifecycle — no wallet, no coins." />
 <meta property="og:image" content="https://blindguard8888.github.io/Blind-guard/logo.webp" />
-  <script type="module" crossorigin src="./assets/index-C4Wb31OC.js"></script>
+  <script type="module" crossorigin src="./assets/index-vxd45Qu0.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BrYIpvk5.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DMncrxmI.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DKcxet_J.css">
 </head>
 <body>
 <header class="topnav">
@@ -130,7 +130,7 @@
     </ol>
     <div class="btns">
       <button id="judgeRealBtn"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Run REAL lifecycle — no wallet, no coins</button>
-      <button id="judgeRunBtn">Verify recorded lifecycle (no new tx)</button>
+      <button id="judgeRunBtn">Verify recorded lifecycle</button>
       <button id="judgeView-owner" class="view-btn"><span class="view-icon owner" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span><span>Owner view</span></button>
       <button id="judgeView-attacker" class="view-btn"><span class="view-icon attacker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L17.5 6.5"/><path d="M14 4l6 6"/><path d="M20 20L6.5 6.5"/><path d="M10 4L4 10"/><path d="M3 21l3-1-2-2-1 3z"/><path d="M21 21l-3-1 2-2 1 3z"/></svg></span><span>Attacker / public view</span></button>
       <button id="judgeView-auditor" class="view-btn"><span class="view-icon auditor" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span>Auditor view</span></button>
@@ -206,9 +206,9 @@
       Pass and block emit the <b>identical generic event</b>.</p>
       <div class="btns col">
         <button id="legitBtn">DEMO <span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span> Legit swap — pull $40</button>
-        <button id="drainBtn" class="danger">DEMO <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span> Butter-style drain — pull $900, no new signature</button>
-        <button id="slowBtn">DEMO <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2M9.5 2.5h5"/></svg></span> Slow-drain probe — pull $50 repeatedly</button>
-        <button id="strangerBtn">DEMO <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> Non-whitelisted attacker — pull $10</button>
+        <button id="drainBtn" class="danger">DEMO <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span> Butter drain — pull $900</button>
+        <button id="slowBtn">DEMO <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2M9.5 2.5h5"/></svg></span> Slow-drain probe — pull $50</button>
+        <button id="strangerBtn">DEMO <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> Attacker pull $10 (not whitelisted)</button>
       </div>
       <h3>What the attacker sees</h3>
       <pre id="attackerView">capPerTx:  ████████ (encrypted)
@@ -273,7 +273,7 @@ balance:   ████████ (encrypted)
 
     <h3>LIVE Step 1 — Connect (0 transactions)</h3>
     <div class="btns">
-      <button id="connectBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6M15 3v6M6.5 9h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 17.5V21"/></svg></span> Connect wallet, BSC testnet (0 tx · wallet prompt)</button>
+      <button id="connectBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6M15 3v6M6.5 9h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 17.5V21"/></svg></span> Connect wallet · BSC testnet</button>
     </div>
 
     <h3>LIVE Step 2 (REQUIRED) — Deploy my BlindGuard: your own vault, you are the owner</h3>
@@ -290,9 +290,9 @@ balance:   ████████ (encrypted)
     <div class="row"><span>My vault</span><b id="myVaultAddr">none yet</b></div>
     <p class="warn" id="factoryHelp" hidden></p>
     <div class="btns">
-      <button id="deployMineBtn" disabled>LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 21V10l6 4v-4l6 4V5h5v16z"/><path d="M7 17.5h2M12 17.5h2M17 17.5h1"/></svg></span> Deploy my BlindGuard (1 tx)</button>
-      <button id="useSharedBtn" hidden>Inspect shared vault instead — read-only (0 tx)</button>
-      <button id="useMineBtn" hidden>Use my vault (0 tx)</button>
+      <button id="deployMineBtn" disabled>LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 21V10l6 4v-4l6 4V5h5v16z"/><path d="M7 17.5h2M12 17.5h2M17 17.5h1"/></svg></span> Deploy my BlindGuard</button>
+      <button id="useSharedBtn" hidden>Inspect shared vault (read-only)</button>
+      <button id="useMineBtn" hidden>Use my vault</button>
     </div>
 
     <h3>LIVE Step 3 — Set encrypted policy BEFORE shielding (1 transaction; on YOUR vault from Step 2)</h3>
@@ -301,8 +301,8 @@ balance:   ████████ (encrypted)
     Only whitelist spender contracts that bind initiator + recipient; never a generic multicall/forwarder.</p>
     <div class="btns">
       <input id="spenderInput" placeholder="Router / spender address 0x… (EIP-55 checksummed)" size="44">
-      <button id="ephemeralBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span> Which spender address? Paste a wallet you control (0 tx · no keys generated)</button>
-      <button id="policyBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M14 9l2.2 2.2"/></svg></span> Set encrypted policy $50/tx · $120 per 1-day period · 7d expiry (1 tx, setPolicyWithPeriod)</button>
+      <button id="ephemeralBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span> Set spender address (paste your wallet — no keys generated)</button>
+      <button id="policyBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M14 9l2.2 2.2"/></svg></span> Set encrypted policy · $50/tx · $120/day</button>
     </div>
 
     <h3>LIVE Step 4 — Decrypt-verify the policy you just set (1 transaction + up to 1 signature)</h3>
@@ -312,30 +312,30 @@ balance:   ████████ (encrypted)
     permits are dropped and you re-sign then) — while a valid permit exists, no new signature is asked.
     The 1 transaction is <code>grantBalanceView</code>, which shares the current balance handle with you.</p>
     <div class="btns">
-      <button id="liveDecryptBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.8-1.2"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> Decrypt-verify my policy (owner; 1 tx + up to 1 signature)</button>
+      <button id="liveDecryptBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.8-1.2"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> Decrypt-verify my policy</button>
     </div>
 
     <h3>LIVE Step 5 — Fund YOUR vault, only after Step 4 checks out</h3>
     <div class="btns">
-      <button id="mintBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 8.8c-.7-1-1.8-1.4-3-1.4-1.9 0-3.2 1-3.2 2.4 0 3.3 6.5 1.7 6.5 4.4 0 1.5-1.5 2.5-3.3 2.5-1.3 0-2.5-.5-3.2-1.5"/></svg></span> Mint 1,000 USDCMock test tokens (1 tx)</button>
-      <button id="shieldBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span> Shield $1,000 into vault (2 txs: exact-amount approve + wrap)</button>
+      <button id="mintBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 8.8c-.7-1-1.8-1.4-3-1.4-1.9 0-3.2 1-3.2 2.4 0 3.3 6.5 1.7 6.5 4.4 0 1.5-1.5 2.5-3.3 2.5-1.3 0-2.5-.5-3.2-1.5"/></svg></span> Mint 1,000 test tokens</button>
+      <button id="shieldBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span> Shield $1,000 into vault</button>
     </div>
 
     <h3>LIVE Step 6 — Spend attempts (connect AS the spender/router first)</h3>
     <p class="muted">A spend is checked against the <b>connected wallet's</b> policy (<code>msg.sender</code>),
     so reconnect with the spender account for these two buttons.</p>
     <div class="btns">
-      <button id="liveLegitBtn">LIVE <span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span> Legit spend $40 as spender (1 tx)</button>
-      <button id="liveDrainBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span> Butter drain $900 as spender (1 tx)</button>
+      <button id="liveLegitBtn">LIVE <span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span> Legit spend $40</button>
+      <button id="liveDrainBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span> Butter drain $900</button>
     </div>
 
     <h3>LIVE Step 7 — Panic controls &amp; exit (owner)</h3>
     <div class="btns">
-      <button id="liveFreezeBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M12 3l-2.2 2.4M12 3l2.2 2.4M12 21l-2.2-2.4M12 21l2.2-2.4"/></svg></span> Panic freeze spender (1 tx)</button>
-      <button id="liveUnfreezeBtn">LIVE <span class="status-dot" aria-hidden="true"></span> Unfreeze spender (1 tx)</button>
-      <button id="liveRevokeBtn" class="danger">LIVE <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> Revoke policy (1 tx)</button>
-      <button id="unshieldBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6L4 10.5 8.5 15"/><path d="M4.5 10.5H14a6 6 0 0 1 0 12h-3"/></svg></span> Withdraw + unshield $100 (3 txs)</button>
-      <button id="activityBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"/></svg></span> Onchain activity (0 tx · read-only)</button>
+      <button id="liveFreezeBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M12 3l-2.2 2.4M12 3l2.2 2.4M12 21l-2.2-2.4M12 21l2.2-2.4"/></svg></span> Panic freeze spender</button>
+      <button id="liveUnfreezeBtn">LIVE <span class="status-dot" aria-hidden="true"></span> Unfreeze spender</button>
+      <button id="liveRevokeBtn" class="danger">LIVE <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> Revoke policy</button>
+      <button id="unshieldBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6L4 10.5 8.5 15"/><path d="M4.5 10.5H14a6 6 0 0 1 0 12h-3"/></svg></span> Withdraw + unshield $100</button>
+      <button id="activityBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"/></svg></span> Onchain activity</button>
     </div>
 
     <h3>LIVE — Timelock queue: execute after ETA, or cancel (owner)</h3>
@@ -344,12 +344,12 @@ balance:   ████████ (encrypted)
     each item once its ETA passes (buttons refuse early, before signing), or cancel all queued
     actions for the spender above. A queued step is <b>not</b> done until its execute receipt succeeds.</p>
     <div class="btns">
-      <button id="enableTimelockBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Enable timelock 3600s on my vault (1 tx · delay can only increase)</button>
-      <button id="queueStatusBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Queue status / ETAs (0 tx · read-only)</button>
-      <button id="executePolicyBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute queued policy (1 tx)</button>
-      <button id="executeWithdrawBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute queued withdraw (1 tx)</button>
-      <button id="executeGlobalCapBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute queued global cap (1 tx)</button>
-      <button id="cancelQueuedBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span> Cancel queued policy/withdraw/caps/global-cap (1 tx)</button>
+      <button id="enableTimelockBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Enable timelock · 3600s</button>
+      <button id="queueStatusBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Queue status / ETAs</button>
+      <button id="executePolicyBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute queued policy</button>
+      <button id="executeWithdrawBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute queued withdraw</button>
+      <button id="executeGlobalCapBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute queued global cap</button>
+      <button id="cancelQueuedBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span> Cancel queued actions</button>
     </div>
     <p class="muted">Note: that cancel does <b>not</b> clear sensitive-action queue entries below —
     the contract has no cancel for them (re-queueing restarts their delay; otherwise they expire).</p>
@@ -379,9 +379,9 @@ balance:   ████████ (encrypted)
         <option value="7">7 · transferOwnership (target below)</option>
       </select>
       <input id="sensitiveTargetInput" placeholder="Target for kind 6/7: new guardian / new owner 0x…" size="44">
-      <button id="queueSensitiveBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Queue sensitive action (1 tx · hash only, nothing changes yet)</button>
-      <button id="executeSensitiveBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute queued sensitive action (1 tx · after ETA)</button>
-      <button id="cancelSensitiveBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span> Cancel sensitive action = re-queue to restart delay (1 tx · no true cancel onchain)</button>
+      <button id="queueSensitiveBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Queue sensitive action</button>
+      <button id="executeSensitiveBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute sensitive action</button>
+      <button id="cancelSensitiveBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span> Re-queue sensitive action (restart delay)</button>
     </div>
 
     <h3>LIVE — Auditor selective disclosure (read-only, caps/spent only)</h3>
@@ -391,9 +391,9 @@ balance:   ████████ (encrypted)
     after revoke/re-scope before granting a replacement auditor.</p>
     <div class="btns">
       <input id="auditorInput" placeholder="Auditor address 0x… (EIP-55 checksummed, read-only, 7 days)" size="44">
-      <button id="liveGrantAuditorBtn">LIVE · Grant auditor (1 tx)</button>
-      <button id="liveRevokeAuditorBtn" class="danger">LIVE <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> Revoke auditor (1 tx)</button>
-      <button id="liveAuditorDecryptBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.8-1.2"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> Decrypt as auditor (1 tx + up to 1 signature)</button>
+      <button id="liveGrantAuditorBtn">LIVE · Grant auditor</button>
+      <button id="liveRevokeAuditorBtn" class="danger">LIVE <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> Revoke auditor</button>
+      <button id="liveAuditorDecryptBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.8-1.2"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> Decrypt as auditor</button>
     </div>
     <p class="muted">Auditor decrypt uses the same permit flow as Step 4 (EIP-712 signature scoped to
     BlindGuard + cUSDCMock, stored by the SDK until expiry; the 1 tx is <code>refreshAuditorView</code>).
