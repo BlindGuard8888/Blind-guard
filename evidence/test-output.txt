@@ -1,0 +1,268 @@
+
+> blindguard-contracts@1.0.0 test
+> hardhat test
+
+
+Warning: This declaration has the same name as another declaration.
+   --> ./contracts/BlindGuard.sol:382:9:
+    |
+382 |         euint64 capPerTx,
+    |         ^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+    --> ./contracts/BlindGuard.sol:1359:5:
+     |
+1359 |     function capPerTx(address spender) external view returns (euint64) {
+     |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning: This declaration has the same name as another declaration.
+   --> ./contracts/BlindGuard.sol:383:9:
+    |
+383 |         euint64 capPeriod,
+    |         ^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+    --> ./contracts/BlindGuard.sol:1363:5:
+     |
+1363 |     function capPeriod(address spender) external view returns (euint64) {
+     |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Compiled 4 Solidity files with solc 0.8.27 (evm target: cancun)
+
+Running Solidity tests
+
+
+Running node:test tests
+
+  BlindGuard (ERC-7984 settlement)
+    ✔ legit spend settles real ERC-7984 tokens; Butter drain moves zero (1477ms)
+    ✔ period cap stops slow-drain probing under the per-tx cap (1230ms)
+    ✔ non-whitelisted attacker reverts; freeze settles zero; revoke reverts (NoPolicy) (548ms)
+    ✔ owner withdraw settles tokens back to owner; non-owner cannot (335ms)
+
+  BlindGuard access control, ACL denials, proofs, events
+    ✔ non-owner cannot call setPolicy (300ms)
+    ✔ non-owner cannot call freeze (253ms)
+    ✔ non-owner cannot call unfreeze (253ms)
+    ✔ non-owner cannot call revoke (261ms)
+    ✔ non-owner cannot call freezeAll (252ms)
+    ✔ non-owner cannot call unfreezeAll (261ms)
+    ✔ non-owner cannot call withdraw (272ms)
+    ✔ non-owner cannot call grantBalanceView (252ms)
+    ✔ non-owner cannot call grantAuditor (245ms)
+    ✔ non-owner cannot call revokeAuditor (252ms)
+    ✔ refreshAuditorView for unknown auditor reverts even for owner (167ms)
+    ✔ spender cannot decrypt period cap (177ms)
+    ✔ spender cannot decrypt cumulative spent (370ms)
+    ✔ spender cannot decrypt vault balance (364ms)
+    ✔ spender decrypts own lastResult; attacker cannot (379ms)
+    ✔ spender decrypts own lastTransferred; attacker cannot (376ms)
+    ✔ auditor is not shared lastResult/lastTransferred (caps/spent/balance only) (400ms)
+    ✔ input proof bound to another user cannot be replayed by the spender (329ms)
+    ✔ input proof bound to another contract cannot be used on BlindGuard (206ms)
+    ✔ cap input proof bound to non-owner cannot set policy even via owner call (219ms)
+    ✔ pass and block emit identical Activity shape (no outcome leak) (562ms)
+    ✔ management actions emit only generic Activity(timestamp) (357ms)
+    ✔ auditor grant/revoke emit only generic Activity(timestamp) (no scope/expiry leak) (177ms)
+
+  BlindGuard adversarial audit (phase 5)
+    ✔ A1 auditor churn frees slots and spends stay functional (bounded internal list) (659ms)
+    ✔ A2 expired auditors are pruned: slots freed after expiry churn (220ms)
+    ✔ A3 role separation: spender cannot be granted auditor (would read caps) (260ms)
+    ✔ A4 role separation: active auditor cannot be made a spender (345ms)
+    ✔ A5 token contract / guard itself cannot be spender or auditor (295ms)
+    ✔ A6 malicious token lying about transferred cannot wrap spent accounting (814ms)
+    ✔ A7 reentrancy: token callback into colluding router cannot double-spend period cap (388ms)
+    ✔ A8 re-policy resets stale lastResult/lastTransferred (517ms)
+    ✔ A9 owner can decrypt vault balance after spend/withdraw without extra grant tx (458ms)
+    ✔ A10 freezeAll/unfreezeAll emit the same generic Activity event (222ms)
+    ✔ A11 constructor rejects non-ERC7984 token (EOA / wrong contract)
+gas pass2=3785659 block2=3487198
+gas pass=3785635 block=3487198 diff=298437
+    ✔ A12 pass vs block: identical guard event and near-identical gas (1057ms)
+    ✔ A13 withdraw over balance clamps, spent untouched, later spend blocked by balance (638ms)
+    ✔ A14 spender replaying owner cap ciphertext as spend input is rejected (334ms)
+    ✔ A15 freeze front-run bound: spend landing before freeze still capped by period (772ms)
+
+  BlindGuard auditor selective disclosure
+    ✔ auditor decrypts granted caps/spent/balance, cannot move funds or manage (530ms)
+    ✔ active auditor sees new spent/balance handles after later spends (601ms)
+    ✔ revoke stops future handles; already-granted handle stays decryptable (ACL limit) (703ms)
+    ✔ expiry stops future handles and refresh (567ms)
+    ✔ scope isolation: auditor of router cannot decrypt router2 caps (291ms)
+    ✔ grant validation: zero/owner/past-expiry rejected, max 3 active auditors (293ms)
+    ✔ grant before policy exists; setPolicy shares new handles with active auditor (409ms)
+    ✔ refreshAuditorView by auditor re-shares current handles (199ms)
+    ✔ grantAuditor rejects zero spender; revoke unknown auditor rejects (170ms)
+    ✔ re-policy after auditor revoke rotates caps handles away from auditor (320ms)
+    ✔ auditor sees withdraw balance change while grant active (242ms)
+
+  BlindGuard auditor disclosure — extended
+    ✔ re-grant extends expiry without consuming a second auditor slot (357ms)
+    ✔ re-grant after revoke restores access to future handles (588ms)
+    ✔ re-grant after expiry restores access (384ms)
+    ✔ auditor expiry boundary: at expiry timestamp grant is already inactive (382ms)
+    ✔ max-3 slot is freed when an auditor grant expires (227ms)
+    ✔ re-scoping auditor to another spender cuts future handles of old scope (513ms)
+    ✔ auditor sees vault balance move from other spender, not their spent (472ms)
+    ✔ scoped policy revoked: auditor keeps old caps view, balance still updates (480ms)
+    ✔ two auditors with different scopes each see only their own policy (303ms)
+    ✔ auditor grant expiring does not affect owner or spender operation (364ms)
+    ✔ revoking an already-revoked auditor reverts (189ms)
+    ✔ before any grant, auditor decrypts nothing: period cap, spent, balance denied (361ms)
+    ✔ grant scoped to spender with no policy yet: balance only, caps after setPolicy (491ms)
+
+  BlindGuard amount boundaries + invariants
+    ✔ one base unit (0.000001) passes and is accounted exactly (430ms)
+    ✔ cap minus one base unit passes (375ms)
+    ✔ twice the per-tx cap blocked; spent, balances, lastTransferred invariant (437ms)
+    ✔ amount equal to whole vault but over cap moves zero, never partial (405ms)
+    ✔ caps above vault: spend exactly the vault passes, next base unit blocks (604ms)
+    ✔ spend above vault within caps settles zero, not a partial fill (397ms)
+    ✔ zero per-tx cap: one base unit blocked, zero amount passes (567ms)
+    ✔ zero period cap: one base unit blocked, zero amount passes (565ms)
+    ✔ both caps zero: policy exists but nothing can move (496ms)
+    ✔ per-tx cap above period cap: period cap is the binding limit (783ms)
+    ✔ uneven accumulation 49+49+22 lands exactly on period cap (986ms)
+    ✔ blocked overshoot does not consume period headroom (1006ms)
+    ✔ blocked per-tx attempt does not consume period headroom (1010ms)
+    ✔ blocked huge attempt does not poison later legitimate spends (596ms)
+    ✔ deterministic 20-spend sequence matches a plaintext policy model exactly (4721ms)
+    ✔ caps at euint64 max: full-vault spend passes without wraparound (397ms)
+    ✔ period cap at euint64 max with normal per-tx cap accumulates safely (574ms)
+    ✔ amount 2^63 blocked under normal caps (372ms)
+    ✔ amount max-1 after prior spend cannot wrap the period check (612ms)
+    ✔ withdraw zero moves nothing and keeps vault intact (262ms)
+    ✔ withdraw exactly the whole vault empties it (261ms)
+    ✔ withdraw from never-shielded vault is graceful zero without reverting (phase 9) (145ms)
+    ✔ withdraw vault plus one base unit clamps to the vault balance (261ms)
+    ✔ topping up the vault after depletion re-enables in-policy spends (644ms)
+
+  BlindGuard edge cases + access control
+    ✔ exact per-tx cap passes; cap + 1 base unit blocked (613ms)
+    ✔ zero amount spend passes moving zero, spent unchanged (389ms)
+    ✔ many small spends accumulate to period cap then block (2800ms)
+    ✔ huge amount near euint64 max cannot wrap spent check (596ms)
+    ✔ setPolicy rejects zero spender and past expiry; non-owner cannot manage policy (484ms)
+    ✔ freeze settles zero (no revert), unfreeze restores without resetting spent (1162ms)
+    ✔ freezeAll settles zero for everyone (no revert); unfreezeAll restores (652ms)
+    ✔ revoke blocks; re-policy + explicit unfreeze reactivates with fresh spent (phase 9) (941ms)
+    ✔ second spender policy is isolated from first (1162ms)
+    ✔ spender cannot decrypt caps; owner can (230ms)
+    ✔ withdraw partial then over-balance clamps to remaining (token safe-transfer) (562ms)
+    ✔ expired policy settles zero (no revert); re-policy restores spends (729ms)
+
+fuzz seed=20261227 ops=150 stats={"spend":65,"passed":4,"blocked":44,"reverted":17,"policy":25,"withdraw":15,"topup":8,"auditor":11,"freeze":8,"probe":9,"attacker":2} finalVault=1129999998 ownerBal=2149000001
+  BlindGuard fuzz (seeded sequence vs plaintext model)
+    ✔ seed 20261227: 150 random ops vs plaintext model (20162ms)
+fuzz seed=20261228 ops=150 stats={"spend":59,"passed":4,"blocked":46,"reverted":9,"policy":21,"withdraw":14,"topup":8,"auditor":21,"freeze":10,"probe":6,"attacker":8} finalVault=2013999999 ownerBal=1566000001
+    ✔ seed 20261228: 150 random ops vs plaintext model (21056ms)
+fuzz seed=20261229 ops=150 stats={"spend":64,"passed":1,"blocked":54,"reverted":9,"policy":17,"withdraw":12,"topup":11,"auditor":9,"freeze":15,"probe":11,"attacker":3} finalVault=424000000 ownerBal=3800000000
+    ✔ seed 20261229: 150 random ops vs plaintext model (22714ms)
+
+  BlindGuard policy lifecycle + expiry
+    ✔ constructor rejects zero token; owner/token/MAX_AUDITORS/encrypted frozenAll defaults (268ms)
+    ✔ unknown address has no policy/auditor: zero encrypted handles, spend/refresh/revoke revert (212ms)
+    ✔ multiple spenders coexist and re-policy keeps each functional (no public spenders list) (919ms)
+    ✔ re-policy with lower caps replaces limits and resets spent (907ms)
+    ✔ re-policy with higher caps and later expiry updates encrypted expiry (511ms)
+    ✔ re-policy while individually frozen stays frozen until explicit unfreeze; frozen spend settles zero (phase 9/v11) (758ms)
+    ✔ re-policy while freezeAll active settles zero until unfreezeAll (721ms)
+    ✔ freeze on unknown spender is preserved by later setPolicy and settles zero (phase 8/v11) (795ms)
+    ✔ revoke on unknown spender sets encrypted frozen flag and spend still reverts NoPolicy (207ms)
+    ✔ unfreeze does not reactivate a revoked policy (205ms)
+    ✔ freezeAll + revoke + unfreezeAll: revoked stays revoked, others recover (581ms)
+    ✔ freezing one of three spenders leaves the other two working (1014ms)
+    ✔ spenders share one vault: caps isolated, balance is the shared constraint (991ms)
+    ✔ spend exactly at the expiry timestamp settles zero, lastResult false (v8 boundary, v11 no revert) (423ms)
+    ✔ spend one second after expiry settles zero, lastResult false (v11) (412ms)
+    ✔ setPolicy with expiry equal to block timestamp reverts InvalidExpiry (308ms)
+    ✔ freeze/unfreeze cannot revive an expired policy (543ms)
+    ✔ re-policy after expiry revives spender with fresh spent (1050ms)
+    ✔ owner cannot be a whitelisted spender (phase-8 role separation) (233ms)
+    ✔ owner withdraw bypasses freezeAll and individual freeze (254ms)
+    ✔ double freeze and double unfreeze are idempotent (631ms)
+    ✔ double freezeAll/unfreezeAll are idempotent and encrypted flag decrypts back (643ms)
+
+  BlindGuard mutation killers
+    ✔ expired auditor does not get fresh balance handle after owner withdraw (354ms)
+    ✔ partial token transfer: lastResult false, spent counts only what moved (398ms)
+
+  BlindGuard phase-8 re-audit
+    ✔ fee token: spent counts gross vault debit, period cap holds (805ms)
+    ✔ constructor rejects non-6-decimals token
+    ✔ constructor rejects token whose decimals() reverts
+    ✔ revoke + re-policy cycles keep spender functional after unfreeze (no public spenders list) (799ms)
+    ✔ freeze before first policy is preserved by setPolicy and settles zero (v11) (615ms)
+    ✔ setPolicy rejects owner as spender (198ms)
+    ✔ expired-but-active spender cannot audit any scope or be guardian until revoked; after revoke other scope only (570ms)
+    ✔ auditor balance disclosure is vault-wide, caps remain scoped (204ms)
+
+  BlindGuard phase-9 audit fixes
+    ✔ P9-1 requestSpend with empty proof reusing lastTransferred handle reverts EmptyProof (395ms)
+    ✔ P9-1 requestSpend with empty proof and zero handle reverts EmptyProof (no lastResult overwrite) (395ms)
+    ✔ P9-1 setPolicy with empty proof on either cap reverts EmptyProof (243ms)
+    ✔ P9-1 withdraw with empty proof reusing vault balance handle reverts EmptyProof (376ms)
+    ✔ P9-3 re-policy while frozen stays frozen until explicit unfreeze; frozen spend settles zero (spent still resets) (971ms)
+    ✔ P9-3 re-policy after revoke stays frozen until explicit unfreeze; frozen spend settles zero (713ms)
+    ✔ P9-4 mock mirrors OZ ERC7984ZeroBalance for never-funded sender (97ms)
+    ✔ P9-4 spend from never-shielded vault settles zero, emits generic Activity, no revert (739ms)
+    ✔ P9-4 withdraw from never-shielded vault is graceful zero, emits generic Activity (151ms)
+    ✔ P9-2 management reentrancy: setPolicy mid-spend reverts, spend settles once (486ms)
+    ✔ P9-2 management reentrancy: freeze mid-spend reverts, spend settles once (612ms)
+    ✔ P9-2 management reentrancy: unfreeze mid-spend reverts, spend settles once (756ms)
+    ✔ P9-2 management reentrancy: freezeAll mid-spend reverts, spend settles once (617ms)
+    ✔ P9-2 management reentrancy: unfreezeAll mid-spend reverts, spend settles once (408ms)
+    ✔ P9-2 management reentrancy: revoke mid-spend reverts, spend settles once (617ms)
+    ✔ P9-2 management reentrancy: grantAuditor mid-spend reverts, spend settles once (418ms)
+    ✔ P9-2 management reentrancy: revokeAuditor mid-spend reverts, spend settles once (437ms)
+    ✔ P9-2 management reentrancy: grantBalanceView mid-spend reverts, spend settles once (443ms)
+    ✔ P9-2 management reentrancy: refreshAuditorView mid-spend reverts, spend settles once (420ms)
+    ✔ P9-2 normal management flows unaffected outside spend (764ms)
+
+  BlindGuard v10 hardening, v11 semantics
+    ✔ timelock covers setPolicy and withdraw; freeze stays instant (688ms)
+    ✔ probe cooldown up to 7 days; shortening is timelocked (237ms)
+    ✔ plain revokeAuditor auto-rotates; updateCaps rotates spent; re-policy handles not shared (931ms)
+    ✔ queued withdraw from previous owner is stale after ownership transfer (365ms)
+    ✔ balance-handle allow cache and v11 period reset (re-anchors to triggering spend) keep decrypts correct (922ms)
+
+  BlindGuard v11 metadata-minimized
+    ✔ ABI has one generic Activity event and no relationship getters (147ms)
+    ✔ expiry/freeze are encrypted owner-decryptable state (250ms)
+    ✔ pass, cap-block and frozen-block share identical Activity log shape; frozen settles 0 (821ms)
+    ✔ expired policy settles 0 with generic event instead of PolicyExpired revert (387ms)
+    ✔ auditor grant/revoke emit only Activity; factory has no address event (161ms)
+
+  BlindGuard v7 features, v11 semantics (factory / global cap / period / ownership / guardian)
+    ✔ factory v11: createVault emits only generic Activity, vault owned by user, vaultsOfPage per-user registry, no VaultCreated/all-vault getters
+    ✔ factory: vault is fully functional; invalid token reverts and registers nothing (637ms)
+    ✔ constructor: explicit owner_ wins over deployer; zero owner_ means deployer; token as owner reverts (170ms)
+    ✔ global cap unset: no global limit, globalSpent still accumulates across spenders (693ms)
+    ✔ global cap blocks across spenders; owner decrypts; auditor cannot decrypt global handles (1268ms)
+    ✔ setGlobalCap does not reset spent; lowering below spent fails closed; resetGlobalSpent re-arms; withdraw not counted (2021ms)
+    ✔ period reset v11: spent resets after duration, window re-anchors to triggering spend, expiry/period handles owner-decrypt only (1153ms)
+    ✔ period reset v11: multiple elapsed periods re-anchor to trigger, frozen spend settles 0/false and consumes reset, legacy policy never auto-resets (1844ms)
+    ✔ ownership v11: two-step transfer without pendingOwner getter, pending has no powers, validation, overwrite nomination (507ms)
+    ✔ ownership accept: new owner decrypts caps/spent/balance/global; guardian+auditors cleared; old owner cut off from new handles (907ms)
+    ✔ guardian v11: freeze/freezeAll only (no guardian getter), frozen spend settles 0/false — cannot unfreeze, withdraw, set policy/cap, or manage roles (1577ms)
+    ✔ guardian: role separation, replacement and removal (438ms)
+
+  BlindGuard v8 hardening, v11 semantics
+    ✔ bound router: initiator/recipient/deadline/nonce enforced, legacy bypass reverts, stranger cannot pull (672ms)
+    ✔ updateCaps preserves spent; tightening does not re-arm budget (888ms)
+    ✔ global cap required + guardian preset at construction (v11: no guardian getter, proven by freeze power); period min 1h (328ms)
+    ✔ guardian freeze only active spender; owner pre-freeze still works; frozen spend settles 0/false (v11) (440ms)
+    ✔ auditor scoped without balance cannot decrypt vault balance, can decrypt caps (v11: no auditorIncludeBalance/auditorMeta getters) (395ms)
+    ✔ withdraw records lastWithdrawn actual (partial over-balance) (154ms)
+    ✔ factory v11: vaultsOfPage pagination + guardian creation, no VaultCreated/all-vault registry getters (89ms)
+
+  BlindGuard v9 hardening, v11 semantics
+    ✔ timelock: cap change/reset/updateCaps queue, early execute reverts, after delay applies, freeze stays instant (495ms)
+    ✔ timelock cancel clears queued actions (147ms)
+    ✔ probe cooldown rate-limits attempts incl. blocked probes (633ms)
+    ✔ revokeAuditorAndRotate: revoked auditor cannot read new caps/spent, owner can, old snapshot remains (461ms)
+    ✔ multisig owner v11: 2-of-3 accepts ownership and freezes (generic Activity only), 1 confirmation cannot execute, frozen spend settles 0/false (494ms)
+    ✔ scoped sharing: out-of-scope auditor without balance gets no caps of other spender (401ms)
+
+
+192 passing (192 nodejs)
+

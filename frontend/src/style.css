@@ -1,0 +1,26 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0e14;color:#e6e9f0}
+header{padding:28px 20px 10px;text-align:center}.logo{font-size:34px;font-weight:800}.tag{font-size:18px;color:#f0b90b;margin:6px 0}.badge{color:#8b93a7;font-size:13px}
+main{max-width:1080px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#131824;border:1px solid #232b3d;border-radius:14px;padding:18px}h2{margin:0 0 12px;font-size:19px}h3{margin:16px 0 8px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #1e2638}.muted{color:#9aa3b8}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btns.col{flex-direction:column}
+button{background:#f0b90b;color:#111;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
+button.danger{background:#e5484d;color:#fff}button:hover{filter:brightness(1.1)}
+label{display:block;margin-top:12px;color:#9aa3b8}input[type=range]{width:55%;vertical-align:middle}
+input[type=text],input:not([type]){background:#0b0e14;color:#e6e9f0;border:1px solid #2a344c;border-radius:8px;padding:9px}
+pre{background:#0b0e14;border:1px solid #232b3d;border-radius:10px;padding:12px;overflow:auto;color:#a7f3c9}
+#log{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}#log li{padding:6px 0;border-bottom:1px solid #1e2638;font-family:ui-monospace,monospace;font-size:13px}
+#log li.good{color:#4ade80}#log li.bad{color:#f87171}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #232b3d;text-align:left}
+footer{text-align:center;color:#8b93a7;padding:20px;font-size:13px}
+.banner{background:#5b1418;border:2px solid #e5484d;color:#ffd7d9;border-radius:10px;padding:12px 14px;font-weight:700;margin:10px 0;word-break:break-all}
+.warn{color:#ffb3b8}
+button:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.loglist{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+.loglist li{padding:6px 0;border-bottom:1px solid #1e2638;font-family:ui-monospace,monospace;font-size:13px}
+.loglist li.good{color:#4ade80}.loglist li.bad{color:#f87171}
+.card.judge{border:2px solid #f0b90b}
+#judgeRunBtn{font-size:16px;padding:13px 18px}
+#judgeLog{max-height:none}
+#judgeLog a{color:#f0b90b}

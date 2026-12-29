@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BlindGuard — Confidential Approval Firewall</title>
+  <script type="module" crossorigin src="./assets/index-BlpdKxFY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BrYIpvk5.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BVfCOhNK.css">
+</head>
+<body>
+<header>
+  <div class="logo">🛡️ BlindGuard</div>
+  <div class="tag">Approvals you can't read. Limits attackers can't read.</div>
+  <div class="badge" id="liveModeBadge">Zama FHE · BNB Smart Chain Testnet · ERC-7984 cUSDCMock settlement</div>
+</header>
+
+<main>
+  <section class="card judge">
+    <h2>▶ JUDGE MODE — no wallet, no coins, under 1 minute</h2>
+    <p class="muted">One click replays a real BlindGuard v12 lifecycle and <b>re-verifies every step live
+    against BSC testnet (chain 97) public RPC in your browser</b>: deployment, legit $40 spend,
+    $900 drain blocked at $0, panic freeze, auditor grant, timelock. No wallet is connected,
+    no signature is requested and no new transaction is sent — each step links to its real
+    BscScan receipt so you can check it yourself. <b>0 policy numbers are publicly decrypted.</b>
+    To send your own transactions instead, use the LIVE panel further down with a testnet wallet.</p>
+    <div class="btns">
+      <button id="judgeRunBtn">▶ Run judge demo — no wallet, no coins</button>
+      <button id="judgeView-owner">👤 Owner view</button>
+      <button id="judgeView-attacker">⚔️ Attacker / public view</button>
+      <button id="judgeView-auditor">👁️ Auditor view</button>
+    </div>
+    <pre id="judgePerspective"></pre>
+    <ul id="judgeLog" class="loglist"></ul>
+  </section>
+
+  <section class="card story">
+    <h2>24 Dec 2026 — the ButterSwap lesson</h2>
+    <p>A router bug drained ~$3.2–4.3M through <b>standing unlimited approvals</b>. Victims signed nothing new.
+    Public allowance limits don't fix it: attackers read the limit and drain just under it.
+    BlindGuard keeps the limit itself <b>encrypted</b>.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>👤 DEMO — Owner vault (local simulation, no wallet, no transactions)</h2>
+      <div class="row"><span>Vault balance</span><b id="balance">🔒 encrypted</b></div>
+      <div class="row"><span>Per-tx cap (router)</span><b id="capTx">🔒 encrypted</b></div>
+      <div class="row"><span>Period cap</span><b id="capPeriod">🔒 encrypted</b></div>
+      <div class="row"><span>Spent this period</span><b id="spent">🔒 encrypted</b></div>
+      <div class="row"><span>Policy expiry</span><b>7 days · auto-expire</b></div>
+      <div class="row"><span>Status</span><b id="status">🟢 active</b></div>
+      <div class="btns">
+        <button id="decryptBtn">DEMO 🔓 Decrypt my policy (owner only)</button>
+        <button id="freezeBtn" class="danger">DEMO 🧊 Panic freeze router</button>
+        <button id="resetBtn">DEMO ↺ Reset demo</button>
+      </div>
+      <label>Per-tx cap $ <input id="capTxInput" type="range" min="10" max="200" step="10" value="50"><span id="capTxVal">50</span></label>
+      <label>Period cap $ <input id="capPeriodInput" type="range" min="50" max="500" step="10" value="120"><span id="capPeriodVal">120</span></label>
+    </section>
+
+    <section class="card">
+      <h2>⚔️ DEMO — Router / attacker attempts (simulation)</h2>
+      <p class="muted">Every attempt submits an <b>encrypted amount</b>. The contract checks it homomorphically.
+      Pass and block emit the <b>identical generic event</b>.</p>
+      <div class="btns col">
+        <button id="legitBtn">DEMO ✅ Legit swap — pull $40</button>
+        <button id="drainBtn" class="danger">DEMO 💀 Butter-style drain — pull $900, no new signature</button>
+        <button id="slowBtn">DEMO 🐌 Slow-drain probe — pull $50 repeatedly</button>
+        <button id="strangerBtn">DEMO 🚫 Non-whitelisted attacker — pull $10</button>
+      </div>
+      <h3>What the attacker sees</h3>
+      <pre id="attackerView">capPerTx:  ████████ (encrypted)
+capPeriod: ████████ (encrypted)
+spent:     ████████ (encrypted)
+balance:   ████████ (encrypted)
+→ cannot compute a safe drain amount</pre>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>📜 DEMO — Attacker view (public onchain event)</h2>
+    <p class="muted">This is all a public observer/attacker gets: the <b>identical</b> <code>SpendAttempted</code>
+    event for pass and block — no amount, no result, no which-limit-failed.</p>
+    <ul id="attackerLog" class="loglist"></ul>
+    <h3>DEMO — Result log (owner/demo only — the attacker cannot see this)</h3>
+    <ul id="log" class="loglist"></ul>
+  </section>
+
+  <section class="card">
+    <h2>🔐 What stays encrypted / who can decrypt</h2>
+    <table>
+      <tr><th>Data</th><th>Owner</th><th>Auditor (granted, expiring)</th><th>Router</th><th>Public / attacker</th></tr>
+      <tr><td>Per-tx &amp; policy-period caps (scoped spender)</td><td>✅ decrypt</td><td>👁️ read-only, scoped</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Cumulative spent (scoped) / vault balance (vault-wide)</td><td>✅ decrypt</td><td>👁️ spent read-only; balance ❌ not shared (includeBalance=false)</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Spend amount</td><td>—</td><td>❌</td><td>knows own request</td><td>❌ encrypted</td></tr>
+      <tr><td>Pass / block result</td><td>✅</td><td>inferable from spent/balance deltas</td><td>✅ binary only</td><td>generic event only</td></tr>
+      <tr><td>Whitelist, expiry, freeze</td><td>✅</td><td>✅</td><td>✅</td><td>✅ plaintext by design</td></tr>
+    </table>
+    <h3>👁️ DEMO — Auditor selective disclosure (simulation)</h3>
+    <p class="muted">Owner grants an auditor <b>read-only</b> decrypt access to one spender's caps/spent <b>only</b> (includeBalance=false — no vault balance), with an expiry.
+    The auditor can never move funds. Honest ACL limit: revocation stops <b>future</b> handles being shared;
+    handles already granted cannot be un-granted onchain.</p>
+    <div class="row"><span>Auditor access</span><b id="auditorStatus">🚫 none</b></div>
+    <pre id="auditorView">auditor sees: nothing (no grant)</pre>
+    <div class="btns">
+      <button id="grantAuditorBtn">DEMO 👁️ Grant auditor read-only (7 days)</button>
+      <button id="revokeAuditorBtn" class="danger">DEMO 🚫 Revoke auditor</button>
+    </div>
+    <p class="muted">Honest limit: BlindGuard protects funds inside the vault. Approvals you already granted
+    to other contracts must still be revoked — no firewall can cancel them for you.</p>
+  </section>
+
+  <section class="card">
+    <h2>⛓️ LIVE onchain (BSC testnet, chain 97) — Zama SDK, real testnet transactions</h2>
+    <div id="overrideBanner" class="banner" hidden></div>
+    <p class="muted">Real ERC-7984 settlement in cUSDCMock
+    (<code>0xbD875FBC6048461f703691793049Da082CeF9e78</code>). The simulation above is labelled DEMO;
+    writes in this panel are real BSC-testnet transactions (you need a wallet + testnet tBNB for gas);
+    reads/decryption use RPC + Zama relayer. Before <b>any</b> write, the app verifies onchain that the
+    guard's <code>token()</code> is the expected cUSDCMock and aborts otherwise.
+    <b>Safe order: set policy → decrypt-verify the caps → only then shield funds in.</b>
+    ⚠️ <b>The shared v12 vault below is owned by a multisig with a timelock (3600s) — it is
+    inspect-only.</b> Owner actions there revert for you and shielding into it would trap
+    funds, so this page blocks them. <b>Creating your own vault (Step 2) is REQUIRED</b>
+    to use BlindGuard; it is not optional.</p>
+    <div class="row"><span>Active BlindGuard vault (EIP-55 checksummed)</span><b id="contractAddr">deployed on BSC testnet — see README deploy steps</b></div>
+    <div class="row"><span>Active vault source</span><b id="vaultSource">shared inspect-only vault — create your own (Step 2, required)</b></div>
+    <div class="row"><span>Source verification</span><b id="sourcifyLink">—</b></div>
+
+    <h3>LIVE Step 1 — Connect (0 transactions)</h3>
+    <div class="btns">
+      <button id="connectBtn">LIVE 🔌 Connect wallet, BSC testnet (0 tx · wallet prompt)</button>
+    </div>
+
+    <h3>LIVE Step 2 (REQUIRED) — Deploy my BlindGuard: your own vault, you are the owner</h3>
+    <p class="muted">Judges: <b>you must do this step</b> — the shared vault is multisig-owned and
+    timelocked, so policy/freeze/withdraw/auditor actions there revert for you and shielding
+    into it would trap funds (this page blocks those). Create a fresh BlindGuard owned by
+    <b>your</b> wallet through the factory, then Steps 3–7 below act on your vault
+    (it stays active when you reconnect as the spender in Step 6). 1 transaction, testnet gas only,
+    no funds move; the app verifies the new vault's <code>token()</code> is cUSDCMock and
+    <code>owner()</code> is you before switching, and remembers it in this browser
+    (<code>localStorage</code>); on later visits the stored vault is re-verified onchain
+    (code/token/owner/factory listing) before any write is allowed. Connect your wallet (Step 1) first.</p>
+    <div class="row"><span>BlindGuardFactory</span><b id="factoryAddr">not configured</b></div>
+    <div class="row"><span>My vault</span><b id="myVaultAddr">none yet</b></div>
+    <p class="warn" id="factoryHelp" hidden></p>
+    <div class="btns">
+      <button id="deployMineBtn" disabled>LIVE 🏭 Deploy my BlindGuard (1 tx)</button>
+      <button id="useSharedBtn" hidden>Inspect shared vault instead — read-only (0 tx)</button>
+      <button id="useMineBtn" hidden>Use my vault (0 tx)</button>
+    </div>
+
+    <h3>LIVE Step 3 — Set encrypted policy BEFORE shielding (1 transaction; on YOUR vault from Step 2)</h3>
+    <p class="muted">⚠️ Clipboard-paste risk: malware can swap a copied address. The confirm dialog echoes the
+    full checksummed address, caps and expiry — compare character-by-character against a trusted source.
+    Only whitelist spender contracts that bind initiator + recipient; never a generic multicall/forwarder.</p>
+    <div class="btns">
+      <input id="spenderInput" placeholder="Router / spender address 0x… (EIP-55 checksummed)" size="44">
+      <button id="ephemeralBtn">LIVE 🎭 Which spender address? Paste a wallet you control (0 tx · no keys generated)</button>
+      <button id="policyBtn">LIVE 🔐 Set encrypted policy $50/tx · $120 per 1-day period · 7d expiry (1 tx, setPolicyWithPeriod)</button>
+    </div>
+
+    <h3>LIVE Step 4 — Decrypt-verify the policy you just set (1 transaction + up to 1 signature)</h3>
+    <p class="muted">Decrypt permit, explained before you click: the wallet may ask for <b>one EIP-712 signature</b>
+    (not a transaction, cannot move funds) authorising decryption <b>only for the BlindGuard + cUSDCMock
+    contracts</b>. The Zama SDK stores the permit in your browser until it expires (SDK-managed TTL; expired
+    permits are dropped and you re-sign then) — while a valid permit exists, no new signature is asked.
+    The 1 transaction is <code>grantBalanceView</code>, which shares the current balance handle with you.</p>
+    <div class="btns">
+      <button id="liveDecryptBtn">LIVE 🔓 Decrypt-verify my policy (owner; 1 tx + up to 1 signature)</button>
+    </div>
+
+    <h3>LIVE Step 5 — Fund YOUR vault, only after Step 4 checks out</h3>
+    <div class="btns">
+      <button id="mintBtn">LIVE 🪙 Mint 1,000 USDCMock test tokens (1 tx)</button>
+      <button id="shieldBtn">LIVE 🛡️ Shield $1,000 into vault (2 txs: exact-amount approve + wrap)</button>
+    </div>
+
+    <h3>LIVE Step 6 — Spend attempts (connect AS the spender/router first)</h3>
+    <p class="muted">A spend is checked against the <b>connected wallet's</b> policy (<code>msg.sender</code>),
+    so reconnect with the spender account for these two buttons.</p>
+    <div class="btns">
+      <button id="liveLegitBtn">LIVE ✅ Legit spend $40 as spender (1 tx)</button>
+      <button id="liveDrainBtn" class="danger">LIVE 💀 Butter drain $900 as spender (1 tx)</button>
+    </div>
+
+    <h3>LIVE Step 7 — Panic controls &amp; exit (owner)</h3>
+    <div class="btns">
+      <button id="liveFreezeBtn" class="danger">LIVE 🧊 Panic freeze spender (1 tx)</button>
+      <button id="liveUnfreezeBtn">LIVE 🟢 Unfreeze spender (1 tx)</button>
+      <button id="liveRevokeBtn" class="danger">LIVE 🚫 Revoke policy (1 tx)</button>
+      <button id="unshieldBtn">LIVE ↩️ Withdraw + unshield $100 (3 txs)</button>
+      <button id="activityBtn">LIVE 📜 Onchain activity (0 tx · read-only)</button>
+    </div>
+
+    <h3>LIVE — Timelock queue: execute after ETA, or cancel (owner)</h3>
+    <p class="muted">If your vault has a timelock enabled, policy/withdraw/global-cap changes are
+    <b>queued first and do nothing until executed after their ETA</b>. Check the queue, execute
+    each item once its ETA passes (buttons refuse early, before signing), or cancel all queued
+    actions for the spender above. A queued step is <b>not</b> done until its execute receipt succeeds.</p>
+    <div class="btns">
+      <button id="enableTimelockBtn">LIVE 🕐 Enable timelock 3600s on my vault (1 tx · delay can only increase)</button>
+      <button id="queueStatusBtn">LIVE 🕐 Queue status / ETAs (0 tx · read-only)</button>
+      <button id="executePolicyBtn">LIVE ▶️ Execute queued policy (1 tx)</button>
+      <button id="executeWithdrawBtn">LIVE ▶️ Execute queued withdraw (1 tx)</button>
+      <button id="executeGlobalCapBtn">LIVE ▶️ Execute queued global cap (1 tx)</button>
+      <button id="cancelQueuedBtn" class="danger">LIVE ✖️ Cancel queued policy/withdraw/caps/global-cap (1 tx)</button>
+    </div>
+    <p class="muted">Note: that cancel does <b>not</b> clear sensitive-action queue entries below —
+    the contract has no cancel for them (re-queueing restarts their delay; otherwise they expire).</p>
+
+    <h3>LIVE — Sensitive actions under timelock: queue → wait → execute (owner)</h3>
+    <p class="muted">When your vault's timelock is enabled, <b>clearBoundPolicy, unfreeze,
+    unfreezeAll, grantAuditor, setGuardian (change) and transferOwnership revert if called
+    directly</b>. Queue the action hash first (<code>queueSensitiveAction</code> — nothing
+    changes yet), wait out the timelock delay, then execute with the <b>exact same
+    parameters</b> (<code>executeQueuedSensitiveAction</code>) within 7 days of the ETA.
+    Freeze / freezeAll / revoke / revokeAuditor stay instant (panic path).
+    There is <b>no onchain cancel</b> for a queued sensitive action: the cancel button below
+    only re-queues the same hash to <b>restart its delay</b>; otherwise the entry expires
+    after ETA + 7 days. Kinds: 1 clearBoundPolicy (a = spender above) · 3 unfreeze
+    (a = spender above) · 4 unfreezeAll · 5 grantAuditor (a = auditor below, b = spender
+    above, 7-day expiry, includeBalance=false) · 6 setGuardian (a = target below; blank
+    removes the guardian) · 7 transferOwnership (a = target below; the new owner must then
+    call acceptOwnership). The last queued parameters are remembered in this browser so
+    execute resubmits them exactly.</p>
+    <div class="btns">
+      <select id="sensitiveKind">
+        <option value="1">1 · clearBoundPolicy (spender above)</option>
+        <option value="3" selected>3 · unfreeze (spender above)</option>
+        <option value="4">4 · unfreezeAll</option>
+        <option value="5">5 · grantAuditor (auditor + spender, no balance)</option>
+        <option value="6">6 · setGuardian (target below; blank = remove)</option>
+        <option value="7">7 · transferOwnership (target below)</option>
+      </select>
+      <input id="sensitiveTargetInput" placeholder="Target for kind 6/7: new guardian / new owner 0x…" size="44">
+      <button id="queueSensitiveBtn">LIVE 🕐 Queue sensitive action (1 tx · hash only, nothing changes yet)</button>
+      <button id="executeSensitiveBtn">LIVE ▶️ Execute queued sensitive action (1 tx · after ETA)</button>
+      <button id="cancelSensitiveBtn" class="danger">LIVE ✖️ Cancel sensitive action = re-queue to restart delay (1 tx · no true cancel onchain)</button>
+    </div>
+
+    <h3>LIVE — Auditor selective disclosure (read-only, caps/spent only)</h3>
+    <p class="warn">⚠️ Before granting: handles already shared <b>cannot be un-granted</b> — revoke/expiry only
+    stop future handles. This page grants with <code>includeBalance=false</code>: the auditor sees
+    the scoped spender's caps/spent <b>only — no vault balance</b>. Short expiries; re-policy
+    after revoke/re-scope before granting a replacement auditor.</p>
+    <div class="btns">
+      <input id="auditorInput" placeholder="Auditor address 0x… (EIP-55 checksummed, read-only, 7 days)" size="44">
+      <button id="liveGrantAuditorBtn">LIVE 👁️ Grant auditor (1 tx)</button>
+      <button id="liveRevokeAuditorBtn" class="danger">LIVE 🚫 Revoke auditor (1 tx)</button>
+      <button id="liveAuditorDecryptBtn">LIVE 🔓 Decrypt as auditor (1 tx + up to 1 signature)</button>
+    </div>
+    <p class="muted">Auditor decrypt uses the same permit flow as Step 4 (EIP-712 signature scoped to
+    BlindGuard + cUSDCMock, stored by the SDK until expiry; the 1 tx is <code>refreshAuditorView</code>).
+    Connect as the granted auditor.</p>
+    <pre id="liveOut"></pre>
+    <pre id="chainOut"></pre>
+    <ul id="liveLog" class="loglist"></ul>
+  </section>
+</main>
+<footer>BlindGuard · Zama Developer Program Season 6 · BNB Privacy Hackathon (HackQuest)</footer>
+</body>
+</html>

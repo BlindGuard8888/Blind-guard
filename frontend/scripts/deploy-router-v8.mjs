@@ -1,0 +1,14 @@
+import { readFileSync } from 'node:fs';
+import { createPublicClient, createWalletClient, defineChain, http } from 'viem';
+import { privateKeyToAccount } from 'viem/accounts';
+const RPC='https://bsc-testnet-rpc.publicnode.com';
+const GUARD='0xaC1Ad6d28F0d519120ef6a46901bE3D5523131d8';
+const owner=privateKeyToAccount(process.env.DEPLOYER_PRIVATE_KEY);
+const router=privateKeyToAccount(process.env.ALICE_PRIVATE_KEY);
+const chain=defineChain({id:97,name:'BNB Smart Chain Testnet',nativeCurrency:{name:'tBNB',symbol:'tBNB',decimals:18},rpcUrls:{default:{http:[RPC]}}});
+const pc=createPublicClient({chain,transport:http(RPC)});
+const wc=createWalletClient({account:owner,chain,transport:http(RPC)});
+const art=JSON.parse(readFileSync(process.env.HOME+'/workspace/proactivity/blindguard-v8-2712/zama-hackquest/contracts/artifacts/contracts/BoundSpendRouter.sol/BoundSpendRouter.json','utf8'));
+const hash=await wc.deployContract({abi:art.abi,bytecode:art.bytecode,args:[GUARD,router.address,router.address]});
+const r=await pc.waitForTransactionReceipt({hash});
+console.log(JSON.stringify({boundRouter:r.contractAddress,hash,status:r.status}));

@@ -1,0 +1,7 @@
+BlindGuard v9 targeted mutation (2026-12-27, test/BlindGuardV9.ts per mutant)
+M-v9-1 cooldown check removed -> KILLED
+M-v9-2 timelock ETA check removed -> KILLED
+M-v9-3 rotate skipped on revoke -> KILLED
+M-v9-4 timelock gate on setGlobalCap removed -> KILLED
+4/4 targeted v9 mutants killed. Not a full-framework mutation score;
+historical pre-v6 campaign remains 20/20 targeted mutants.

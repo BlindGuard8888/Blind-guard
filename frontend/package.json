@@ -1,0 +1,24 @@
+{
+  "name": "blindguard-frontend",
+  "version": "1.0.0",
+  "description": "BlindGuard demo + live Zama SDK mode (BSC testnet, ERC-7984 cUSDCMock)",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@zama-fhe/sdk": "^3.10.0",
+    "viem": "^2.58.15"
+  },
+  "type": "module"
+}

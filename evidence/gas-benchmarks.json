@@ -1,0 +1,360 @@
+{
+  "generatedAt": "2026-12-27T02:47:48.009Z",
+  "command": "cd contracts && npx hardhat run scripts/gas-benchmark.ts",
+  "localNetwork": {
+    "chainId": 31337,
+    "note": "Hardhat EDR simulated + FHEVM mock host + MockERC7984"
+  },
+  "scenario": "Shield $1,000; policy cap $50/tx, $120/period, 7d; warm-up pass $10; 3x (pass $10, blocked $900); freeze; unfreeze; grantAuditor 7d scoped; revokeAuditor; withdraw $100; grantBalanceView x2; re-policy; revoke.",
+  "local": {
+    "setPolicy": {
+      "samples": [
+        {
+          "op": "setPolicy",
+          "label": "first policy, cap $50/tx $120/period (cold)",
+          "gasUsed": 1263281,
+          "hash": "0xf8a2c77792722b4005ad603889a85ee29dd4c7b60cf93021cb4ea403572d1ba5"
+        },
+        {
+          "op": "setPolicy",
+          "label": "re-policy same caps (warm, resets spent)",
+          "gasUsed": 1076580,
+          "hash": "0x0b3e31be92081c9ae1443173b7fec3c8f87d1744a33a9401bbd021d0376d3551"
+        }
+      ],
+      "medianGasUsed": 1169931
+    },
+    "requestSpendPass": {
+      "samples": [
+        {
+          "op": "requestSpendPass",
+          "label": "pass $10 sample 1",
+          "gasUsed": 2182107,
+          "hash": "0xe911f8c0723a4c5ed19bb5d2706f61d703aa20002680134251c4468b94e160a5"
+        },
+        {
+          "op": "requestSpendPass",
+          "label": "pass $10 sample 2",
+          "gasUsed": 2182095,
+          "hash": "0x13d89dd21f29251115f46819f09bdfa37794af80000971fc8b175571fc5c0c8d"
+        },
+        {
+          "op": "requestSpendPass",
+          "label": "pass $10 sample 3",
+          "gasUsed": 2182095,
+          "hash": "0xdcaeadfa1c49ae20dd73d31e081ed0e07cfc6c1434326b2cb3d5cb0b7edbed22"
+        }
+      ],
+      "medianGasUsed": 2182095
+    },
+    "requestSpendBlocked": {
+      "samples": [
+        {
+          "op": "requestSpendBlocked",
+          "label": "blocked $900 drain sample 1",
+          "gasUsed": 1983086,
+          "hash": "0x9bdcc547d8bf895b64c089dd35002a151429ca9c61c15cc58920cbbc3208128e"
+        },
+        {
+          "op": "requestSpendBlocked",
+          "label": "blocked $900 drain sample 2",
+          "gasUsed": 1983122,
+          "hash": "0xa3cc83e3dfe2aa371bffded2112328920b0b06f03cddfae1f8dbb5c7431fe002"
+        },
+        {
+          "op": "requestSpendBlocked",
+          "label": "blocked $900 drain sample 3",
+          "gasUsed": 1983134,
+          "hash": "0x43c8efd6c894c564f7bcbf3b02b264a1aab7ecd819573d84e63499fb36764e89"
+        }
+      ],
+      "medianGasUsed": 1983122
+    },
+    "freeze": {
+      "samples": [
+        {
+          "op": "freeze",
+          "label": "freeze router",
+          "gasUsed": 28052,
+          "hash": "0xd05757cad8a32aa769363214c1ca90bbcdf6d5a05b65afc8105fcf68c64e887a"
+        }
+      ],
+      "medianGasUsed": 28052
+    },
+    "unfreeze": {
+      "samples": [
+        {
+          "op": "unfreeze",
+          "label": "unfreeze router",
+          "gasUsed": 28013,
+          "hash": "0xc2650e41a2b81e36fe27c9af5d723e4f781d321d141c0cb9ad76facefd18115f"
+        }
+      ],
+      "medianGasUsed": 28013
+    },
+    "revoke": {
+      "samples": [
+        {
+          "op": "revoke",
+          "label": "revoke router policy",
+          "gasUsed": 28051,
+          "hash": "0xfd1e3316220048236c928c7606cab838b1a36e05492062f51995fcbe0af9f093"
+        }
+      ],
+      "medianGasUsed": 28051
+    },
+    "grantAuditor": {
+      "samples": [
+        {
+          "op": "grantAuditor",
+          "label": "grant auditor 7d, scoped to router",
+          "gasUsed": 295578,
+          "hash": "0x5670e144d93e1874de3b88916fed46d50cbb4fd513b1e3ea5ab27d3658b676ed"
+        }
+      ],
+      "medianGasUsed": 295578
+    },
+    "revokeAuditor": {
+      "samples": [
+        {
+          "op": "revokeAuditor",
+          "label": "revoke auditor",
+          "gasUsed": 31875,
+          "hash": "0x73c0e64e2db175c9cb16a8be1abd25f5fa3a2dd82f161bd65a06069e9e3b825d"
+        }
+      ],
+      "medianGasUsed": 31875
+    },
+    "withdraw": {
+      "samples": [
+        {
+          "op": "withdraw",
+          "label": "owner withdraw $100",
+          "gasUsed": 960652,
+          "hash": "0xab4c8ed415847c5493a9c8e8b7c1fa541cf765b826ec1338177c56d0e774c03f"
+        }
+      ],
+      "medianGasUsed": 960652
+    },
+    "grantBalanceView": {
+      "samples": [
+        {
+          "op": "grantBalanceView",
+          "label": "after setPolicy",
+          "gasUsed": 59133,
+          "hash": "0x1d39dcfad03bd1baae3e0209ee169df9b2da947e1c2652f6d1b1721e2f11eea6"
+        },
+        {
+          "op": "grantBalanceView",
+          "label": "after withdraw (repeat)",
+          "gasUsed": 59133,
+          "hash": "0xceeab9af96e6f006a514f6eec4279e6e55f2561d93e77621074f9de06d3dd0e0"
+        }
+      ],
+      "medianGasUsed": 59133
+    }
+  },
+  "allLocalSamplesIncludingWarmup": [
+    {
+      "op": "setPolicy",
+      "label": "first policy, cap $50/tx $120/period (cold)",
+      "gasUsed": 1263281,
+      "hash": "0xf8a2c77792722b4005ad603889a85ee29dd4c7b60cf93021cb4ea403572d1ba5"
+    },
+    {
+      "op": "grantBalanceView",
+      "label": "after setPolicy",
+      "gasUsed": 59133,
+      "hash": "0x1d39dcfad03bd1baae3e0209ee169df9b2da947e1c2652f6d1b1721e2f11eea6"
+    },
+    {
+      "op": "requestSpendPass",
+      "label": "warm-up pass $10 (excluded from median)",
+      "gasUsed": 2207511,
+      "hash": "0x4dce410765792e390068fa9a616c487a309db00df527fba780cc2fa8de4d9e98"
+    },
+    {
+      "op": "requestSpendPass",
+      "label": "pass $10 sample 1",
+      "gasUsed": 2182107,
+      "hash": "0xe911f8c0723a4c5ed19bb5d2706f61d703aa20002680134251c4468b94e160a5"
+    },
+    {
+      "op": "requestSpendBlocked",
+      "label": "blocked $900 drain sample 1",
+      "gasUsed": 1983086,
+      "hash": "0x9bdcc547d8bf895b64c089dd35002a151429ca9c61c15cc58920cbbc3208128e"
+    },
+    {
+      "op": "requestSpendPass",
+      "label": "pass $10 sample 2",
+      "gasUsed": 2182095,
+      "hash": "0x13d89dd21f29251115f46819f09bdfa37794af80000971fc8b175571fc5c0c8d"
+    },
+    {
+      "op": "requestSpendBlocked",
+      "label": "blocked $900 drain sample 2",
+      "gasUsed": 1983122,
+      "hash": "0xa3cc83e3dfe2aa371bffded2112328920b0b06f03cddfae1f8dbb5c7431fe002"
+    },
+    {
+      "op": "requestSpendPass",
+      "label": "pass $10 sample 3",
+      "gasUsed": 2182095,
+      "hash": "0xdcaeadfa1c49ae20dd73d31e081ed0e07cfc6c1434326b2cb3d5cb0b7edbed22"
+    },
+    {
+      "op": "requestSpendBlocked",
+      "label": "blocked $900 drain sample 3",
+      "gasUsed": 1983134,
+      "hash": "0x43c8efd6c894c564f7bcbf3b02b264a1aab7ecd819573d84e63499fb36764e89"
+    },
+    {
+      "op": "freeze",
+      "label": "freeze router",
+      "gasUsed": 28052,
+      "hash": "0xd05757cad8a32aa769363214c1ca90bbcdf6d5a05b65afc8105fcf68c64e887a"
+    },
+    {
+      "op": "unfreeze",
+      "label": "unfreeze router",
+      "gasUsed": 28013,
+      "hash": "0xc2650e41a2b81e36fe27c9af5d723e4f781d321d141c0cb9ad76facefd18115f"
+    },
+    {
+      "op": "grantAuditor",
+      "label": "grant auditor 7d, scoped to router",
+      "gasUsed": 295578,
+      "hash": "0x5670e144d93e1874de3b88916fed46d50cbb4fd513b1e3ea5ab27d3658b676ed"
+    },
+    {
+      "op": "revokeAuditor",
+      "label": "revoke auditor",
+      "gasUsed": 31875,
+      "hash": "0x73c0e64e2db175c9cb16a8be1abd25f5fa3a2dd82f161bd65a06069e9e3b825d"
+    },
+    {
+      "op": "withdraw",
+      "label": "owner withdraw $100",
+      "gasUsed": 960652,
+      "hash": "0xab4c8ed415847c5493a9c8e8b7c1fa541cf765b826ec1338177c56d0e774c03f"
+    },
+    {
+      "op": "grantBalanceView",
+      "label": "after withdraw (repeat)",
+      "gasUsed": 59133,
+      "hash": "0xceeab9af96e6f006a514f6eec4279e6e55f2561d93e77621074f9de06d3dd0e0"
+    },
+    {
+      "op": "setPolicy",
+      "label": "re-policy same caps (warm, resets spent)",
+      "gasUsed": 1076580,
+      "hash": "0x0b3e31be92081c9ae1443173b7fec3c8f87d1744a33a9401bbd021d0376d3551"
+    },
+    {
+      "op": "revoke",
+      "label": "revoke router policy",
+      "gasUsed": 28051,
+      "hash": "0xfd1e3316220048236c928c7606cab838b1a36e05492062f51995fcbe0af9f093"
+    }
+  ],
+  "passVsBlocked": {
+    "local": {
+      "passMedianGasUsed": 2182095,
+      "blockedMedianGasUsed": 1983122,
+      "deltaBlockedMinusPass": -198973,
+      "deltaPctOfPass": -9.1184
+    },
+    "onchainV4": {
+      "passGasUsed": [
+        1124732,
+        1124756,
+        1124756
+      ],
+      "blockedGasUsed": 1124756,
+      "deltaVsFirstPass": 24,
+      "deltaVsWarmPass": 0,
+      "deltaPctOfFirstPass": 0.0021
+    }
+  },
+  "onchainV4": {
+    "contract": "0x2303290061ea14ccec8094eab7cc79726895445c",
+    "chainId": 97,
+    "setPolicy": {
+      "label": "setPolicy cap50/period120",
+      "hash": "0x32ec3f98e74771e944bc1549dc5a107770b138402a4a29f98e523b24f45f97c1",
+      "gasUsed": 853047
+    },
+    "requestSpendPass": [
+      {
+        "label": "legitSpend40",
+        "hash": "0x84f83fc71cec044e96798a77cff17ed793b0e714d7f8190c1db3a6b0022f5bec",
+        "gasUsed": 1124732
+      },
+      {
+        "label": "spendAfterUnfreeze10 (spent 40->50, not reset)",
+        "hash": "0xb0b9ce85d99a450004a1309728be981013285b331c980277a0572fdbcabc1999",
+        "gasUsed": 1124756
+      },
+      {
+        "label": "spendAfterAuditorRevoke10 (spent 50->60)",
+        "hash": "0x76db8e0e9fd2af400335accfd0388e7ca65f078436feca0565245736211fb3d9",
+        "gasUsed": 1124756
+      }
+    ],
+    "requestSpendBlocked": [
+      {
+        "label": "butterDrain900",
+        "hash": "0x57fb56471792036f5fe3d6c273e0ec1f53f1b6aa809f05c3edd1a354da148213",
+        "gasUsed": 1124756
+      }
+    ],
+    "freeze": {
+      "label": "freezeRouter",
+      "hash": "0xf00acac78a00d311e859a9ad8d21f85250ce4ff9f1c252fe40bf014f5f2ef4b9",
+      "gasUsed": 28052
+    },
+    "unfreeze": {
+      "label": "unfreezeRouter",
+      "hash": "0x5cbfa994e233d080e452bd558138ca876b00b0086ef758de3093e1bf0d259221",
+      "gasUsed": 28013
+    },
+    "revoke": null,
+    "grantAuditor": {
+      "label": "grantAuditor7d",
+      "hash": "0xb6d1a309ee4f158ff7ad3b17bf0defe3d623f79a8822604d8d9b0cabedcdd7a5",
+      "gasUsed": 300862
+    },
+    "revokeAuditor": {
+      "label": "revokeAuditor",
+      "hash": "0xd4b489c47a6646cfdf81cdec205ea8eb4d27979eb181d07774082e7598eae86f",
+      "gasUsed": 31884
+    },
+    "withdraw": null,
+    "grantBalanceView": null,
+    "deployBlindGuard": {
+      "label": "deployBlindGuardV4",
+      "hash": "0x3366e7522908e536f35d31404dbac88ae9b85dea5a31205cea063c8ca8118a03",
+      "gasUsed": 2439483
+    },
+    "wrapIntoVault1000": {
+      "label": "wrapIntoVault1000",
+      "hash": "0xb93ab79031aa91fe2e392fff67cd7f6bde3294267ec05b195a8182b7d7e2014d",
+      "gasUsed": 376949
+    }
+  },
+  "supplementary": {
+    "grantBalanceViewV3": {
+      "contract": "0x3d5735098b2f623398e0b713591572a4f5f0702c",
+      "hash": "0xb18dc0214e949d74862f5fb2fc14938b9a5a7f81cba97e5975b72401fcf14587",
+      "gasUsed": 84130,
+      "note": "v3 contract, not v4; v4 smoke flow never called grantBalanceView"
+    }
+  },
+  "caveats": [
+    "Local gas uses the FHEVM mock host and MockERC7984: FHE-op and ACL pricing differ from the real Zama coprocessor + real ERC-7984 cUSDCMock on BSC testnet, so absolute local figures do not predict live gas.",
+    "Use the v4 onchain column as live-cost ground truth; use local figures for relative ordering and the pass-vs-blocked delta.",
+    "revoke, withdraw and grantBalanceView were not exercised in the v4 smoke flow, so they have no v4 receipt; grantBalanceView v3 receipt is listed separately and is not a v4 measurement.",
+    "First-call (cold storage) vs repeat-call (warm) samples are labelled; medians mix them only where stated (setPolicy, grantBalanceView)."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "version": "v7 + factory (global cap, period reset, ownership transfer, guardian)",
+  "blindGuard": "0x4ea1DF14D16164dDdD69Ec158e812125A4f36aBA",
+  "factory": "0xcb2cab24084d609e75941965e3067ea7658bcc2b",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "underlying": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+  "owner": "0xA6cc8C1Ba9476264733e3eFE301FBFEEd3e2C7ae",
+  "demoRouter": "0xB1f4c17692AE3019749222482509C18B5E49615E",
+  "explorer": "https://testnet.bscscan.com/address/0x4ea1DF14D16164dDdD69Ec158e812125A4f36aBA",
+  "factoryExplorer": "https://testnet.bscscan.com/address/0xcb2cab24084d609e75941965e3067ea7658bcc2b",
+  "smokeResults": [
+    {
+      "label": "deployBlindGuardFactory",
+      "hash": null,
+      "address": "0xcb2cab24084d609e75941965e3067ea7658bcc2b",
+      "note": "deployed via hardhat run 2026-12-27"
+    },
+    {
+      "label": "createVault",
+      "hash": "0xa51c9d3696069a3702c152a446fc699fa721aa37f6024715e206874acd372178",
+      "address": "0x4ea1DF14D16164dDdD69Ec158e812125A4f36aBA"
+    },
+    {
+      "label": "wrapIntoVault1000",
+      "hash": "0x4912cfa6dc47ff6c57ce9a625b93762a52fb35746e25832da1bb62bfd6ceadf1"
+    },
+    {
+      "label": "setPolicyWithPeriod cap50/period120/1day",
+      "hash": "0xb0001aa558cf356d31e50564c8aba332fdfd544e1d17c1985ce6ba93a4393e38",
+      "status": "success",
+      "gasUsed": "927702",
+      "at": "2026-12-27T06:35:32.584Z"
+    },
+    {
+      "label": "setGlobalCap200",
+      "hash": "0x31a8fe3997d9212f822531bccc2e697191a05f1fbcb7bf24c5842e31bda3aca3",
+      "status": "success",
+      "gasUsed": "311837",
+      "at": "2026-12-27T06:35:50.177Z"
+    },
+    {
+      "label": "legitSpend40",
+      "hash": "0xac1d82fcff82a705abcc99c2fe3c128598c55c1991bd15b79d063d87aaad418e",
+      "status": "success",
+      "gasUsed": "1446858",
+      "at": "2026-12-27T06:36:07.044Z",
+      "outcome": {
+        "pass": true,
+        "transferredUSD": 40,
+        "spentUSD": 40,
+        "expectPass": true,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "butterDrain900",
+      "hash": "0x6be078659808fca02ecd251bdb5960db1a18422a98be54df6d38b8593ea2ccff",
+      "status": "success",
+      "gasUsed": "1446858",
+      "at": "2026-12-27T06:36:35.069Z",
+      "outcome": {
+        "pass": false,
+        "transferredUSD": 0,
+        "spentUSD": 40,
+        "expectPass": false,
+        "verdict": "PASS"
+      }
+    }
+  ],
+  "smoke": {
+    "legitSpend40": "pass, 40 cUSDCMock settled",
+    "butterDrain900": "blocked, 0 moved"
+  },
+  "deployedAt": "2026-12-27T06:36:50.502Z"
+}

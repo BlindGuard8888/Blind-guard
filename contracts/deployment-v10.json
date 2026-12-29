@@ -1,0 +1,238 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "version": "v10 + factory + bound router + timelock(setPolicy/withdraw)/cooldown7d/rotate/multisig",
+  "blindGuard": "0x13dc3aAF08B6F527b70FE8E38d43f03f2e9c3E0C",
+  "factory": "0xc11d04f9fd2cf77bcfd63f782eddf1d3e0db7257",
+  "boundRouter": "0xc76cfbb87290fd07501b423790da9e3113775f28",
+  "multisig": "0x01584ea26f62afe59e38c9c055c687f3420c9584",
+  "timelockDelay": 3600,
+  "probeCooldown": 3600,
+  "guardian": "0xe661ee7219873b886890aF68745496FcF7e6a16c",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "underlying": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+  "owner": "0x01584Ea26F62AFE59E38c9c055c687f3420c9584",
+  "deployer": "0xA6cc8C1Ba9476264733e3eFE301FBFEEd3e2C7ae",
+  "initiatorRecipient": "0xB1f4c17692AE3019749222482509C18B5E49615E",
+  "explorer": "https://testnet.bscscan.com/address/0x13dc3aAF08B6F527b70FE8E38d43f03f2e9c3E0C",
+  "factoryExplorer": "https://testnet.bscscan.com/address/0xc11d04f9fd2cf77bcfd63f782eddf1d3e0db7257",
+  "smokeResults": [
+    {
+      "label": "deployBlindGuardFactoryV10",
+      "hash": "0x1e1ff72ed5f72c98b005572adebfcbe1d70d78cd5192da7290bb788a91575bff",
+      "address": "0xc11d04f9fd2cf77bcfd63f782eddf1d3e0db7257",
+      "gasUsed": "5311498",
+      "at": "2026-12-28T08:09:52.246Z"
+    },
+    {
+      "label": "createVaultWithGuardian",
+      "hash": "0x97350a3357c9d413debae1f22d0cac1d9cf8081d41f8025419447b6339d02033",
+      "status": "success",
+      "gasUsed": "4511693",
+      "at": "2026-12-28T08:09:56.799Z",
+      "address": "0x13dc3aAF08B6F527b70FE8E38d43f03f2e9c3E0C"
+    },
+    {
+      "label": "mintUSDCMock1000",
+      "hash": "0xb6bc74479141557fe49301a597314272d5dc7128ac17445c0e23721974058007",
+      "status": "success",
+      "gasUsed": "35475",
+      "at": "2026-12-28T08:10:01.326Z"
+    },
+    {
+      "label": "approveWrapper",
+      "hash": "0x151ef06cd55b648236798857b8f20a90747bc5a8b35cdacc1c7d850f47e7755b",
+      "status": "success",
+      "gasUsed": "46892",
+      "at": "2026-12-28T08:10:05.854Z"
+    },
+    {
+      "label": "wrapIntoVault1000",
+      "hash": "0x60a786e2e25cf843a89e52a31b5a7fe0ff07db243177842bae3eb990e8e7ae22",
+      "status": "success",
+      "gasUsed": "381761",
+      "at": "2026-12-28T08:10:10.369Z"
+    },
+    {
+      "label": "deployBoundSpendRouter",
+      "hash": "0x0f9ddcaff67739707af298fa43f5f9853e4cc19188855d359885b2db766c9ba6",
+      "address": "0xc76cfbb87290fd07501b423790da9e3113775f28",
+      "gasUsed": "241736",
+      "at": "2026-12-28T08:10:15.376Z"
+    },
+    {
+      "label": "deployOwnerMultisigSample",
+      "hash": "0xc5ddf217fe3de75b9a6c63020d08d74484e7c690d66796ce3415d8f160abb934",
+      "address": "0x01584ea26f62afe59e38c9c055c687f3420c9584",
+      "gasUsed": "684503",
+      "at": "2026-12-28T08:10:20.597Z"
+    },
+    {
+      "label": "setGlobalCap200",
+      "hash": "0xc4347c3bad1fa44e33734b26f97dc7a6a9eb49c92abdf4e7a40f5b8fb8eb7db7",
+      "status": "success",
+      "gasUsed": "313872",
+      "at": "2026-12-28T08:10:43.197Z"
+    },
+    {
+      "label": "setPolicyWithPeriod cap50/period120/1day",
+      "hash": "0xb55014e1ea838e6a76caa8a638556b8c792968e366ce206c1a3274e04a1b837e",
+      "status": "success",
+      "gasUsed": "954076",
+      "at": "2026-12-28T08:10:57.595Z"
+    },
+    {
+      "label": "setBoundPolicy",
+      "hash": "0xc6df1b4c729f180929b6b0bfa6ddbb7c198ffa1c09a56b6549f2ac12a3e6ea86",
+      "status": "success",
+      "gasUsed": "78652",
+      "at": "2026-12-28T08:11:02.078Z"
+    },
+    {
+      "label": "legitBoundSpend40",
+      "hash": "0x2cdea31f8be6aff03f1d65180690c9b661d718f18bc73356360adf8c9143c23a",
+      "status": "success",
+      "gasUsed": "1518954",
+      "at": "2026-12-28T08:11:18.447Z",
+      "outcome": {
+        "pass": true,
+        "transferredUSD": 40,
+        "spentUSD": 40,
+        "expectPass": true,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "butterDrain900Bound",
+      "hash": "0x3aacd367b679e10d37017aaf4b899e7964f92d6f106bf847288b31165c941b42",
+      "status": "success",
+      "gasUsed": "1467654",
+      "at": "2026-12-28T08:11:49.654Z",
+      "outcome": {
+        "pass": false,
+        "transferredUSD": 0,
+        "spentUSD": 40,
+        "expectPass": false,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "enableTimelock3600",
+      "hash": "0xc332145dc1e62f15593956e11313ceebe5ee04baba4302ecca1ab39de11e5854",
+      "status": "success",
+      "gasUsed": "50408",
+      "at": "2026-12-28T08:12:06.528Z"
+    },
+    {
+      "label": "setProbeCooldown3600",
+      "hash": "0xa3900941910da7a42e09d4358f1ef315c2e8d360a0a3920da4bd2b0b925f546d",
+      "status": "success",
+      "gasUsed": "52444",
+      "at": "2026-12-28T08:12:07.062Z"
+    },
+    {
+      "label": "queueWithdraw10",
+      "hash": "0xff022214ebeba13039a2d9de1bd220c373bc46331e5f63bb5f3ee67fafad1f84",
+      "status": "success",
+      "gasUsed": "358499",
+      "at": "2026-12-28T08:12:21.022Z"
+    },
+    {
+      "label": "queueSetPolicy",
+      "hash": "0x737d60687b6e46167374368af97937391da5e34ec4288c873650edb4ef7ed7f3",
+      "status": "success",
+      "gasUsed": "500476",
+      "at": "2026-12-28T08:12:35.306Z"
+    },
+    {
+      "label": "cancelQueuedActions",
+      "hash": "0xbb9696a0423e312267a50c5c6e510daf4a95c97e060482546bcbb5cb52e26a5c",
+      "status": "success",
+      "gasUsed": "62842",
+      "at": "2026-12-28T08:12:40.062Z"
+    },
+    {
+      "label": "transferOwnershipToMultisig",
+      "hash": "0x4d0d519bfd3d90b31cd3410755035007cc29eaa8de759b4eae09dec4e398c3b3",
+      "status": "success",
+      "gasUsed": "51296",
+      "at": "2026-12-28T08:12:44.573Z"
+    },
+    {
+      "label": "multisigSubmitAccept",
+      "hash": "0x0d5733a8b840d4fb434ada19ca6004e0dae0e84719c2ac964315792e5cbe83dd",
+      "status": "success",
+      "gasUsed": "143552",
+      "at": "2026-12-28T08:12:49.145Z"
+    },
+    {
+      "label": "multisigConfirmAccept",
+      "hash": "0x4e93c43fd079c68abbd1b5e7b27178254703d2d75875ab9c0a17df297fbf5212",
+      "status": "success",
+      "gasUsed": "54964",
+      "at": "2026-12-28T08:12:53.670Z"
+    },
+    {
+      "label": "multisigExecuteAccept",
+      "hash": "0x153c9069c9bb0d9750ccdcd9ade0f563d7109dce2814a55da452ec69f4f00ff1",
+      "status": "success",
+      "gasUsed": "232455",
+      "at": "2026-12-28T08:12:58.179Z"
+    },
+    {
+      "label": "multisigSubmitSetGuardian",
+      "hash": "0x5c4d24784f748f9b88e0fcc61e22646060aec0749005427dbea1f4ce8805663b",
+      "status": "success",
+      "gasUsed": "171248",
+      "at": "2026-12-28T08:13:02.797Z"
+    },
+    {
+      "label": "multisigConfirmSetGuardian",
+      "hash": "0x99e917c53eac1845de527a1efe98ea09deb51df0435c2831db74072a23cc0b73",
+      "status": "success",
+      "gasUsed": "54976",
+      "at": "2026-12-28T08:13:03.391Z"
+    },
+    {
+      "label": "multisigExecuteSetGuardian",
+      "hash": "0xc6cdfd2730e636fb1373d7b27541a4838d38f4b38aa880b3143bb98583cb493f",
+      "status": "success",
+      "gasUsed": "96382",
+      "at": "2026-12-28T08:13:07.972Z"
+    }
+  ],
+  "smoke": {
+    "legitBoundSpend40": "pass, 40 cUSDCMock settled to recipient",
+    "butterDrain900Bound": "blocked, 0 moved",
+    "queueWithdrawAndPolicy": "queued live with etas, then cancelled",
+    "ownership": "transferred to OwnerMultisig 2-of-3, guardian re-set via multisig"
+  },
+  "deployedAt": "2026-12-28T08:13:08.684Z",
+  "sourcify": {
+    "blindGuard": {
+      "matchId": "64010531",
+      "creationMatch": "exact_match",
+      "runtimeMatch": "exact_match"
+    },
+    "factory": {
+      "matchId": "64010778",
+      "creationMatch": "exact_match",
+      "runtimeMatch": "exact_match"
+    },
+    "boundRouter": {
+      "matchId": "64010793",
+      "creationMatch": "exact_match",
+      "runtimeMatch": "exact_match"
+    },
+    "multisig": {
+      "matchId": "64010810",
+      "creationMatch": "exact_match",
+      "runtimeMatch": "exact_match"
+    }
+  },
+  "tests": {
+    "contract": "186 passing",
+    "frontend": "77 passing",
+    "coverageBlindGuardSol": "91.88% line / 92.72% statement"
+  }
+}

@@ -1,0 +1,125 @@
+1
+00:00:00,000 --> 00:00:00,932
+BlindGuard.
+
+2
+00:00:00,932 --> 00:00:03,050
+Approvals you can't read.
+
+3
+00:00:03,050 --> 00:00:06,099
+Limits attackers can't read at rest.
+
+4
+00:00:06,099 --> 00:00:10,673
+A confidential approval firewall on the Zama Protocol.
+
+5
+00:00:10,673 --> 00:00:18,890
+Version twelve, the factory, bound router and multisig
+owner are live on BNB Smart Chain testnet.
+
+6
+00:00:18,890 --> 00:00:30,525
+On December twenty-fourth, the ButterSwap router exploit
+reportedly drained about three point two million dollars
+through standing, unlimited approvals.
+
+7
+00:00:30,525 --> 00:00:32,592
+Victims signed nothing new.
+
+8
+00:00:32,592 --> 00:00:38,180
+A public limited approval bounds the loss, but its
+threshold is readable.
+
+9
+00:00:38,180 --> 00:00:42,756
+BlindGuard never gives a router a standing direct
+approval.
+
+10
+00:00:42,756 --> 00:00:53,849
+Funds sit in a vault behind an FHE-encrypted policy: per-
+transaction cap, period cap, cumulative spent, expiry and
+freeze state, all encrypted.
+
+11
+00:00:53,849 --> 00:00:58,270
+Shielding approves the wrapper for the exact amount only.
+
+12
+00:00:58,270 --> 00:01:01,524
+Version twelve keeps metadata minimized.
+
+13
+00:01:01,524 --> 00:01:05,266
+Every action emits one generic Activity event.
+
+14
+00:01:05,266 --> 00:01:10,960
+No spender, auditor or expiry in logs, no public
+relationship getters.
+
+15
+00:01:10,960 --> 00:01:17,549
+Frozen or expired spends settle exactly zero with the same
+event shape as a pass.
+
+16
+00:01:17,549 --> 00:01:23,080
+The frontend can generate one-time spender and recipient
+identities.
+
+17
+00:01:23,080 --> 00:01:25,507
+Live proof on version twelve.
+
+18
+00:01:25,507 --> 00:01:31,782
+A legitimate forty-dollar bound spend settles a real
+confidential transfer.
+
+19
+00:01:31,782 --> 00:01:38,226
+The nine-hundred-dollar Butter-style drain is blocked and
+exactly zero moves.
+
+20
+00:01:38,226 --> 00:01:43,330
+A frozen spend also settles zero, without a revealing
+revert.
+
+21
+00:01:43,330 --> 00:01:49,429
+Evidence: two hundred two contract plus ninety-six
+frontend tests, zero failing.
+
+22
+00:01:49,429 --> 00:01:54,766
+All four live contracts are Sourcify exact match and
+BscScan verified.
+
+23
+00:01:54,766 --> 00:02:01,780
+Ownership sits with a two-of-three multisig, and auditors
+get expiring read-only disclosure.
+
+24
+00:02:01,780 --> 00:02:06,334
+Honest limits: BlindGuard protects funds inside the vault.
+
+25
+00:02:06,334 --> 00:02:09,788
+Old approvals elsewhere still need revoking.
+
+26
+00:02:09,788 --> 00:02:18,660
+Metadata is minimized, not erased, and this is testnet,
+not mainnet-ready without a production wrapper and audit.
+
+27
+00:02:18,660 --> 00:02:24,470
+BlindGuard: approvals you can't read; limits attackers
+can't read at rest.

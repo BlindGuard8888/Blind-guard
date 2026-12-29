@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>BlindGuard v11 — 60-second proof sheet</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b0e14;color:#e6e9f0}
+main{max-width:980px;margin:0 auto;padding:28px 20px}h1{margin:0;font-size:40px}
+.tag{color:#f0b90b;font-size:19px;margin:6px 0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#131824;border:1px solid #232b3d;border-radius:14px;padding:16px 18px}
+h2{margin:0 0 10px;font-size:18px;color:#f0b90b}table{width:100%;border-collapse:collapse}
+td{padding:6px 4px;border-bottom:1px solid #1e2638;font-size:14px}a{color:#4ade80}
+.mono{font-family:ui-monospace,monospace;font-size:13px;word-break:break-all}
+.big{font-size:30px;font-weight:800}.muted{color:#9aa3b8;font-size:14px}
+@media print{body{background:#fff;color:#111}.card{background:#fff;border-color:#ccc}}
+</style></head><body><main>
+<h1>BlindGuard v11</h1><div class="tag">Approvals you can't read. Limits attackers can't read at rest — probing gets only a binary pass/fail oracle, rate-limited by cooldown.</div>
+<div class="grid">
+<div class="card"><h2>Problem</h2><p>24 Dec 2026: ButterSwap router exploit reportedly drained ~$3.2M through standing ERC-20 approvals. A public limited approval bounds loss, but its threshold is readable: attackers can drain right up to that limit.</p></div>
+<div class="card"><h2>Mechanism</h2><p>Vault holds ERC-7984 cUSDCMock behind an <b>encrypted spending policy</b> (per-tx cap, period cap, expiry, period, freeze, whitelisted/bound spender), enforced homomorphically with Zama FHE on BSC testnet. Blocked spends settle exactly zero with the same generic <span class="mono">Activity(timestamp)</span> event as passes. Timelock covers policy/withdraw changes; freeze/revoke stay instant. Owner decrypt + expiring read-only auditor disclosure; old granted handles stay decryptable.</p></div>
+<div class="card"><h2>Live v11 (BSC testnet, chain 97)</h2>
+<p class="mono">Vault <a href="https://testnet.bscscan.com/address/0xc6D85CF770e5b375195424330973A3DeD1e503A5">0xc6D85CF770e5b375195424330973A3DeD1e503A5</a><br>
+Factory <a href="https://testnet.bscscan.com/address/0x7caa0de012b60c36b1469467f8658f32ded56bea">0x7caa0de012b60c36b1469467f8658f32ded56bea</a><br>
+BoundSpendRouter 0xfe5cd866ef7b6020320115786e486a32e651062f<br>
+OwnerMultisig sample 2-of-3 0x2cb12284d238b6ae3f29d91a7baa2c19ec83c1a9</p>
+<p>Sourcify status for v11 not claimed (no v11 matchId/receipt in this pack; exact_match documented for historical versions, e.g. v10 vault matchId 64010531). Token: ERC-7984 cUSDCMock 0xbD875FBC6048461f703691793049Da082CeF9e78. Hosted demo pending user hosting.</p></div>
+<div class="card"><h2>Test evidence</h2>
+<p><span class="big">192</span> contract + <span class="big">78</span> frontend tests passing · 0 failing<br>
+<span class="big">87.16%</span> line / 88.35% statement BlindGuard.sol re-measured on v11 (all-files 81.16%/82.80% incl. mocks; coverage run 181/192, 11 KMS clock-skew decrypt failures, normal suite 192/192)<br>
+1,200-op v11 long fuzz seed 900011, 0 violations · v11 targeted mutation 5/5 killed<br>
+<span class="muted">Verbatim: evidence/test-output.txt · evidence/frontend-test-output.txt · evidence/coverage.txt · evidence/fuzz-v11-seed-900011.log · evidence/mutation-v11.txt</span></p></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>v11 smoke transactions (BSC testnet)</h2><table>
+<tr><td>Legit $40 bound spend PASS, moved $40</td><td class="mono"><a href="https://testnet.bscscan.com/tx/0x4ec1a9010fb97fe8794ca0e195b9f358aa6160f9e1ec3b44df94b06b6f3e5809">0x4ec1a901…e5809</a></td></tr>
+<tr><td>$900 drain BLOCKED, moved $0</td><td class="mono"><a href="https://testnet.bscscan.com/tx/0x271c51e49db821efa35ac2b61675e3dd8196068bfb4bd7f7a2488142c75d3c44">0x271c51e4…d3c44</a></td></tr>
+<tr><td>Frozen $10 BLOCKED, moved $0, no distinct revert</td><td class="mono"><a href="https://testnet.bscscan.com/tx/0x2d79c4b8d7496a8915a3155104eea5a0f9c16f9e0609e28cd78f0c6d1b934259">0x2d79c4b8…4259</a></td></tr>
+</table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h2>Metadata-minimized, not anonymous</h2><p>Only BlindGuard's own event metadata is minimised: one generic Activity event, no plaintext relationship getters, encrypted expiry/period/freeze, constant-shape spend (frozen/expired settle exactly zero, including at the expiry second), one-time spender/recipient frontend. Calldata addresses, msg.sender, timing/block, gas payer, readable plaintext storage slots and ERC-7984 token from/to events still reveal relationships. No anonymity set exists today; ZK membership evaluated and deliberately not shipped (see V11-HARDENING.md).</p></div>
+<div class="card"><h2>Honest limitations</h2><p>Protects funds inside the vault only. Pass/fail oracle rate-limited, not eliminated. Granted auditor snapshots cannot be un-granted. Sample multisig unaudited; no third-party audit (skipped for cost); no real partner router; testnet mock token, not mainnet-ready as-is. Measured spend gas: v4 ~1.12M, v6 ~1.26M, v9 ~1.5M; v11 spend gas not yet measured from receipts.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>Links</h2>
+<p>GitHub / demo / video upload / X thread: <span class="muted">[pending user accounts — video file in pack: evidence/blindguard-pitch.mp4, 130.3s, narration v11/192+78]</span></p>
+<p class="muted">Zama track · BNB Privacy Hackathon · #ZamaDeveloperProgram @zama @BNBCHAIN</p></div>
+</main></body></html>

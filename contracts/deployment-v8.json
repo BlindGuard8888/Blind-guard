@@ -1,0 +1,111 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "version": "v8 + factory + bound router",
+  "blindGuard": "0xaC1Ad6d28F0d519120ef6a46901bE3D5523131d8",
+  "factory": "0xabe1078d6bc4541223e7c44f6223f4b3497fece2",
+  "boundRouter": "0xa48dc38d53e9168c9ef3ff8478d3a04390f9e250",
+  "guardian": "0xe661ee7219873b886890aF68745496FcF7e6a16c",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "underlying": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+  "owner": "0xA6cc8C1Ba9476264733e3eFE301FBFEEd3e2C7ae",
+  "initiatorRecipient": "0xB1f4c17692AE3019749222482509C18B5E49615E",
+  "explorer": "https://testnet.bscscan.com/address/0xaC1Ad6d28F0d519120ef6a46901bE3D5523131d8",
+  "factoryExplorer": "https://testnet.bscscan.com/address/0xabe1078d6bc4541223e7c44f6223f4b3497fece2",
+  "smokeResults": [
+    {
+      "label": "deployBlindGuardFactoryV8",
+      "address": "0xabe1078d6bc4541223e7c44f6223f4b3497fece2"
+    },
+    {
+      "label": "createVaultWithGuardian",
+      "hash": "0xc791a40a83930152aab4aadf54934d0f2cd3a2158331fe62cfdebdac43d93307",
+      "address": "0xaC1Ad6d28F0d519120ef6a46901bE3D5523131d8"
+    },
+    {
+      "label": "wrapIntoVault1000",
+      "hash": "0x4dc72cd9e52a1e8b4a8ceb956265ff29d97d56fd34ea9315eb5d0ec17cd7949f"
+    },
+    {
+      "label": "deployBoundSpendRouter",
+      "hash": "0xa1642a30781a55b123ddafc04f0136b7906a44465b25be4f1cbdb9a3fe56bc4a",
+      "address": "0xa48dc38d53e9168c9ef3ff8478d3a04390f9e250"
+    },
+    {
+      "label": "setGlobalCap200",
+      "hash": "0x8a29e28e8ceb1ba3de638680ba7ac9dd36269a68377906096be294c359feceaf",
+      "status": "success",
+      "gasUsed": "311873",
+      "at": "2026-12-27T07:02:22.699Z"
+    },
+    {
+      "label": "setPolicyWithPeriod cap50/period120/1day",
+      "hash": "0xc0dc739c178ba5a8bc51cd33feb44aec0e7e6321694ebac88cf55697fec4dd53",
+      "status": "success",
+      "gasUsed": "929738",
+      "at": "2026-12-27T07:02:38.021Z"
+    },
+    {
+      "label": "setBoundPolicy",
+      "hash": "0x1df0404b0d51722ed39852c34d2b217fc80eba2445f20dacbc92527ca8fe0ed6",
+      "status": "success",
+      "gasUsed": "78402",
+      "at": "2026-12-27T07:02:42.488Z"
+    },
+    {
+      "label": "legitBoundSpend40",
+      "hash": "0xc2deb5a5d97d9c79911258d12637d40b89ff3af4f87add20b807e66d8077092a",
+      "status": "success",
+      "gasUsed": "1500232",
+      "at": "2026-12-27T07:02:59.271Z",
+      "outcome": {
+        "pass": true,
+        "transferredUSD": 40,
+        "spentUSD": 40,
+        "expectPass": true,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "butterDrain900Bound",
+      "hash": "0x48179642a6c8145376ef2adc4c62a066f79e94a636ab0597cc5ed661fd31f27c",
+      "status": "success",
+      "gasUsed": "1466052",
+      "at": "2026-12-27T07:03:27.968Z",
+      "outcome": {
+        "pass": false,
+        "transferredUSD": 0,
+        "spentUSD": 40,
+        "expectPass": false,
+        "verdict": "PASS"
+      }
+    }
+  ],
+  "smoke": {
+    "legitBoundSpend40": "pass, 40 cUSDCMock settled to recipient",
+    "butterDrain900Bound": "blocked, 0 moved"
+  },
+  "deployedAt": "2026-12-27T07:03:43.875Z",
+  "sourcify": {
+    "vault": {
+      "matchId": "63885890",
+      "creationMatch": "exact_match",
+      "runtimeMatch": "exact_match"
+    },
+    "factory": {
+      "matchId": "63886013",
+      "creationMatch": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationTx": "0x2cf005a46a035ccf8a305a0b9d950420c756cd049c9c9a08b187aed0bf1f00e5"
+    },
+    "boundRouter": {
+      "matchId": "63885903",
+      "creationMatch": "match",
+      "runtimeMatch": "match"
+    }
+  },
+  "tests": {
+    "contract": "175 passing",
+    "frontend": "75 passing"
+  }
+}

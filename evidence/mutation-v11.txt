@@ -1,0 +1,8 @@
+BlindGuard v11 targeted mutation (2026-12-29, test/BlindGuardV11.ts+V10+V9 per mutant)
+M-v11-1 freeze check removed -> KILLED (14 passing (14 nodejs); 2 failing (2 nodejs))
+M-v11-2 expiry check removed -> KILLED (15 passing (15 nodejs); 1 failing (1 nodejs))
+M-v11-3 cooldown check removed -> KILLED (15 passing (15 nodejs); 1 failing (1 nodejs))
+M-v11-4 timelock ETA check removed -> KILLED (14 passing (14 nodejs); 2 failing (2 nodejs))
+M-v11-5 capPerTx le->lt -> KILLED by BlindGuard.ts+Boundaries (21 passing; 7 failing); survived only the V9-V11 subset
+5/5 targeted v11 mutants killed. Not a full-framework mutation score.
+Source restored, sha256 03d5bb4d875d1172782a4a8f8ffa074c1a11c2e01b84a5dfc9a54c3197f379d2

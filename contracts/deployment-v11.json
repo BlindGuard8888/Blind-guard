@@ -1,0 +1,43 @@
+{
+  "version": "v11-metadata-minimized",
+  "chainId": 97,
+  "factory": "0x7caa0de012b60c36b1469467f8658f32ded56bea",
+  "vault": "0xc6D85CF770e5b375195424330973A3DeD1e503A5",
+  "boundSpendRouter": "0xfe5cd866ef7b6020320115786e486a32e651062f",
+  "ownerMultisig": "0x2cb12284d238b6ae3f29d91a7baa2c19ec83c1a9",
+  "guardian": "0xe661ee7219873b886890aF68745496FcF7e6a16c",
+  "cUSDCMock": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "smoke": {
+    "legit40": "pass transferred 40000000",
+    "drain900": "blocked transferred 0",
+    "frozen10": "blocked transferred 0"
+  },
+  "txs": {
+    "createVaultWithGuardian": "0xccec1ee61661c1b7b071470c966e9bbb589710d7e9ae0988cfeffc27d4ea491e",
+    "mintUSDCMock": "0x7e972a5a9f6a917e596a9c55f8937346876e1f66e83589e6abed36e9c2bf2588",
+    "approveWrapper": "0x590b5202edc0642cc6105789179ddcff4dae7f68e4ba53968c583f934282f017",
+    "wrapIntoVault": "0x5357c4f0b8fb702cd258d98b6c437aa2066911a3e539d67af6c7898bd0d1ac42",
+    "setGlobalCap200": "0x396f8de4e8016a6f51ab8e6ca4f7b1a9077c734ed9cfd746140869bfe3b1f492",
+    "setPolicyWithPeriod": "0x60b161985764db4c528293f794cbb8e62677c4b6446cb281e4285a9c645da608",
+    "setBoundPolicy": "0x79b3b4eb0e7c0cc429ab7b1ec44e34a2acfd0a10e8b708fad03865c86443f231",
+    "fundRouterGas": "0x84a51ac1aa407b64d9cb8476fccfddc9acbf280bd60d7e5b1770e8d468cd9daf",
+    "legitSpend40": "0x4ec1a9010fb97fe8794ca0e195b9f358aa6160f9e1ec3b44df94b06b6f3e5809",
+    "butterDrain900": "0x271c51e49db821efa35ac2b61675e3dd8196068bfb4bd7f7a2488142c75d3c44",
+    "freezeBoundRouter": "0x6b91be33a8b8bf1f4ad84b43971b6807afcdf104f02b47c7d82194a705ed64c0",
+    "frozenSpend10": "0x2d79c4b8d7496a8915a3155104eea5a0f9c16f9e0609e28cd78f0c6d1b934259",
+    "unfreezeBoundRouter": "0x96872acb74650b58a837f1ee5327d861e84b788f0b3bc484456548f1347952b3",
+    "enableTimelock3600": "0x9b4967b31cb2e91861775ec7e988ae8b9494ed5a3f3f351d5688d3f413cd574b",
+    "setProbeCooldown3600": "0x622f9daf34c509dfce07974f7c85f01dd2fe6fc2cdd6a03b075ed889e885cd42",
+    "queueSetPolicy": "0xb33ff4df7ec5667787e839ff53469de992ba89899f69ed97096d138f0c9201be",
+    "topUpDeployerFromRouter": "0x8af94a9c184606250c089699177d6703e13c9a877e07d836032154ccb0abb7bf",
+    "queueWithdraw": "0x57c04eb865c981714c11321b1ed4c49f7e40d0991476ef01b7fb0f25f1f2cd87",
+    "cancelQueuedActions": "0x4875b58127d6bb0aacba78b016ca31acec001df1ce945dd1af68ec0a384c8f2e",
+    "transferOwnershipToMultisig": "0xa7fa14ca0ac0babd0048c08bba447760a544b365f6373e603429dee8ae0f09f1",
+    "multisigAcceptOwnershipSubmit": "0x1f15b67f1b958bafa2885f1adec687a27fd78732c99de1bbe3bca12c54737c9c",
+    "multisigAcceptOwnershipConfirm": "0x17cdf8ac781a4282ef1db508d4e74be43124dbe2ea9a2e23816cfc694e446be2",
+    "multisigAcceptOwnershipExecute": "0xa3c041a86ebda2ae1a6e45fcda56898d03c0afe4722355125bc2cc128ad55788",
+    "multisigSetGuardianSubmit": "0x0e2d8808f95e7a90e6816b0c50ab13e7b69cb5caafbbef36287c47bedd0cc3ef",
+    "multisigSetGuardianConfirm": "0x7043a41656b0b529bce337c273464669d31e508ac34171dc43c81521fc461754",
+    "multisigSetGuardianExecute": "0x7937c49b3779c3e3796058874b06a1a315109ba2172ce29253f89df98884c4a2"
+  }
+}

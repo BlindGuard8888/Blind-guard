@@ -1,0 +1,27 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+**/.env.deploy
+*.key
+*.pem
+
+# dependencies / build output
+node_modules/
+dist/
+artifacts/
+cache/
+coverage/
+ignition/deployments/
+*.tsbuildinfo
+fhevmTemp/
+
+# misc
+.DS_Store
+*.log
+
+# v12 deploy wallets — never commit
+.v12/
+**/.v12/
+wallets.json
+**/wallets.json

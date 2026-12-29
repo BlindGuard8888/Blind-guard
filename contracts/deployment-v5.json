@@ -1,0 +1,191 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "version": "v5 (phase-8 independent re-audit fixes F-A1..F-A10)",
+  "blindGuard": "0x8f0fe980d5b2f08317a40b26d873776f83f753ad",
+  "explorer": "https://testnet.bscscan.com/address/0x8f0fe980d5b2f08317a40b26d873776f83f753ad",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "underlying": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+  "owner": "0xfBB60eb5000a1291DA86A310B16D417C73779298",
+  "demoRouter": "0xC664DE646cCA90745ee84364dfaB5aBA2c324af2",
+  "demoAuditor": "0x53041165d79AE244870bAD34914b936c8aeF726C",
+  "smokeResults": [
+    {
+      "label": "deployBlindGuardV5",
+      "hash": "0xb264ca2d2ebd3d8381cb06e8be4c32e4bda4d4e09a2bf684a73b0c1fd5378c4c",
+      "status": "success",
+      "gasUsed": "2605872",
+      "at": "2026-12-27T03:11:05.941Z"
+    },
+    {
+      "label": "mintUSDCMock",
+      "hash": "0x0490727b8449e46aaa380d2be06b8b9339c94c7c71edf4ba43c106422535bd4e",
+      "status": "success",
+      "gasUsed": "52563",
+      "at": "2026-12-27T03:11:10.603Z",
+      "expectRevert": false
+    },
+    {
+      "label": "approveWrapper",
+      "hash": "0xc652235047aa7249ca30f7d199e208cbe4560d3337c59cdd50bae12590c7e9d9",
+      "status": "success",
+      "gasUsed": "46892",
+      "at": "2026-12-27T03:11:11.155Z",
+      "expectRevert": false
+    },
+    {
+      "label": "wrapIntoVault1000",
+      "hash": "0x7c06d2109b1869963c1b6bded13be1b362df48f8893541c116b61dbdf04e0c4c",
+      "status": "success",
+      "gasUsed": "376961",
+      "at": "2026-12-27T03:11:11.714Z",
+      "expectRevert": false
+    },
+    {
+      "label": "setPolicy cap50/period120",
+      "hash": "0x846200869ad683708927fc010b1f3e14c1703d7274bbdca77b7f898948ac91f5",
+      "status": "success",
+      "gasUsed": "875387",
+      "at": "2026-12-27T03:11:37.146Z",
+      "expectRevert": false
+    },
+    {
+      "label": "spenderAsAuditor (expect revert)",
+      "status": "revert/error",
+      "error": "The contract function \"grantAuditor\" reverted.",
+      "at": "2026-12-27T03:11:37.259Z",
+      "expectRevert": true
+    },
+    {
+      "label": "legitSpend40",
+      "hash": "0x0905417a95e0f9933363807ee44250f6e0e2a4623fa684cfe861503fdf0480f5",
+      "status": "success",
+      "gasUsed": "1264928",
+      "at": "2026-12-27T03:12:07.515Z",
+      "expectRevert": false,
+      "outcome": {
+        "pass": true,
+        "transferredUSD": 40,
+        "spentUSD": 40,
+        "expectPass": true,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "butterDrain900",
+      "hash": "0x3890f54389c83681e5b3a79e6c769535a9e3ca193e4f9706341f801c144bb415",
+      "status": "success",
+      "gasUsed": "1264948",
+      "at": "2026-12-27T03:12:38.179Z",
+      "expectRevert": false,
+      "outcome": {
+        "pass": false,
+        "transferredUSD": 0,
+        "spentUSD": 40,
+        "expectPass": false,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "freezeRouter",
+      "hash": "0xdf86e0c0cce0e3294fad6a2c1437deb681567fbf5ebdcf569cf99707101f6b9e",
+      "status": "success",
+      "gasUsed": "28052",
+      "at": "2026-12-27T03:13:01.345Z",
+      "expectRevert": false
+    },
+    {
+      "label": "spendWhileFrozen (expect revert)",
+      "status": "revert/error",
+      "error": "The contract function \"requestSpend\" reverted.",
+      "at": "2026-12-27T03:13:19.490Z",
+      "expectRevert": true
+    },
+    {
+      "label": "unfreezeRouter",
+      "hash": "0x8ad60d4f8cb23a384e330e6fef51953b332b2fe80732f82be80529fe01f7dd29",
+      "status": "success",
+      "gasUsed": "28013",
+      "at": "2026-12-27T03:13:20.404Z",
+      "expectRevert": false
+    },
+    {
+      "label": "spendAfterUnfreeze10 (spent 40->50, not reset)",
+      "hash": "0x91d75bd687cfafd0504ddc693016c5160fa9a56d97a196bf0f395cf5feaf936c",
+      "status": "success",
+      "gasUsed": "1264940",
+      "at": "2026-12-27T03:13:39.360Z",
+      "expectRevert": false,
+      "outcome": {
+        "pass": true,
+        "transferredUSD": 10,
+        "spentUSD": 50,
+        "expectPass": true,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "grantAuditor7d",
+      "hash": "0xe748abdbb2700c8bb46dde8e1f81d64234d12e4bef4b3c7f27c3718685c871a8",
+      "status": "success",
+      "gasUsed": "300946",
+      "at": "2026-12-27T03:13:54.354Z",
+      "expectRevert": false
+    },
+    {
+      "label": "auditorDecryptProof",
+      "status": "success",
+      "outcome": {
+        "balanceUSD": 950,
+        "capPerTxUSD": 50,
+        "capPeriodUSD": 120,
+        "spentUSD": 50
+      },
+      "at": "2026-12-27T03:13:58.260Z"
+    },
+    {
+      "label": "revokeAuditor",
+      "hash": "0x09adc10a5b378f8bc050f04041fb0edcdc2888230f9941e9c79f3934b2163562",
+      "status": "success",
+      "gasUsed": "31884",
+      "at": "2026-12-27T03:14:02.714Z",
+      "expectRevert": false
+    },
+    {
+      "label": "auditorListBoundedAfterRevoke",
+      "status": "success",
+      "outcome": {
+        "listEmpty": true
+      },
+      "at": "2026-12-27T03:14:02.792Z"
+    },
+    {
+      "label": "spendAfterAuditorRevoke10 (spent 50->60)",
+      "hash": "0xabd61557ec932613bac9b09747517c2a7f19beba95d9d1b46f6e2f45f7efcae7",
+      "status": "success",
+      "gasUsed": "1264952",
+      "at": "2026-12-27T03:14:19.573Z",
+      "expectRevert": false,
+      "outcome": {
+        "pass": true,
+        "transferredUSD": 10,
+        "spentUSD": 60,
+        "expectPass": true,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "auditorRevokeSemantics",
+      "status": "success",
+      "outcome": {
+        "newHandleDenied": true,
+        "oldHandleStillDecryptsUSD": 50
+      },
+      "at": "2026-12-27T03:14:35.086Z"
+    }
+  ],
+  "vaultBalanceUSDDecrypted": 940,
+  "ownerBalanceBeforeWei": "88345823680000000",
+  "ownerBalanceAfterWei": "87911166680000000",
+  "completedAt": "2026-12-27T03:14:38.046Z"
+}

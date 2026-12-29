@@ -1,0 +1,136 @@
+1
+00:00:00,000 --> 00:00:00,908
+BlindGuard.
+
+2
+00:00:00,908 --> 00:00:03,054
+Approvals you cannot read.
+
+3
+00:00:03,054 --> 00:00:06,108
+Limits attackers cannot read at rest.
+
+4
+00:00:06,108 --> 00:00:14,610
+A confidential approval firewall on the Zama Protocol,
+version twelve, live on BNB Smart Chain testnet.
+
+5
+00:00:14,610 --> 00:00:18,820
+This video records the real web demo, step by step.
+
+6
+00:00:18,820 --> 00:00:20,898
+Here is the live web page.
+
+7
+00:00:20,898 --> 00:00:29,769
+The ButterSwap lesson is at the top: standing unlimited
+approvals drained millions, victims signed nothing new.
+
+8
+00:00:29,769 --> 00:00:39,200
+Below, the owner vault shows only encrypted values:
+balance, per-transaction cap, period cap and spent are all
+locked.
+
+9
+00:00:39,200 --> 00:00:47,191
+Only the owner can decrypt the policy: fifty dollars per
+transaction, one hundred twenty per period.
+
+10
+00:00:47,191 --> 00:00:50,068
+Now a legitimate forty-dollar spend.
+
+11
+00:00:50,068 --> 00:00:53,424
+It passes the encrypted caps and executes.
+
+12
+00:00:53,424 --> 00:00:56,700
+The amount itself was encrypted on chain.
+
+13
+00:00:56,700 --> 00:01:03,511
+Now the attack: a Butter-style nine-hundred-dollar drain,
+with no new signature.
+
+14
+00:01:03,511 --> 00:01:04,193
+Blocked.
+
+15
+00:01:04,193 --> 00:01:12,622
+Exactly zero moves, and the attacker learns only no, not
+which limit failed or how close they were.
+
+16
+00:01:12,622 --> 00:01:17,560
+Publicly, pass and block emit the identical generic event.
+
+17
+00:01:17,560 --> 00:01:20,536
+Panic freeze stops the router instantly.
+
+18
+00:01:20,536 --> 00:01:26,787
+A frozen spend settles exactly zero, with the same event
+shape, no revealing revert.
+
+19
+00:01:26,787 --> 00:01:36,460
+Then the owner grants an auditor read-only disclosure:
+caps and spent only, no balance, expiring in seven days,
+cannot move funds.
+
+20
+00:01:36,460 --> 00:01:39,119
+This is the live on-chain section.
+
+21
+00:01:39,119 --> 00:01:51,242
+The shared vault is inspect-only; step two is required:
+deploy your own vault through the factory, set the
+encrypted policy before shielding, then fund it.
+
+22
+00:01:51,242 --> 00:01:56,560
+Sensitive actions go through a timelock queue: queue,
+wait, execute.
+
+23
+00:01:56,560 --> 00:02:05,750
+Live proof, real transactions: forty dollars settles, nine
+hundred is blocked with zero moved, frozen settles zero.
+
+24
+00:02:05,750 --> 00:02:11,344
+Two hundred two contract plus ninety-six frontend tests,
+zero failing.
+
+25
+00:02:11,344 --> 00:02:14,860
+Ownership sits with a two-of-three multisig.
+
+26
+00:02:14,860 --> 00:02:19,739
+Honest limits: BlindGuard protects funds inside the vault.
+
+27
+00:02:19,739 --> 00:02:23,441
+Old approvals elsewhere still need revoking.
+
+28
+00:02:23,441 --> 00:02:26,301
+Metadata is minimized, not erased.
+
+29
+00:02:26,301 --> 00:02:32,526
+This is testnet, not mainnet-ready without a production
+wrapper and audit.
+
+30
+00:02:32,526 --> 00:02:38,920
+BlindGuard: approvals you cannot read; limits attackers
+cannot read at rest.

@@ -1,0 +1,169 @@
+1
+00:00:00,000 --> 00:00:04,024
+A nine hundred dollar drain attempt, and exactly zero
+moves.
+
+2
+00:00:04,024 --> 00:00:08,585
+Standing unlimited approvals drained victims who signed
+nothing new.
+
+3
+00:00:08,585 --> 00:00:14,622
+BlindGuard version twelve puts encrypted caps on chain
+that attackers cannot read at rest.
+
+4
+00:00:14,622 --> 00:00:17,841
+Zero policy numbers are ever publicly decrypted.
+
+5
+00:00:17,841 --> 00:00:22,871
+Everything next is a real transaction on B S C testnet,
+chain ninety seven.
+
+6
+00:00:22,871 --> 00:00:23,494
+Step one.
+
+7
+00:00:23,494 --> 00:00:24,671
+Wallet connected.
+
+8
+00:00:24,671 --> 00:00:35,540
+A brand new vault is created live through the version
+twelve factory, with a guardian, and a token allowlist
+that accepts only the confidential U S D C mock.
+
+9
+00:00:35,540 --> 00:00:39,279
+This is the new vault address, created for this video.
+
+10
+00:00:39,279 --> 00:00:43,046
+Step two, encrypted policy first, before any funding.
+
+11
+00:00:43,046 --> 00:00:54,133
+Global cap two hundred, then fifty dollars per
+transaction and one hundred twenty per period, bound to
+one initiator, one recipient, a deadline and a nonce.
+
+12
+00:00:54,133 --> 00:00:56,550
+On chain there is only ciphertext.
+
+13
+00:00:56,550 --> 00:00:57,900
+No cap is readable.
+
+14
+00:00:57,900 --> 00:00:59,234
+Step three, fund it.
+
+15
+00:00:59,234 --> 00:01:08,175
+Mint the mock dollar, approve the wrapper, shield one
+thousand into the vault as a confidential ERC seventy
+ninety eight four balance.
+
+16
+00:01:08,175 --> 00:01:12,379
+The balance itself is an encrypted handle, not a public
+number.
+
+17
+00:01:12,379 --> 00:01:15,471
+Step four, a legitimate forty dollar spend.
+
+18
+00:01:15,471 --> 00:01:23,527
+It settles, real confidential tokens move, and only the
+owner can decrypt the result: true, forty dollars moved.
+
+19
+00:01:23,527 --> 00:01:30,071
+Publicly, the chain shows one generic activity event,
+nothing about the amount or the caps.
+
+20
+00:01:30,071 --> 00:01:31,632
+Step five, the attack.
+
+21
+00:01:31,632 --> 00:01:34,398
+Nine hundred dollars, no new signature.
+
+22
+00:01:34,398 --> 00:01:38,795
+Blocked, exactly zero moves, and there is no revealing
+revert.
+
+23
+00:01:38,795 --> 00:01:42,696
+The settled amount is selected homomorphically to zero.
+
+24
+00:01:42,696 --> 00:01:48,157
+The attacker learns one bit, no, not which cap failed or
+how close they were.
+
+25
+00:01:48,157 --> 00:01:49,832
+Step six, panic freeze.
+
+26
+00:01:49,832 --> 00:01:54,128
+A frozen spend settles zero with the identical event
+shape.
+
+27
+00:01:54,128 --> 00:02:03,594
+Then a scoped auditor is granted read only disclosure of
+caps and spent, no balance, expiring in seven days,
+unable to move funds.
+
+28
+00:02:03,594 --> 00:02:07,671
+The auditor is never the guardian and never the spender.
+
+29
+00:02:07,671 --> 00:02:09,132
+Step seven, timelock.
+
+30
+00:02:09,132 --> 00:02:21,097
+Sensitive actions, unfreeze, policy change, auditor
+grant, guardian and ownership, must queue and wait
+thirty six hundred seconds before execution, inside a
+bounded window.
+
+31
+00:02:21,097 --> 00:02:25,757
+Freeze and revoke stay instant, because the panic path
+comes first.
+
+32
+00:02:25,757 --> 00:02:27,196
+Verify it yourself.
+
+33
+00:02:27,196 --> 00:02:34,541
+Every transaction in this video is on B S C testnet
+under this vault address, open it on BscScan.
+
+34
+00:02:34,541 --> 00:02:39,085
+Two hundred two contract and ninety six frontend tests
+pass.
+
+35
+00:02:39,085 --> 00:02:46,052
+Honest limits: metadata is minimized, not erased, and
+this is testnet, audit before mainnet.
+
+36
+00:02:46,052 --> 00:02:51,807
+BlindGuard: approvals you cannot read, limits attackers
+cannot read at rest.

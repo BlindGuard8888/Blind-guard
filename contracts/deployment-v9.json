@@ -1,0 +1,176 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "version": "v9 + factory + bound router + timelock/cooldown/rotate/multisig sample",
+  "blindGuard": "0x7881b4c1545e18791e549AF2f2b37Fa714C8d9B0",
+  "factory": "0xe47b718c5fb3c2ff174491f6d62773b498682fed",
+  "boundRouter": "0x3e4410ebf43fcdf216e96a9d17722140486e29a2",
+  "multisig": "0x239a176840d8f225aa7e3c701e1c334b0732a465",
+  "timelockDelay": 3600,
+  "probeCooldown": 60,
+  "guardian": "0xe661ee7219873b886890aF68745496FcF7e6a16c",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "underlying": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+  "owner": "0x239a176840d8f225aa7e3c701e1c334b0732a465",
+  "initiatorRecipient": "0xB1f4c17692AE3019749222482509C18B5E49615E",
+  "explorer": "https://testnet.bscscan.com/address/0x7881b4c1545e18791e549AF2f2b37Fa714C8d9B0",
+  "factoryExplorer": "https://testnet.bscscan.com/address/0xe47b718c5fb3c2ff174491f6d62773b498682fed",
+  "smokeResults": [
+    {
+      "label": "deployBlindGuardFactoryV9",
+      "address": "0xe47b718c5fb3c2ff174491f6d62773b498682fed"
+    },
+    {
+      "label": "createVaultWithGuardian",
+      "hash": "0xabc10a21430db97658e0d37e82d97f7e2a0509e3ceffa8e7ad6aa97eb0f1ac01",
+      "address": "0x7881b4c1545e18791e549AF2f2b37Fa714C8d9B0"
+    },
+    {
+      "label": "wrapIntoVault1000",
+      "hash": "0x797a2cb5a2cd61464d8e6402a11e0945681e8f413224c1342900201c714bc104"
+    },
+    {
+      "label": "deployBoundSpendRouter",
+      "hash": "0xb2d6c181ca29569de8a7be4a4a1f26e8ee976a3725e69146630c84167b77d4fe",
+      "address": "0x3e4410ebf43fcdf216e96a9d17722140486e29a2"
+    },
+    {
+      "label": "deployOwnerMultisigSample",
+      "hash": "0xdd0bc4d9ba79a7fc66c5774a1e2c69c3f3f1ebe3493d5cf9788c8f0f2fca0f7e",
+      "address": "0x239a176840d8f225aa7e3c701e1c334b0732a465"
+    },
+    {
+      "label": "setGlobalCap200",
+      "hash": "0xaf4fab7c8d41d29ef96b7dacbff0de1d1fad13fd07115069e546cf01389a4c79",
+      "status": "success",
+      "gasUsed": "313909",
+      "at": "2026-12-27T07:42:10.969Z"
+    },
+    {
+      "label": "setPolicyWithPeriod cap50/period120/1day",
+      "hash": "0xb0f909d89a6d2a3a042d884a40f6b6f4cacc8b16a009842565213b96d24b5f23",
+      "status": "success",
+      "gasUsed": "929792",
+      "at": "2026-12-27T07:42:24.592Z"
+    },
+    {
+      "label": "setBoundPolicy",
+      "hash": "0xf407229e5a160917db30dfa0b61ffc8a70fb145fed170946ee0d2a9ef49cb1a3",
+      "status": "success",
+      "gasUsed": "78458",
+      "at": "2026-12-27T07:42:29.081Z"
+    },
+    {
+      "label": "legitBoundSpend40",
+      "hash": "0x73b46a430f1f851f5d9bdea14bc7e78172f02c8a0f6df7501cd393b81794c99a",
+      "status": "success",
+      "gasUsed": "1519028",
+      "at": "2026-12-27T07:42:45.239Z",
+      "outcome": {
+        "pass": true,
+        "transferredUSD": 40,
+        "spentUSD": 40,
+        "expectPass": true,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "butterDrain900Bound",
+      "hash": "0x75dabc54d8efa81ae28dad6d734ece05c1675fb32028dc793bf63f6e0cbbbe66",
+      "status": "success",
+      "gasUsed": "1467728",
+      "at": "2026-12-27T07:43:15.383Z",
+      "outcome": {
+        "pass": false,
+        "transferredUSD": 0,
+        "spentUSD": 40,
+        "expectPass": false,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "enableTimelock3600",
+      "hash": "0xf02036a92fe2d5aa821aa0c41e4c03b1576a4baf9fc6a1cb720bf35f8e6e5658",
+      "status": "success",
+      "gasUsed": "50218",
+      "at": "2026-12-27T07:43:32.175Z"
+    },
+    {
+      "label": "setProbeCooldown60",
+      "hash": "0x98596c53dcb7c45de98557a22fb283e915d20f13bc354976c43b84672752f850",
+      "status": "success",
+      "gasUsed": "50095",
+      "at": "2026-12-27T07:43:36.766Z"
+    }
+  ],
+  "smoke": {
+    "legitBoundSpend40": "pass, 40 cUSDCMock settled to recipient",
+    "butterDrain900Bound": "blocked, 0 moved"
+  },
+  "deployedAt": "2026-12-27T07:43:36.767Z",
+  "previousOwnerEOA": "0xA6cc8C1Ba9476264733e3eFE301FBFEEd3e2C7ae",
+  "ownershipTransfer": {
+    "toMultisig": "0x239a176840d8f225aa7e3c701e1c334b0732a465",
+    "threshold": "2-of-3",
+    "owners": [
+      "0xA6cc8C1Ba9476264733e3eFE301FBFEEd3e2C7ae",
+      "0xB1f4c17692AE3019749222482509C18B5E49615E",
+      "0xe661ee7219873b886890aF68745496FcF7e6a16c"
+    ],
+    "guardianRestored": "0xe661ee7219873b886890aF68745496FcF7e6a16c",
+    "pendingOwner": "0x0000000000000000000000000000000000000000",
+    "results": [
+      {
+        "label": "transferOwnershipToMultisig",
+        "hash": "0xd170965b17f413a6d1ad4765bb4de0a4a5f88aabbaee8317212c402e55d526b2",
+        "status": "success",
+        "gasUsed": "51084",
+        "at": "2026-12-27T07:57:08.782Z"
+      },
+      {
+        "label": "multisigAcceptOwnershipSubmit",
+        "hash": "0x2593f6ff8de051c01dcd6f9c3be70bc6ad711b36fc0506045a1e8baa3dbee3e9",
+        "status": "success",
+        "gasUsed": "143552",
+        "at": "2026-12-27T07:57:09.439Z"
+      },
+      {
+        "label": "multisigAcceptOwnershipConfirmAlice",
+        "hash": "0xd7ae6186d66619e46485d8273e22c2a75737f3988e5d1873ae1f071a43af3c45",
+        "status": "success",
+        "gasUsed": "54964",
+        "at": "2026-12-27T07:57:13.961Z"
+      },
+      {
+        "label": "multisigAcceptOwnershipExecute",
+        "hash": "0x196034a2018a5a6bbd9f46ddfe62211681a7a145c9e137c1b2bf43cb505a54c2",
+        "status": "success",
+        "gasUsed": "232375",
+        "at": "2026-12-27T07:57:18.498Z"
+      },
+      {
+        "label": "multisigSetGuardianSubmit",
+        "hash": "0x45730a2b4e9385d199683f62f89ab781a545bfcb4fca1f5a524626a401f5216e",
+        "status": "success",
+        "gasUsed": "171248",
+        "at": "2026-12-27T07:57:19.751Z"
+      },
+      {
+        "label": "multisigSetGuardianConfirmAlice",
+        "hash": "0x11c39643da3e56cf5af85f9f904e533a06c2a5edec7c3f42368e65c6c23f4aa2",
+        "status": "success",
+        "gasUsed": "54976",
+        "at": "2026-12-27T07:57:20.293Z"
+      },
+      {
+        "label": "multisigSetGuardianExecute",
+        "hash": "0x9870ddebfa56bb0db3977ee6b4bca80463073ec40340492866858339e5574b48",
+        "status": "success",
+        "gasUsed": "96280",
+        "at": "2026-12-27T07:57:24.795Z"
+      }
+    ],
+    "at": "2026-12-27T07:57:25.076Z",
+    "note": "Live vault owner is now the OwnerMultisig sample (2-of-3 test wallets). acceptOwnership cleared guardian/auditors; guardian re-set via multisig. FHE decrypt ACL is granted to the multisig contract address; members read via auditor grants. Production should use audited Safe + hardware keys."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "version": "v2 (security fixes)",
+  "blindGuard": "0x6b98a14f4bdaac65d30ac51a6188ca0891373a7a",
+  "explorer": "https://testnet.bscscan.com/address/0x6b98a14f4bdaac65d30ac51a6188ca0891373a7a",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "underlying": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+  "owner": "0xfBB60eb5000a1291DA86A310B16D417C73779298",
+  "demoRouter": "0xC664DE646cCA90745ee84364dfaB5aBA2c324af2",
+  "smokeResults": [
+    {
+      "label": "deployBlindGuardV2",
+      "hash": "0x56ba6256f273deeced40305e85a21ffb9bf58be27de0c367e7d6249165a7a598",
+      "status": "success",
+      "gasUsed": "1630796",
+      "at": "2026-12-27T01:03:28.591Z"
+    },
+    {
+      "label": "mintUSDCMock",
+      "hash": "0x6dda8c59961011208f1b8cda08fe27c2aac4a267d208da416984bd280c93486f",
+      "status": "success",
+      "gasUsed": "52563",
+      "at": "2026-12-27T01:03:33.269Z",
+      "expectRevert": false
+    },
+    {
+      "label": "approveWrapper",
+      "hash": "0x337689d06783a5b865bb7e32d6f19bf81c28c84640d5552e0e13637c4807056f",
+      "status": "success",
+      "gasUsed": "46892",
+      "at": "2026-12-27T01:03:37.978Z",
+      "expectRevert": false
+    },
+    {
+      "label": "wrapIntoVault1000",
+      "hash": "0x00a4aa9e6b12dd69869b6c944b6d741278b28ca045bbdbebdc0ddc63a3d96ace",
+      "status": "success",
+      "gasUsed": "376961",
+      "at": "2026-12-27T01:03:42.820Z",
+      "expectRevert": false
+    },
+    {
+      "label": "setPolicy cap50/period120",
+      "hash": "0x5207b7dc517eebaf557f5dc628e9a51c881558d743757eb259abe6a944ea35b1",
+      "status": "success",
+      "gasUsed": "618056",
+      "at": "2026-12-27T01:04:06.577Z",
+      "expectRevert": false
+    },
+    {
+      "label": "legitSpend40",
+      "hash": "0xcc018fa59cb54ccb16224a41963bccba68647dae01f66fd2dcdbac07261d3c2f",
+      "status": "success",
+      "gasUsed": "1047086",
+      "at": "2026-12-27T01:04:23.025Z",
+      "expectRevert": false,
+      "outcome": {
+        "pass": true,
+        "transferredUSD": 40,
+        "spentUSD": 40,
+        "expectPass": true,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "butterDrain900",
+      "hash": "0x0f3ffdb375d7ae26b3084636e9e60ef8a3e2e6768c316f8e855b88f3045549b8",
+      "status": "success",
+      "gasUsed": "1012874",
+      "at": "2026-12-27T01:04:49.674Z",
+      "expectRevert": false,
+      "outcome": {
+        "pass": false,
+        "transferredUSD": 0,
+        "spentUSD": 40,
+        "expectPass": false,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "freezeRouter",
+      "hash": "0xfd6bc44f93744af353463d897c7d7e21b216df9d097f719acb5a4161c71f8714",
+      "status": "success",
+      "gasUsed": "28051",
+      "at": "2026-12-27T01:05:04.380Z",
+      "expectRevert": false
+    },
+    {
+      "label": "spendWhileFrozen (expect revert)",
+      "status": "revert/error",
+      "error": "The contract function \"requestSpend\" reverted.",
+      "at": "2026-12-27T01:05:18.097Z",
+      "expectRevert": true
+    },
+    {
+      "label": "unfreezeRouter (v2 fix)",
+      "hash": "0x155b4266ab1e1ab764463f8f4926cd01d9efd7d749beb09075971cde5f191e2b",
+      "status": "success",
+      "gasUsed": "27990",
+      "at": "2026-12-27T01:05:19.117Z",
+      "expectRevert": false
+    },
+    {
+      "label": "spendAfterUnfreeze10 (spent 40->50, not reset)",
+      "hash": "0xb52116f47e3c55fe8eece9400ca778cd0af64672f2d787e624a4a003de275d0e",
+      "status": "success",
+      "gasUsed": "1012862",
+      "at": "2026-12-27T01:05:34.136Z",
+      "expectRevert": false,
+      "outcome": {
+        "pass": true,
+        "transferredUSD": 10,
+        "spentUSD": 50,
+        "expectPass": true,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "label": "grantBalanceView",
+      "hash": "0x3184fc6f922468beb4aa9a512d4444f47e8bc52b79d0a621fbb83451d32cd4e4",
+      "status": "success",
+      "gasUsed": "84130",
+      "at": "2026-12-27T01:05:52.595Z",
+      "expectRevert": false
+    }
+  ],
+  "vaultBalanceUSDDecrypted": 950,
+  "ownerBalanceBeforeWei": "89572788650000000",
+  "ownerBalanceAfterWei": "89288120430000000",
+  "completedAt": "2026-12-27T01:05:56.305Z"
+}

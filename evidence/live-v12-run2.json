@@ -1,0 +1,10 @@
+{
+  "vault": "0x5a92ffdd073296E3afd0fDf8Ae891DaE3bAfb87d",
+  "boundRouter": "0x744be044f2f37c4d3c39e0b3739d85615d6551dd",
+  "txs": {
+    "grantAuditorScoped": "0xa0464f772800790272a3e018727f3fd43f73ad222b738470e01ed210e0c7e12c",
+    "enableTimelock3600": "0x565c02a555a7672c70f2b6abad8b070fca7b859615d50a31d72e4ea91032588f",
+    "queueUnfreezeSensitive": "0x8ee043cdce70ea8dedd3106723abd31ac52ba068c279e715a6770c0fe705abae",
+    "queueSetPolicyTimelock": "0x53fdf16a7c6c6872170c95bc222825776a50c6115bb1e4e989c077756b50c94c"
+  }
+}

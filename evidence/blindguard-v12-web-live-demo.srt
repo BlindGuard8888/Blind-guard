@@ -1,0 +1,115 @@
+1
+00:00:00,000 --> 00:00:02,011
+BlindGuard version twelve.
+
+2
+00:00:02,011 --> 00:00:07,038
+One video, the real web page, real transactions on B S C
+testnet.
+
+3
+00:00:07,038 --> 00:00:11,215
+Encrypted spending caps attackers cannot read at rest.
+
+4
+00:00:11,215 --> 00:00:15,726
+Step one, connect the test wallet on chain ninety seven.
+
+5
+00:00:15,726 --> 00:00:20,268
+Step two, create my own vault through the version twelve
+factory.
+
+6
+00:00:20,268 --> 00:00:25,089
+The page verifies the token and that I am the owner
+before switching.
+
+7
+00:00:25,089 --> 00:00:36,071
+Step three, encrypted policy before any funding: fifty
+dollars per transaction, one hundred twenty per period,
+under a two hundred global cap.
+
+8
+00:00:36,071 --> 00:00:38,081
+On chain, only ciphertext.
+
+9
+00:00:38,081 --> 00:00:46,259
+Step four, mint one thousand mock dollars, approve
+exactly that amount, and shield one thousand into the
+vault.
+
+10
+00:00:46,259 --> 00:00:50,943
+Step five, reconnect as the spender and spend forty
+dollars.
+
+11
+00:00:50,943 --> 00:00:55,548
+The owner decrypts the result: passed, forty dollars
+moved.
+
+12
+00:00:55,548 --> 00:00:57,733
+The amount stayed encrypted.
+
+13
+00:00:57,733 --> 00:01:03,529
+Step six, the Butter style attack: nine hundred dollars,
+no new signature.
+
+14
+00:01:03,529 --> 00:01:04,155
+Blocked.
+
+15
+00:01:04,155 --> 00:01:08,541
+Exactly zero moves, and the attacker learns one bit: no.
+
+16
+00:01:08,541 --> 00:01:10,597
+Step seven, panic freeze.
+
+17
+00:01:10,597 --> 00:01:17,422
+A frozen spend settles exactly zero, with the same
+generic event as pass and block.
+
+18
+00:01:17,422 --> 00:01:26,933
+Step eight, grant a scoped auditor: read only caps and
+spent, no balance, seven day expiry, cannot move funds.
+
+19
+00:01:26,933 --> 00:01:33,223
+Step nine, enable the thirty six hundred second
+timelock, then queue the unfreeze.
+
+20
+00:01:33,223 --> 00:01:36,444
+Sensitive actions must wait, then execute.
+
+21
+00:01:36,444 --> 00:01:42,585
+Every hash in this live log is a real testnet
+transaction from this recording.
+
+22
+00:01:42,585 --> 00:01:45,104
+Verify them yourself on BscScan.
+
+23
+00:01:45,104 --> 00:01:50,079
+Full transaction hashes, vault address and explorer link
+are on screen.
+
+24
+00:01:50,079 --> 00:01:53,512
+Zero policy numbers were ever publicly decrypted.
+
+25
+00:01:53,512 --> 00:01:58,837
+BlindGuard: approvals you cannot read, limits attackers
+cannot read at rest.
