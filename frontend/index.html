@@ -4,25 +4,49 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>BlindGuard — Confidential Approval Firewall</title>
+<meta name="description" content="BlindGuard: encrypted spending policies on BNB Smart Chain testnet with Zama FHE. $40 passes, $900 drain blocked at $0, 0 policy numbers publicly decrypted." />
+<link rel="icon" type="image/webp" href="./logo.webp" />
+<meta property="og:title" content="BlindGuard — Confidential Approval Firewall" />
+<meta property="og:description" content="Approvals you can't read. Limits attackers can't read. One click runs a real BSC-testnet lifecycle — no wallet, no coins." />
+<meta property="og:image" content="https://blindguard8888.github.io/Blind-guard/logo.webp" />
 <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-<header>
-  <div class="logo">🛡️ BlindGuard</div>
-  <div class="tag">Approvals you can't read. Limits attackers can't read.</div>
-  <div class="badge" id="liveModeBadge">Zama FHE · BNB Smart Chain Testnet · ERC-7984 cUSDCMock settlement</div>
+<header class="topnav">
+  <a class="brand" href="./"><img src="./logo.webp" alt="BlindGuard logo — shield with a covered eye" width="44" height="44" /><span>BlindGuard</span></a>
   <nav class="links">
-    <a href="https://blindguard8888.github.io/Blind-guard/">▶ Live demo</a>
+    <a href="#judge">Judge mode</a>
+    <a href="#how">How it works</a>
+    <a href="#proof">Proof</a>
+    <a href="#live">LIVE panel</a>
     <a href="https://github.com/BlindGuard8888/Blind-guard">GitHub</a>
-    <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">▶ Video demo (1:59)</a>
-    <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">HackQuest — BNB Privacy Hackathon</a>
-    <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">Vault on BscScan</a>
-    <a href="https://sourcify.dev/#/lookup/0x107f59483Dd816CFa36797527704c74c22373F61">Sourcify exact_match</a>
+    <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">▶ Video (1:59)</a>
   </nav>
 </header>
 
+<section class="hero">
+  <img class="hero-logo" src="./logo.webp" alt="BlindGuard logo — a shield guarding a covered eye: the policy executes, nobody sees the numbers" width="168" height="168" />
+  <h1>Approvals you can&rsquo;t read.<br /><span class="gold">Limits attackers can&rsquo;t read.</span></h1>
+  <p class="hero-sub">BlindGuard is a <b>confidential approval firewall</b>: your spending policy — per-transaction cap,
+  period cap, amount already spent — stays <b>encrypted onchain</b> with Zama FHE, and the contract enforces it
+  on the ciphertext. A compromised router pulling <b>$900 is blocked at exactly $0</b>, and the attacker learns
+  nothing about how close the limit was.</p>
+  <div class="badge" id="liveModeBadge">Zama FHE · BNB Smart Chain Testnet (chain 97) · ERC-7984 cUSDCMock settlement</div>
+  <div class="hero-cta">
+    <a class="cta primary" href="#judge">▶ Run the real lifecycle — no wallet, no coins</a>
+    <a class="cta" href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">▶ Watch the 1:59 video</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0</b><span>policy numbers publicly decrypted</span></div>
+    <div class="stat"><b>$900 → $0</b><span>drain blocked, zero moved</span></div>
+    <div class="stat"><b>202 + 96</b><span>contract + frontend tests passing</span></div>
+    <div class="stat"><b>4 / 4</b><span>contracts Sourcify exact_match + BscScan verified</span></div>
+    <div class="stat"><b>16 tx</b><span>real lifecycle, every receipt linked</span></div>
+  </div>
+</section>
+
 <main>
-  <section class="card judge">
+  <section class="card judge" id="judge">
     <h2>▶ JUDGE MODE — click once, REAL transactions, no wallet, no coins</h2>
     <p class="muted"><b>One click runs a full BlindGuard lifecycle with real BSC-testnet (chain 97)
     transactions sent from your browser</b>: throwaway wallets are created locally, a capped
@@ -31,6 +55,18 @@
     auditor grant → timelock. Every step links its live BscScan receipt.
     <b>0 policy numbers are publicly decrypted.</b> No wallet extension, no coins, no signup.
     Prefer not to send? Verify the recorded lifecycle instead — same receipts, re-checked live.</p>
+    
+    <ol class="timeline">
+      <li><b>Create vault</b><span>Your own BlindGuard vault via the factory — you are the owner.</span></li>
+      <li><b>Encrypted policy first</b><span>$50 per tx · $120 per day · $200 global cap, set <i>before</i> any funds move in.</span></li>
+      <li><b>Shield $1,000</b><span>Mint + wrap into ERC-7984 cUSDCMock inside the vault.</span></li>
+      <li><b class="good">$40 legit spend passes</b><span>Encrypted amount checked homomorphically; owner decrypts: passed, $40 moved.</span></li>
+      <li><b class="bad">$900 drain blocked</b><span>Owner decrypts: blocked, <b>$0 moved</b>. Public sees the identical generic event.</span></li>
+      <li><b>Panic freeze</b><span>Guardian/owner freezes the spender instantly; frozen spends settle $0.</span></li>
+      <li><b>Auditor, scoped</b><span>Read-only caps + spent for one spender, 7-day expiry, <b>no balance</b>, cannot move funds.</span></li>
+      <li><b>Timelock 3600s</b><span>Sensitive changes queue first and execute only after the delay.</span></li>
+      <li><b>Verify everything</b><span>Every step links its BscScan receipt; source is Sourcify exact_match.</span></li>
+    </ol>
     <div class="btns">
       <button id="judgeRealBtn">▶ Run REAL lifecycle — no wallet, no coins</button>
       <button id="judgeRunBtn">Verify recorded lifecycle (no new tx)</button>
@@ -48,6 +84,41 @@
     Public allowance limits don't fix it: attackers read the limit and drain just under it.
     BlindGuard keeps the limit itself <b>encrypted</b>.</p>
   </section>
+  <section class="card" id="how">
+    <h2>How BlindGuard works — in 30 seconds</h2>
+    <div class="steps">
+      <div class="step"><span class="step-no">1</span><h3>Policy is encrypted</h3><p>Caps, spent and balance are FHE ciphertexts (Zama Protocol). The chain stores numbers nobody can read — not even to probe them.</p></div>
+      <div class="step"><span class="step-no">2</span><h3>Contract checks ciphertext</h3><p>Every spend submits an encrypted amount. BlindGuard compares it against the encrypted caps homomorphically — no decryption, no oracle, no trusted server.</p></div>
+      <div class="step"><span class="step-no">3</span><h3>Pass and block look identical</h3><p>Both emit the same generic <code>Activity</code> event and settle through ERC-7984. An attacker cannot tell which limit stopped them, or how close they were.</p></div>
+      <div class="step"><span class="step-no">4</span><h3>Owner stays in control</h3><p>Panic freeze, guardian, 2-of-3 multisig owner, timelock on sensitive changes, expiring policies, and a scoped read-only auditor — governance most confidential demos skip.</p></div>
+    </div>
+    <p class="muted">Why it matters: a public limit is a target — attackers drain just under it. An encrypted limit cannot be aimed at. That is the whole product, and confidentiality is the mechanism, not a feature bolted on.</p>
+  </section>
+
+  <section class="card" id="proof">
+    <h2>Proof — check every claim yourself</h2>
+    <div class="proof-grid">
+      <div class="proof"><b>Live contracts (BSC testnet 97)</b>
+        <ul class="addr">
+          <li>Vault <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">0x107f…F61</a></li>
+          <li>Factory <a href="https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096">0x11c5…096</a></li>
+          <li>BoundSpendRouter <a href="https://testnet.bscscan.com/address/0x229ed252d54412139d37bc2ecc106c94acbdf4e9">0x229e…df4e9</a></li>
+          <li>OwnerMultisig 2-of-3 <a href="https://testnet.bscscan.com/address/0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c">0xb8ca…4907c</a></li>
+          <li>cUSDCMock (ERC-7984) <a href="https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78">0xbD87…9e78</a></li>
+        </ul></div>
+      <div class="proof"><b>Verification</b><p>All 4 core contracts: <a href="https://sourcify.dev/#/lookup/0x107f59483Dd816CFa36797527704c74c22373F61">Sourcify exact_match</a> and BscScan verified. 202 contract tests + 96 frontend tests passing.</p></div>
+      <div class="proof"><b>Video demo (1:59)</b><p>Real web UI driving real testnet transactions: create → policy → shield → $40 passes → $900 blocked at $0 → freeze → auditor → timelock. <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">Watch on GitHub</a></p></div>
+      <div class="proof"><b>Source &amp; docs</b><p><a href="https://github.com/BlindGuard8888/Blind-guard">GitHub repository</a> — contracts, frontend, evidence, security review and submission pack. Built for the <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">BNB Privacy Hackathon</a> (Zama track).</p></div>
+    </div>
+    <h3>Honest limits — stated up front</h3>
+    <ul class="limits">
+      <li>BlindGuard protects funds <b>inside the vault</b>. Approvals already granted to other contracts must still be revoked separately.</li>
+      <li>Metadata is reduced, not erased: wallet relationships, timing and token transfer events remain visible. This is confidentiality of amounts and policy — not anonymity.</li>
+      <li>Testnet only, unaudited. Mainnet needs a production ERC-7984 wrapper and an independent audit; the demo token is a mock.</li>
+      <li>Auditor grants cannot un-share handles already granted; revocation and expiry stop future handles.</li>
+    </ul>
+  </section>
+
 
   <details class="card"><summary><b>Local simulation (optional, collapsed)</b> — the real run above and LIVE panel below are the proof</summary>
   <div class="grid">
@@ -123,7 +194,7 @@ balance:   ████████ (encrypted)
   </section>
 
   <section class="card">
-    <h2>⛓️ LIVE onchain (BSC testnet, chain 97) — Zama SDK, real testnet transactions</h2>
+    <h2 id="live">⛓️ LIVE onchain (BSC testnet, chain 97) — Zama SDK, real testnet transactions</h2>
     <div id="overrideBanner" class="banner" hidden></div>
     <p class="muted">Real ERC-7984 settlement in cUSDCMock
     (<code>0xbD875FBC6048461f703691793049Da082CeF9e78</code>). The simulation above is labelled DEMO;
@@ -271,7 +342,7 @@ balance:   ████████ (encrypted)
     <ul id="liveLog" class="loglist"></ul>
   </section>
 </main>
-<footer>BlindGuard · Zama Developer Program Season 6 · BNB Privacy Hackathon<br><nav class="links"><a href="https://blindguard8888.github.io/Blind-guard/">Live demo</a> <a href="https://github.com/BlindGuard8888/Blind-guard">GitHub</a> <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">Video demo</a> <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">HackQuest</a> <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">BscScan vault</a> <a href="https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096">BscScan factory</a></nav></footer>
+<footer><img src="./logo.webp" alt="BlindGuard logo" width="40" height="40" class="foot-logo" /><br />BlindGuard · Zama Developer Program Season 6 · BNB Privacy Hackathon<br><nav class="links"><a href="https://blindguard8888.github.io/Blind-guard/">Live demo</a> <a href="https://github.com/BlindGuard8888/Blind-guard">GitHub</a> <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">Video demo</a> <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">HackQuest</a> <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">BscScan vault</a> <a href="https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096">BscScan factory</a></nav></footer>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
