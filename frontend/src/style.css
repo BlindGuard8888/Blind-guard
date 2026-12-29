@@ -426,3 +426,15 @@ table{display:block;max-width:100%;overflow-x:auto}
 }
 
 @media(max-width:640px){#ephemeralBtn{grid-column:1/-1}}
+
+/* No-cover pass 30/12: nav never overlays content on mobile; packets travel
+   only in the gaps between columns so they never hide box text. */
+@media(max-width:760px){
+  .topnav{position:static;margin:10px 10px 0}
+  .hero{padding-top:22px}
+  .hero-logo{width:min(180px,58%)}
+  .packet{font-size:11px;padding:2px 8px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+}
+.packet{font-size:12px;padding:3px 10px}
+@keyframes packetPass{0%,6%{left:28%;opacity:0}14%{opacity:.97}38%{left:46%;opacity:.97}48%{left:54%;opacity:.97}66%{left:72%;opacity:.97}76%,100%{left:74%;opacity:0}}
+@keyframes packetBounce{0%,14%{left:28%;opacity:0}22%{opacity:.97}42%{left:43%;opacity:.97}47%{left:41%;transform:translate(-50%,-50%) rotate(-5deg)}56%{left:31%;transform:translate(-50%,-50%) rotate(4deg)}66%{left:28%;opacity:.97}76%,100%{left:28%;opacity:0}}
