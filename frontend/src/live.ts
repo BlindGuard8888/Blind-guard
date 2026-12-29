@@ -506,7 +506,7 @@ export function initLive() {
       account = addr;
       const reset = () => {
         account = undefined; sdk = undefined; walletClient = undefined;
-        setConnectState('idle', 'Connect wallet', 'BSC testnet · chain 97 · 0 transactions', 'Not connected');
+        setConnectState('idle', 'Connect wallet', 'BSC testnet · chain 97', 'Not connected');
         out('Wallet account/chain changed — reconnect on BSC testnet.');
       };
       ethereum.removeAllListeners?.('accountsChanged');
@@ -526,7 +526,7 @@ export function initLive() {
       out(`Connected ${account} on BSC testnet.`);
       logLive(`Wallet connected: ${account}`);
     } catch (e: any) {
-      setConnectState('idle', 'Connect wallet', 'BSC testnet · chain 97 · 0 transactions', 'Not connected');
+      setConnectState('idle', 'Connect wallet', 'BSC testnet · chain 97', 'Not connected');
       out(`Connect failed: ${errText(e)}`);
     }
   });

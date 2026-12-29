@@ -508,3 +508,6 @@ table{display:block;max-width:100%;overflow-x:auto}
   .connect-state{padding:5px 8px;font-size:11px}.connect-arrow{display:none}
 }
 @media(prefers-reduced-motion:reduce){.connect-dot{animation:none!important}.connect-wallet-btn{transition:none}}
+
+.connect-text b{white-space:nowrap}
+@media(max-width:640px){.connect-text b{font-size:18px}.connect-text small{white-space:nowrap}}
