@@ -473,3 +473,38 @@ table{display:block;max-width:100%;overflow-x:auto}
 .keyline b{color:var(--text)}
 .card p{max-width:860px;line-height:1.6}
 @media(max-width:640px){.points li{font-size:14px;padding:8px 12px 8px 27px}.points li::before{left:11px;top:15px}}
+
+/* Prominent Connect wallet 30/12: unmistakable primary action */
+.nav-connect{background:linear-gradient(180deg,var(--gold2),var(--gold))!important;color:#141000!important;font-weight:900;border-radius:10px!important;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 20px rgba(240,185,11,.28)}
+.nav-connect .ico svg{width:16px;height:16px}
+.connect-wrap{max-width:680px;margin:14px 0 6px}
+.btns button#connectBtn,.connect-wallet-btn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+  background:linear-gradient(180deg,#ffd94d,var(--gold) 55%,#d9a400);color:#141000;border:1px solid #ffe27a;border-radius:16px;
+  padding:16px 18px;min-height:76px;box-shadow:0 14px 36px rgba(240,185,11,.30),inset 0 1px 0 rgba(255,255,255,.65);
+  cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s}
+.connect-wallet-btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 18px 42px rgba(240,185,11,.38),inset 0 1px 0 rgba(255,255,255,.65)}
+.connect-wallet-btn:active{transform:translateY(1px)}
+.connect-ico{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#141000;color:var(--gold);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.connect-ico svg{width:25px;height:25px}
+.connect-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.connect-text b{font-size:21px;font-weight:900;letter-spacing:.01em;line-height:1.15}
+.connect-text small{font-size:13px;font-weight:700;color:rgba(20,16,0,.72)}
+.connect-state{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;background:rgba(20,16,0,.14);
+  border:1px solid rgba(20,16,0,.22);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.connect-dot{width:9px;height:9px;border-radius:50%;background:#8a6d00;box-shadow:0 0 0 3px rgba(20,16,0,.12)}
+.connect-wallet-btn.is-connected{background:linear-gradient(180deg,#34d399,#10b981);border-color:#6ee7b7;color:#04150e;box-shadow:0 14px 36px rgba(16,185,129,.30)}
+.connect-wallet-btn.is-connected .connect-ico{background:#04150e;color:#34d399}
+.connect-wallet-btn.is-connected .connect-dot{background:#047857;animation:connectPulse 1.6s infinite}
+.connect-wallet-btn.is-connecting{opacity:.85;pointer-events:none}
+.connect-wallet-btn.is-connecting .connect-dot{background:#141000;animation:connectPulse .8s infinite}
+@keyframes connectPulse{0%,100%{box-shadow:0 0 0 0 rgba(4,120,87,.35)}50%{box-shadow:0 0 0 6px rgba(4,120,87,0)}}
+.connect-arrow{flex:0 0 auto;font-size:24px;font-weight:900}
+.connect-hint{margin:9px 2px 0;font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:640px){
+  .connect-wallet-btn{gap:11px;padding:14px;min-height:72px;border-radius:15px}
+  .connect-ico{width:44px;height:44px}.connect-ico svg{width:23px;height:23px}
+  .connect-text b{font-size:19px}.connect-text small{font-size:12px}
+  .connect-state{padding:5px 8px;font-size:11px}.connect-arrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){.connect-dot{animation:none!important}.connect-wallet-btn{transition:none}}

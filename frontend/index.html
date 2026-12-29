@@ -19,6 +19,7 @@
     <a href="#how">How it works</a>
     <a href="#proof">Proof</a>
     <a href="#live">LIVE panel</a>
+    <a class="nav-connect" href="#live"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 9a2 2 0 0 1 2-2h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="13.5" r="1.3" fill="currentColor" stroke="none"/></svg></span> Connect wallet</a>
     <a href="https://github.com/BlindGuard8888/Blind-guard">GitHub</a>
     <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Video (1:59)</a>
   </nav>
@@ -245,8 +246,14 @@ balance:   ████████ (encrypted)
     <div class="row"><span>Source verification</span><b id="sourcifyLink"><a href="https://sourcify.dev/#/lookup/0x107f59483Dd816CFa36797527704c74c22373F61">Sourcify exact_match — verify source</a> · <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61#code">BscScan verified</a></b></div>
 
     <h3>LIVE Step 1 — Connect (0 transactions)</h3>
-    <div class="btns">
-      <button id="connectBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6M15 3v6M6.5 9h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 17.5V21"/></svg></span> Connect wallet · BSC testnet</button>
+    <div class="connect-wrap">
+      <button id="connectBtn" class="connect-wallet-btn" type="button">
+        <span class="connect-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 9a2 2 0 0 1 2-2h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="13.5" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+        <span class="connect-text"><b id="connectLabel">Connect wallet</b><small id="connectSub">BSC testnet · chain 97 · 0 transactions</small></span>
+        <span class="connect-state"><i class="connect-dot" aria-hidden="true"></i><span id="connectState">Not connected</span></span>
+        <span class="connect-arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="connect-hint">MetaMask or any injected wallet. Connecting only reads your address — no signature, no funds move.</p>
     </div>
 
     <h3>LIVE Step 2 (REQUIRED) — Create your own vault</h3>
@@ -339,7 +346,8 @@ balance:   ████████ (encrypted)
     <ul id="liveLog" class="loglist"></ul>
   </section>
 </main>
-<footer><img src="./logo.webp" alt="BlindGuard logo" width="40" height="40" class="foot-logo" /><br />BlindGuard · Zama Developer Program Season 6 · BNB Privacy Hackathon<br><nav class="links"><a href="https://blindguard8888.github.io/Blind-guard/">Live demo</a> <a href="https://github.com/BlindGuard8888/Blind-guard">GitHub</a> <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">Video demo</a> <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">HackQuest</a> <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">BscScan vault</a> <a href="https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096">BscScan factory</a></nav></footer>
+<footer><img src="./logo.webp" alt="BlindGuard logo" width="40" height="40" class="foot-logo" /><br />BlindGuard · Zama Developer Program Season 6 · BNB Privacy Hackathon<br><nav class="links"><a href="https://blindguard8888.github.io/Blind-guard/">Live demo</a> <a class="nav-connect" href="#live"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 9a2 2 0 0 1 2-2h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="13.5" r="1.3" fill="currentColor" stroke="none"/></svg></span> Connect wallet</a>
+    <a href="https://github.com/BlindGuard8888/Blind-guard">GitHub</a> <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">Video demo</a> <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">HackQuest</a> <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">BscScan vault</a> <a href="https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096">BscScan factory</a></nav></footer>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

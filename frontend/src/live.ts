@@ -464,7 +464,19 @@ export function initLive() {
     logLive(`Active vault: my vault ${guard}`);
   });
 
+
+  const setConnectState = (state: 'idle' | 'connecting' | 'connected', label: string, sub: string, pill: string) => {
+    const btn = document.getElementById('connectBtn');
+    if (!btn) return;
+    btn.classList.toggle('is-connected', state === 'connected');
+    btn.classList.toggle('is-connecting', state === 'connecting');
+    const l = document.getElementById('connectLabel'); if (l) l.textContent = label;
+    const su = document.getElementById('connectSub'); if (su) su.textContent = sub;
+    const st = document.getElementById('connectState'); if (st) st.textContent = pill;
+  };
+
   on('connectBtn', async () => {
+    setConnectState('connecting', 'Connecting…', 'Approve the connection in your wallet', 'Connecting');
     try {
       const ethereum = (window as any).ethereum;
       if (!ethereum) throw new Error('No injected wallet found. Install MetaMask or similar.');
@@ -494,6 +506,7 @@ export function initLive() {
       account = addr;
       const reset = () => {
         account = undefined; sdk = undefined; walletClient = undefined;
+        setConnectState('idle', 'Connect wallet', 'BSC testnet · chain 97 · 0 transactions', 'Not connected');
         out('Wallet account/chain changed — reconnect on BSC testnet.');
       };
       ethereum.removeAllListeners?.('accountsChanged');
@@ -509,9 +522,11 @@ export function initLive() {
         ethereum,
         relayers: { [CHAIN_ID]: web() },
       } as any));
+      setConnectState('connected', 'Wallet connected', `${account.slice(0, 6)}…${account.slice(-4)} · BSC testnet · chain 97`, 'Connected');
       out(`Connected ${account} on BSC testnet.`);
       logLive(`Wallet connected: ${account}`);
     } catch (e: any) {
+      setConnectState('idle', 'Connect wallet', 'BSC testnet · chain 97 · 0 transactions', 'Not connected');
       out(`Connect failed: ${errText(e)}`);
     }
   });
