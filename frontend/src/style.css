@@ -100,3 +100,35 @@ footer{text-align:center;color:var(--muted);padding:26px 16px 34px;font-size:13p
 details.card summary{cursor:pointer;color:var(--muted);font-size:15px}
 code{color:var(--cyan);font-size:.92em}
 @media(max-width:640px){.topnav{flex-direction:column;align-items:center}.hero{padding-top:28px}.card{padding:16px}}
+
+/* balanced redesign pass */
+:root{--bg:#080b13;--panel:#0f1524;--panel2:#0a0f1c;--line:#1e2a44;--muted:#9aa7bf}
+body{background:radial-gradient(820px 420px at 18% -140px,rgba(240,185,11,.10),transparent 62%),radial-gradient(720px 460px at 92% -80px,rgba(103,232,249,.07),transparent 58%),var(--bg)}
+.topnav{padding:10px max(20px,calc((100vw - 1120px)/2))}
+.topnav .links{gap:4px}
+.topnav .links a{padding:7px 11px;border-radius:999px;color:var(--muted)}
+.topnav .links a:hover{color:var(--text);background:#151e33;text-decoration:none}
+.hero{max-width:1120px;padding:52px 20px 26px;text-align:left}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:44px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,4.6vw,54px);margin:14px 0 16px}
+.hero-sub{margin:0;max-width:640px;font-size:16.5px}
+.badge{margin:18px 0 0}
+.hero-cta{justify-content:flex-start;margin:22px 0 0}
+.hero-art{background:linear-gradient(165deg,#131c30,#0a0f1c 70%);border:1px solid var(--line);border-radius:24px;padding:22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hero-logo{width:min(300px,100%);height:auto;border-radius:20px}
+.hero-art-note{margin-top:16px;display:flex;flex-direction:column;gap:3px}
+.hero-art-note b{color:var(--gold)}
+.hero-art-note span{color:var(--muted);font-size:13.5px}
+.stats{max-width:none;margin-top:34px}
+.stat{min-height:92px;display:flex;flex-direction:column;justify-content:center}
+main{max-width:1120px;gap:20px;padding-top:8px}
+.card{border-radius:20px;padding:26px}
+.card.judge{border-width:1px}
+.timeline li,.step,.proof{height:100%}
+.btns button:not(#judgeRealBtn):not(.danger){background:#151e33;color:var(--text);border:1px solid var(--line2);box-shadow:none}
+.btns button:not(#judgeRealBtn):not(.danger):hover{border-color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:26px}.hero-art{max-width:420px}.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}}
+@media(max-width:640px){.hero{padding-top:30px}.card{padding:18px}.topnav .links{justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
