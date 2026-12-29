@@ -1,115 +1,167 @@
 1
-00:00:00,000 --> 00:00:02,011
-BlindGuard version twelve.
+00:00:00,000 --> 00:00:03,279
+BlindGuard, the confidential approval firewall.
 
 2
-00:00:02,011 --> 00:00:07,038
-One video, the real web page, real transactions on B S C
-testnet.
+00:00:03,279 --> 00:00:09,698
+Forty dollars passes, nine hundred dollars is blocked at
+zero, and nobody can see the limit.
 
 3
-00:00:07,038 --> 00:00:11,215
-Encrypted spending caps attackers cannot read at rest.
+00:00:09,698 --> 00:00:17,721
+This is the latest live web page, and every transaction
+you will see is real, on B S C testnet, chain ninety
+seven.
 
 4
-00:00:11,215 --> 00:00:15,726
-Step one, connect the test wallet on chain ninety seven.
+00:00:17,721 --> 00:00:22,745
+Judges can also run the real lifecycle here with no
+wallet and no coins.
 
 5
-00:00:15,726 --> 00:00:20,268
+00:00:22,745 --> 00:00:23,531
+Step one.
+
+6
+00:00:23,531 --> 00:00:26,501
+I press Connect Wallet B S C test.
+
+7
+00:00:26,501 --> 00:00:29,384
+Connecting only reads my address.
+
+8
+00:00:29,384 --> 00:00:32,179
+No signature, and no funds move.
+
+9
+00:00:32,179 --> 00:00:36,472
 Step two, create my own vault through the version twelve
 factory.
 
-6
-00:00:20,268 --> 00:00:25,089
-The page verifies the token and that I am the owner
-before switching.
-
-7
-00:00:25,089 --> 00:00:36,071
-Step three, encrypted policy before any funding: fifty
-dollars per transaction, one hundred twenty per period,
-under a two hundred global cap.
-
-8
-00:00:36,071 --> 00:00:38,081
-On chain, only ciphertext.
-
-9
-00:00:38,081 --> 00:00:46,259
-Step four, mint one thousand mock dollars, approve
-exactly that amount, and shield one thousand into the
-vault.
-
 10
-00:00:46,259 --> 00:00:50,943
+00:00:36,472 --> 00:00:41,821
+The page verifies the token and that I am the owner
+before switching to my vault.
+
+11
+00:00:41,821 --> 00:00:52,659
+Step three, encrypted policy before any funding: fifty
+dollars per transaction, one hundred twenty dollars per
+day, under a two hundred dollar global cap.
+
+12
+00:00:52,659 --> 00:00:58,922
+The caps, the amount spent, and the freeze state stay
+encrypted on chain with Zama F H E.
+
+13
+00:00:58,922 --> 00:01:00,822
+A public limit is a target.
+
+14
+00:01:00,822 --> 00:01:03,497
+An encrypted limit cannot be aimed at.
+
+15
+00:01:03,497 --> 00:01:16,483
+Step four, mint one thousand mock dollars, approve
+exactly that amount, never unlimited, and shield one
+thousand into the vault as confidential E R C seventy
+nine eighty four tokens.
+
+16
+00:01:16,483 --> 00:01:20,781
 Step five, reconnect as the spender and spend forty
 dollars.
 
-11
-00:00:50,943 --> 00:00:55,548
+17
+00:01:20,781 --> 00:01:25,007
 The owner decrypts the result: passed, forty dollars
 moved.
 
-12
-00:00:55,548 --> 00:00:57,733
-The amount stayed encrypted.
-
-13
-00:00:57,733 --> 00:01:03,529
-Step six, the Butter style attack: nine hundred dollars,
-no new signature.
-
-14
-00:01:03,529 --> 00:01:04,155
-Blocked.
-
-15
-00:01:04,155 --> 00:01:08,541
-Exactly zero moves, and the attacker learns one bit: no.
-
-16
-00:01:08,541 --> 00:01:10,597
-Step seven, panic freeze.
-
-17
-00:01:10,597 --> 00:01:17,422
-A frozen spend settles exactly zero, with the same
-generic event as pass and block.
-
 18
-00:01:17,422 --> 00:01:26,933
-Step eight, grant a scoped auditor: read only caps and
-spent, no balance, seven day expiry, cannot move funds.
+00:01:25,007 --> 00:01:29,090
+The amount and the limit stayed encrypted the whole
+time.
 
 19
-00:01:26,933 --> 00:01:33,223
+00:01:29,090 --> 00:01:36,264
+Step six, the Butter style attack: nine hundred dollars,
+no new signature, using the old approval.
+
+20
+00:01:36,264 --> 00:01:36,850
+Blocked.
+
+21
+00:01:36,850 --> 00:01:41,316
+Exactly zero moves, and the attacker learns one bit
+only: no.
+
+22
+00:01:41,316 --> 00:01:44,317
+They never learn how close the limit was.
+
+23
+00:01:44,317 --> 00:01:46,090
+Step seven, panic freeze.
+
+24
+00:01:46,090 --> 00:01:56,441
+A frozen spend settles exactly zero, with the same
+generic event shape as pass and block, so the public log
+does not reveal which rule stopped it.
+
+25
+00:01:56,441 --> 00:02:06,117
+Step eight, grant a scoped auditor: read only caps and
+spent, no balance, seven day expiry, and the auditor
+cannot move funds.
+
+26
+00:02:06,117 --> 00:02:11,707
 Step nine, enable the thirty six hundred second
 timelock, then queue the unfreeze.
 
-20
-00:01:33,223 --> 00:01:36,444
-Sensitive actions must wait, then execute.
+27
+00:02:11,707 --> 00:02:15,456
+Sensitive actions must queue first, wait, then execute.
 
-21
-00:01:36,444 --> 00:01:42,585
+28
+00:02:15,456 --> 00:02:19,069
+There is no instant back door for a stolen owner key.
+
+29
+00:02:19,069 --> 00:02:24,983
 Every hash in this live log is a real testnet
 transaction from this recording.
 
-22
-00:01:42,585 --> 00:01:45,104
-Verify them yourself on BscScan.
+30
+00:02:24,983 --> 00:02:27,713
+Verify each one yourself on BscScan.
 
-23
-00:01:45,104 --> 00:01:50,079
-Full transaction hashes, vault address and explorer link
-are on screen.
+31
+00:02:27,713 --> 00:02:32,641
+The core contracts are Sourcify exact match and BscScan
+verified.
 
-24
-00:01:50,079 --> 00:01:53,512
+32
+00:02:32,641 --> 00:02:38,095
+Full transaction hashes, the vault address, and the
+explorer link are on screen.
+
+33
+00:02:38,095 --> 00:02:41,435
 Zero policy numbers were ever publicly decrypted.
 
-25
-00:01:53,512 --> 00:01:58,837
+34
+00:02:41,435 --> 00:02:49,889
+Honest limits: wallet relations and timing stay public,
+this is testnet only, and an independent audit comes
+before mainnet.
+
+35
+00:02:49,889 --> 00:02:54,524
 BlindGuard: approvals you cannot read, limits attackers
-cannot read at rest.
+cannot read.
