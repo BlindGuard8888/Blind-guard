@@ -134,3 +134,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .hero-oneliner{font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.35;margin:.9rem 0;color:var(--gold,#f5c542)}
+
+/* mobile polish 30/12: phone-first, no horizontal overflow */
+img{max-width:100%;height:auto}
+html,body{overflow-x:hidden}
+@media(max-width:640px){
+  .topnav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 14px}
+  .brand{justify-content:center}
+  .brand img{width:36px;height:36px}
+  .topnav .links{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .topnav .links::-webkit-scrollbar{display:none}
+  .topnav .links a{white-space:nowrap;font-size:13.5px;padding:6px 10px;background:#151e33}
+  .hero{padding:26px 16px 18px}
+  .hero h1{font-size:31px}
+  .hero-sub{font-size:15.5px}
+  .hero-cta{flex-direction:column}
+  .hero-cta .cta{text-align:center;width:100%}
+  .hero-art{padding:16px}
+  .hero-logo{width:min(220px,80%)}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{min-height:80px}
+  main{padding:14px 12px 8px}
+  .card{padding:18px 16px;border-radius:16px}
+  .btns{flex-direction:column}
+  .btns button{width:100%;padding:14px 16px}
+  #judgeRealBtn{font-size:16px}
+  input[type=range]{width:100%}
+  .addr a{word-break:break-all}
+}
