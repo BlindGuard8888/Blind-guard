@@ -52,19 +52,23 @@
       <span class="chip red">Spender <b>✓ Sealed</b></span>
       <span class="chip cyan">Auditor <b>✓ Sealed</b></span>
     </div>
-    <div class="scene-actors">
-      <div class="actor"><div class="actor-face gold-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div><span>Sets the limit</span></div>
-      <div class="actor"><div class="actor-face red-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></div><span>Pulls $40 / $900</span></div>
-      <div class="actor"><div class="actor-face cyan-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></div><span>Sees caps only</span></div>
-    </div>
-    <div class="vault-box">
-      <div class="vault-slot"></div>
-      <div class="vault-label">Encrypted vault · Zama FHE</div>
-      <div class="cipher-row"><code>cap/tx 0x••••</code><code>cap/day 0x••••</code><code>spent 0x••••</code></div>
-    </div>
+    <figure class="scene-art">
+      <img src="./scene.webp" alt="BlindGuard 3D scene — the gold Owner, red Spender and cyan Auditor stand behind the black encrypted vault; its three glowing chips show only ciphertext" width="850" height="600" loading="eager" />
+      <figcaption class="scene-roles"><span><b class="gold-t">Owner</b> sets the limit</span><span><b class="red-t">Spender</b> pulls $40 / $900</span><span><b class="cyan-t">Auditor</b> sees caps only</span></figcaption>
+    </figure>
     <div class="scene-status"><span class="pulse"></span> Checking encrypted policy…</div>
     <p class="scene-line">The owner sets the limit. The spender pulls <b>$40</b> or <b>$900</b>.
     Nobody sees the limit — only <b class="good">pass</b> or <b class="bad">blocked at $0</b> comes out.</p>
+    <div class="ladder" aria-label="Sealed limit ladder: a 900 dollar pull is blocked at zero, a 40 dollar pull passes, and the limit itself stays hidden">
+      <div class="ladder-head"><b>The sealed limit</b><span>Every pull is checked against the encrypted policy — the limit line itself is never shown.</span></div>
+      <div class="ladder-row bad-row"><span class="ladder-amt">$900</span><div class="ladder-track"><div class="ladder-bar bad-bar" style="width:100%"></div><span class="ladder-tag bad-tag">✕ drain blocked — $0 moved</span></div></div>
+      <div class="ladder-row"><span class="ladder-amt dim">$500</span><div class="ladder-track"><div class="ladder-bar dim-bar" style="width:72%"></div></div></div>
+      <div class="ladder-row"><span class="ladder-amt dim">$200</span><div class="ladder-track"><div class="ladder-bar dim-bar" style="width:54%"></div></div></div>
+      <div class="ladder-row sealed-row"><span class="ladder-amt sealed-amt">0x••••</span><div class="ladder-track sealed-track"><span class="ladder-tag sealed-tag">sealed limit — nobody can see where it sits</span></div></div>
+      <div class="ladder-row"><span class="ladder-amt dim">$120</span><div class="ladder-track"><div class="ladder-bar dim-bar" style="width:38%"></div></div></div>
+      <div class="ladder-row good-row"><span class="ladder-amt">$40</span><div class="ladder-track"><div class="ladder-bar good-bar" style="width:22%"></div><span class="ladder-tag good-tag">✓ legit spend passes — $40 moved</span></div></div>
+      <p class="ladder-note">Same generic public event either way. The attacker learns nothing about how close the limit was.</p>
+    </div>
   </div>
   <div class="stats">
     <div class="stat"><b>0</b><span>policy numbers publicly decrypted</span></div>
