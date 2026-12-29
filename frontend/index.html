@@ -15,7 +15,7 @@
 <header class="topnav">
   <a class="brand" href="./"><img src="./logo.webp" alt="BlindGuard logo — shield with a covered eye" width="44" height="44" /><span>BlindGuard</span></a>
   <nav class="links">
-    <a href="#judge">Judge mode</a>
+    <a class="nav-cta" href="#judge">Try it live <span aria-hidden="true">→</span></a>
     <a href="#how">How it works</a>
     <a href="#proof">Proof</a>
     <a href="#live">LIVE panel</a>
@@ -45,6 +45,27 @@
     <div class="hero-art-note"><b>$40 passes · $900 blocked at $0</b><span>Same generic public event. The limit is never revealed.</span></div>
   </div>
   </div>
+
+  <div class="scene" aria-label="BlindGuard process at a glance">
+    <div class="scene-chips">
+      <span class="chip gold">Owner <b>✓ Sealed</b></span>
+      <span class="chip red">Spender <b>✓ Sealed</b></span>
+      <span class="chip cyan">Auditor <b>✓ Sealed</b></span>
+    </div>
+    <div class="scene-actors">
+      <div class="actor"><div class="actor-face gold-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div><span>Sets the limit</span></div>
+      <div class="actor"><div class="actor-face red-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></div><span>Pulls $40 / $900</span></div>
+      <div class="actor"><div class="actor-face cyan-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></div><span>Sees caps only</span></div>
+    </div>
+    <div class="vault-box">
+      <div class="vault-slot"></div>
+      <div class="vault-label">Encrypted vault · Zama FHE</div>
+      <div class="cipher-row"><code>cap/tx 0x••••</code><code>cap/day 0x••••</code><code>spent 0x••••</code></div>
+    </div>
+    <div class="scene-status"><span class="pulse"></span> Checking encrypted policy…</div>
+    <p class="scene-line">The owner sets the limit. The spender pulls <b>$40</b> or <b>$900</b>.
+    Nobody sees the limit — only <b class="good">pass</b> or <b class="bad">blocked at $0</b> comes out.</p>
+  </div>
   <div class="stats">
     <div class="stat"><b>0</b><span>policy numbers publicly decrypted</span></div>
     <div class="stat"><b>$900 → $0</b><span>drain blocked, zero moved</span></div>
@@ -55,8 +76,24 @@
 </section>
 
 <main>
+
+  <section class="card process" id="process">
+    <div class="sec-head"><span class="sec-no">01</span><div><h2>The process — five steps, in order</h2>
+    <p class="muted">Every BlindGuard vault follows the same flow. Policy first, money second, proof always.</p></div></div>
+    <ol class="flow">
+      <li><span class="flow-no">1</span><b>Create vault</b><span>Owner deploys a personal vault through the factory.</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="flow-no">2</span><b>Seal the policy</b><span>$50/tx · $120/day · $200 cap — encrypted before funds move.</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="flow-no">3</span><b>Shield funds</b><span>$1,000 wrapped as ERC-7984 cUSDCMock inside the vault.</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="flow-no">4</span><b>Spender pulls</b><span>$40 passes. $900 is blocked at exactly $0. Same public event.</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="flow-no">5</span><b>Owner controls</b><span>Freeze, scoped auditor, timelock, 2-of-3 multisig.</span></li>
+    </ol>
+  </section>
   <section class="card judge" id="judge">
-    <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> JUDGE MODE — click once, REAL transactions, no wallet, no coins</h2>
+    <div class="sec-head"><span class="sec-no">02</span><div><h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> JUDGE MODE — click once, REAL transactions, no wallet, no coins</h2></div></div>
     <p class="muted"><b>One click runs a full BlindGuard lifecycle with real BSC-testnet (chain 97)
     transactions sent from your browser</b>: throwaway wallets are created locally, a capped
     testnet-only sponsor pays their gas, then create vault → encrypted policy ($50/tx, $120/day)
@@ -88,13 +125,13 @@
   </section>
 
   <section class="card story">
-    <h2>24 Dec 2026 — the ButterSwap lesson</h2>
+    <div class="sec-head"><span class="sec-no">03</span><div><h2>24 Dec 2026 — the ButterSwap lesson</h2></div></div>
     <p>A router bug drained ~$3.2–4.3M through <b>standing unlimited approvals</b>. Victims signed nothing new.
     Public allowance limits don't fix it: attackers read the limit and drain just under it.
     BlindGuard keeps the limit itself <b>encrypted</b>.</p>
   </section>
   <section class="card" id="how">
-    <h2>How BlindGuard works — in 30 seconds</h2>
+    <div class="sec-head"><span class="sec-no">04</span><div><h2>How BlindGuard works — in 30 seconds</h2></div></div>
     <div class="steps">
       <div class="step"><span class="step-no">1</span><h3>Policy is encrypted</h3><p>Caps, spent and balance are FHE ciphertexts (Zama Protocol). The chain stores numbers nobody can read — not even to probe them.</p></div>
       <div class="step"><span class="step-no">2</span><h3>Contract checks ciphertext</h3><p>Every spend submits an encrypted amount. BlindGuard compares it against the encrypted caps homomorphically — no decryption, no oracle, no trusted server.</p></div>
@@ -105,7 +142,7 @@
   </section>
 
   <section class="card" id="proof">
-    <h2>Proof — check every claim yourself</h2>
+    <div class="sec-head"><span class="sec-no">05</span><div><h2>Proof — check every claim yourself</h2></div></div>
     <div class="proof-grid">
       <div class="proof"><b>Live contracts (BSC testnet 97)</b>
         <ul class="addr">
