@@ -9,15 +9,15 @@
 <meta property="og:title" content="BlindGuard — Confidential Approval Firewall" />
 <meta property="og:description" content="$40 passes, $900 is blocked at $0 — and nobody can see the limit. One click runs a real BSC-testnet lifecycle — no wallet, no coins." />
 <meta property="og:image" content="https://blindguard8888.github.io/Blind-guard/logo.webp" />
-  <script type="module" crossorigin src="./assets/index-BLM9Bj_6.js"></script>
+  <script type="module" crossorigin src="./assets/index-DtGfsvI5.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BrYIpvk5.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-iIDr1kZ7.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-fcXfadVy.css">
 </head>
 <body>
 <header class="topnav">
   <a class="brand" href="./"><img src="./logo.webp" alt="BlindGuard logo — shield with a covered eye" width="44" height="44" /><span>BlindGuard</span></a>
   <nav class="links">
-    <a class="nav-cta" href="#judge">Try it live <span aria-hidden="true">→</span></a>
+    <a class="nav-cta" href="#judge">Run judge demo</a>
     <a href="#how">How it works</a>
     <a href="#proof">Proof</a>
     <a href="#live">LIVE panel</a>
@@ -48,29 +48,36 @@
   </div>
   </div>
 
-  <div class="scene" aria-label="BlindGuard process at a glance">
-    <div class="scene-chips">
-      <span class="chip gold">Owner <b>✓ Sealed</b></span>
-      <span class="chip red">Spender <b>✓ Sealed</b></span>
-      <span class="chip cyan">Auditor <b>✓ Sealed</b></span>
+  <div class="gate" aria-label="BlindGuard approval firewall: a 40 dollar pull passes through the encrypted policy wall, a 900 dollar drain bounces off at zero">
+    <div class="gate-head"><span class="gate-kicker">THE APPROVAL FIREWALL</span><b>Every pull hits the wall first. The wall never shows its numbers.</b></div>
+    <div class="gate-grid">
+      <div class="gate-col gate-in">
+        <span class="gate-label">INCOMING PULLS</span>
+        <div class="tx tx-ok"><b>$40</b><span>legit swap</span><code>amount: encrypted</code></div>
+        <div class="tx tx-bad"><b>$900</b><span>router drain, no new signature</span><code>amount: encrypted</code></div>
+      </div>
+      <div class="gate-arrow" aria-hidden="true">→</div>
+      <div class="gate-wall">
+        <img src="./logo.webp" alt="" width="72" height="72" />
+        <b>ENCRYPTED POLICY WALL</b>
+        <code>cap / tx&nbsp;&nbsp;0x••••••••</code>
+        <code>cap / day&nbsp;0x••••••••</code>
+        <code>spent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x••••••••</code>
+        <span class="gate-fhe">checked on ciphertext · Zama FHE · nothing decrypted</span>
+      </div>
+      <div class="gate-arrow" aria-hidden="true">→</div>
+      <div class="gate-col gate-out">
+        <span class="gate-label">WHAT COMES OUT</span>
+        <div class="tx out-ok"><b>PASS</b><span>$40 moved</span></div>
+        <div class="tx out-bad"><b>BLOCKED</b><span>$0 moved — bounces off</span></div>
+      </div>
     </div>
-    <figure class="scene-art">
-      <img src="./scene.webp" alt="BlindGuard 3D scene — the gold Owner, red Spender and cyan Auditor stand behind the black encrypted vault; its three glowing chips show only ciphertext" width="850" height="600" loading="eager" />
-      <figcaption class="scene-roles"><span><b class="gold-t">Owner</b> sets the limit</span><span><b class="red-t">Spender</b> pulls $40 / $900</span><span><b class="cyan-t">Auditor</b> sees caps only</span></figcaption>
-    </figure>
-    <div class="scene-status"><span class="pulse"></span> Checking encrypted policy…</div>
-    <p class="scene-line">The owner sets the limit. The spender pulls <b>$40</b> or <b>$900</b>.
-    Nobody sees the limit — only <b class="good">pass</b> or <b class="bad">blocked at $0</b> comes out.</p>
-    <div class="ladder" aria-label="Sealed limit ladder: a 900 dollar pull is blocked at zero, a 40 dollar pull passes, and the limit itself stays hidden">
-      <div class="ladder-head"><b>The sealed limit</b><span>Every pull is checked against the encrypted policy — the limit line itself is never shown.</span></div>
-      <div class="ladder-row bad-row"><span class="ladder-amt">$900</span><div class="ladder-track"><div class="ladder-bar bad-bar" style="width:100%"></div><span class="ladder-tag bad-tag">✕ drain blocked — $0 moved</span></div></div>
-      <div class="ladder-row"><span class="ladder-amt dim">$500</span><div class="ladder-track"><div class="ladder-bar dim-bar" style="width:72%"></div></div></div>
-      <div class="ladder-row"><span class="ladder-amt dim">$200</span><div class="ladder-track"><div class="ladder-bar dim-bar" style="width:54%"></div></div></div>
-      <div class="ladder-row sealed-row"><span class="ladder-amt sealed-amt">0x••••</span><div class="ladder-track sealed-track"><span class="ladder-tag sealed-tag">sealed limit — nobody can see where it sits</span></div></div>
-      <div class="ladder-row"><span class="ladder-amt dim">$120</span><div class="ladder-track"><div class="ladder-bar dim-bar" style="width:38%"></div></div></div>
-      <div class="ladder-row good-row"><span class="ladder-amt">$40</span><div class="ladder-track"><div class="ladder-bar good-bar" style="width:22%"></div><span class="ladder-tag good-tag">✓ legit spend passes — $40 moved</span></div></div>
-      <p class="ladder-note">Same generic public event either way. The attacker learns nothing about how close the limit was.</p>
+    <div class="gate-roles">
+      <div><b class="gold-t">Owner</b><span>sets the policy, encrypted, before funds move</span></div>
+      <div><b class="red-t">Spender</b><span>can pull, can never read the limit it is checked against</span></div>
+      <div><b class="cyan-t">Auditor</b><span>reads caps and spent only — never the balance</span></div>
     </div>
+    <p class="gate-note">Publicly, pass and block emit the identical generic event. An attacker cannot tell which limit stopped them, or how close they were.</p>
   </div>
   <div class="stats">
     <div class="stat"><b>0</b><span>policy numbers publicly decrypted</span></div>

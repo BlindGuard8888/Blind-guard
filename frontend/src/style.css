@@ -245,3 +245,33 @@ td .ico{margin-right:4px}
 .ladder-note{color:var(--muted);font-size:14px;margin:14px 2px 6px}
 @media(max-width:640px){.ladder{padding:18px 14px 10px}.ladder-row{grid-template-columns:58px 1fr;gap:9px}.ladder-tag{font-size:12.5px;left:10px}.ladder-amt{font-size:14px}.scene-roles{font-size:13px;gap:10px}}
 @media(prefers-reduced-motion:no-preference){.ladder-bar{animation:ladderGrow 1.1s ease-out both}.bad-row .ladder-bar{animation-delay:.15s}.good-row .ladder-bar{animation-delay:.45s}@keyframes ladderGrow{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1)}}}
+
+/* BlindGuard own identity 30/12: approval-firewall gate, no mascots, no sealed chips, no ladder */
+.topnav{border-radius:14px}
+.nav-cta{background:var(--gold)!important;color:#0a0f1c!important;font-weight:800;border-radius:10px!important}
+.gate{margin-top:36px;background:radial-gradient(900px 420px at 50% -10%,rgba(240,185,11,.14),transparent 60%),linear-gradient(180deg,#0d1424,#070b14);border:1px solid rgba(240,185,11,.35);border-radius:20px;padding:28px 24px 18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.gate-head{text-align:center;display:flex;flex-direction:column;gap:6px;margin-bottom:24px}
+.gate-kicker{letter-spacing:.28em;font-size:12px;font-weight:800;color:var(--gold)}
+.gate-head b{font-size:clamp(19px,3vw,26px);line-height:1.3}
+.gate-grid{display:grid;grid-template-columns:1fr 34px 1.15fr 34px 1fr;align-items:stretch;gap:8px}
+.gate-col{display:flex;flex-direction:column;gap:12px}
+.gate-label{font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:800;text-align:center}
+.tx{flex:1;border:1px solid var(--line2);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;justify-content:center;background:rgba(255,255,255,.03)}
+.tx b{font-size:30px;line-height:1}
+.tx span{color:var(--muted);font-size:14px}
+.tx code{color:#8fa3c4;font-size:12.5px}
+.tx-ok{border-color:rgba(74,222,128,.45)} .tx-ok b{color:var(--green)}
+.tx-bad{border-color:rgba(248,113,113,.5)} .tx-bad b{color:var(--red)}
+.out-ok{background:rgba(74,222,128,.09);border-color:rgba(74,222,128,.55)} .out-ok b{color:var(--green);letter-spacing:.06em}
+.out-bad{background:rgba(248,113,113,.09);border-color:rgba(248,113,113,.55)} .out-bad b{color:var(--red);letter-spacing:.06em}
+.gate-arrow{display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold);font-weight:800}
+.gate-wall{border:2px solid rgba(240,185,11,.65);border-radius:18px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px;background:repeating-linear-gradient(0deg,rgba(240,185,11,.05) 0 2px,transparent 2px 26px),linear-gradient(180deg,#141c30,#0a0f1c);box-shadow:0 0 0 6px rgba(240,185,11,.06),0 24px 60px rgba(0,0,0,.55)}
+.gate-wall img{border-radius:16px}
+.gate-wall b{letter-spacing:.14em;font-size:14px;color:var(--gold)}
+.gate-wall code{background:rgba(0,0,0,.45);border:1px solid rgba(240,185,11,.3);border-radius:8px;padding:7px 12px;color:#ffd75e;font-size:13.5px;width:min(260px,100%)}
+.gate-fhe{color:var(--muted);font-size:13px}
+.gate-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.gate-roles div{display:flex;flex-direction:column;gap:3px}
+.gate-roles span{color:var(--muted);font-size:13.5px;line-height:1.45}
+.gate-note{text-align:center;color:var(--muted);font-size:14px;margin:16px auto 4px;max-width:680px}
+@media(max-width:760px){.gate{padding:22px 14px 14px}.gate-grid{grid-template-columns:1fr}.gate-arrow{transform:rotate(90deg);padding:2px 0}.gate-roles{grid-template-columns:1fr;gap:10px}.tx b{font-size:26px}}
