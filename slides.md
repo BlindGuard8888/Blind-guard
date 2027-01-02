@@ -1,5 +1,8 @@
 # BlindGuard — slide deck (HackQuest submission)
 
+> **Current submission: BlindGuard v14 Silent Duress (BSC testnet 97).** Vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362`, router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13 `0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542`. Same wallet and spend function: normal code spends normally; duress code settles only a $40 decoy, auto sealed-freezes main funds, and increments an encrypted guardian alert. Tests: 224 contract + 96 frontend passing. Coverage was measured on v11 only and not re-measured on v14. Judge mode creates vaults through the v13 factory and does not execute duress; v14 duress is proven by the direct vault transactions in EVIDENCE.md. Sections below describing v12/v11 are historical milestones unless stated otherwise.
+
+
 Short deck, 8 slides. Export to PDF/PPTX or paste into Google Slides.
 Submission version **v14** vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362` (router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13; 224 contract + 96 frontend tests). Demo: https://blindguard8888.github.io/Blind-guard/ · GitHub: https://github.com/BlindGuard8888/Blind-guard · X: https://x.com/NgocNguyen58882/status/2137993441003118846. Historical v12/v11/v10/v9/v5/v4 in repo evidence.
 
@@ -43,7 +46,7 @@ Metadata-minimized since v11, kept in v12: one generic `Activity(timestamp)` eve
 
 Remove encryption and the product collapses into a readable public allowance. Old auditor handles stay decryptable forever; rotate via re-policy before relying on ex-auditor/re-scope changes.
 
-## 6. Live contract proof (BSC testnet, chain 97) — hosted demo pending
+## 6. Live contract proof (BSC testnet, chain 97) — hosted demo live at https://blindguard8888.github.io/Blind-guard/
 - Contract v12: 0x107f59483Dd816CFa36797527704c74c22373F61 (https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61) · Factory: 0x11c5fabe3f31b3549d8a90a857c90986b712f096 · BoundSpendRouter: 0x229ed252d54412139d37bc2ecc106c94acbdf4e9 · OwnerMultisig: 0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c · Token: cUSDCMock `0xbD875FBC6048461f703691793049Da082CeF9e78` (ERC-7984 verified) · Sourcify exact_match all 4 (matchIds 64254559/64254624/64254633/64254642); BscScan testnet verified for all 4 (evidence: `evidence/bscscan-v12-verification.md`)
 - ✅ $40 pull to whitelisted spender settles real cUSDCMock (swap execution outside BlindGuard; v12 smoke, gasUsed 1,861,306) — tx 0xc1b39836c3e180b53dcad267b82575b50fb51181339d3abc6de973c5e883f31a
 - ⛔ $900 Butter-style drain blocked, 0 moved (v12 smoke, gasUsed 1,784,605) — tx 0x50ffbed300d6a396f88c6ca3690058cadae52dd1737c662dcec39f713dc29605
@@ -62,3 +65,9 @@ Remove encryption and the product collapses into a readable public allowance. Ol
 - Pass/fail is binary-visible to the spender; BlindGuard only minimises its own event metadata (one generic `Activity(timestamp)` event, no address-bearing BlindGuard logs, no plaintext relationship getters); relationships still leak through calldata addresses (including plaintext expiry/periodDuration in policy calldata), `msg.sender`, timing/block, gas payer, readable plaintext storage slots (auditor expiry/scope/includeBalance, bound initiator/recipient/nonce, active flags, lastSpendAt) and ERC-7984 token-transfer `from`/`to` events — metadata-minimised, not anonymous, not erased. Also not hidden: shield/unshield plaintext amounts, handle tracking, full receipts, relayer/KMS/RPC access graph, decrypt-intent txs, downstream unshield linkage
 - Built during the hackathon, one use case, open source
 - **BlindGuard: approvals you can't read; limits attackers can't read at rest — probing gets only a binary pass/fail oracle.** 🛡️
+
+## Silent Duress v14 (current)
+- Same wallet, same spend function, two encrypted codes
+- Normal code: normal spend
+- Duress code: only $40 decoy settles, main funds auto sealed-freeze, guardian alert stays encrypted
+- Judge mode uses the unchanged v13 factory; v14 duress is proven on the direct vault
