@@ -181,6 +181,9 @@ contract BlindGuard is ZamaMultiChainConfig {
     struct Policy {
         bool active;
         ebool frozenEnc; // v11 encrypted freeze flag
+        euint64 freezeReasonEnc; // v13 encrypted reason code
+        euint64 freezeUntilEnc; // v13 encrypted auto-unfreeze time, 0 = manual
+        bool freezeManual; // v13 plain freeze() overrides sealed schedule
         euint64 expiryEnc; // v11 encrypted expiry (unix seconds)
         euint64 capPerTx; // encrypted
         euint64 capPeriod; // encrypted
@@ -953,7 +956,16 @@ contract BlindGuard is ZamaMultiChainConfig {
         // v11 constant-shape: frozen / frozenAll / expired are encrypted
         // checks folded into `ok`; they settle exactly zero with the
         // same Activity event as any cap block, no distinct revert.
-        ebool okState = FHE.not(p.frozenEnc);
+        // v13 sealed freeze: frozen blocks unless the encrypted
+        // auto-unfreeze time (non-zero) has passed. Reason and unlock
+        // time stay ciphertext; only pass/blocked-at-0 is public.
+        ebool autoOpen = p.freezeManual
+            ? FHE.asEbool(false)
+            : FHE.and(
+                FHE.gt(p.freezeUntilEnc, FHE.asEuint64(uint64(0))),
+                FHE.le(p.freezeUntilEnc, FHE.asEuint64(uint64(block.timestamp)))
+            );
+        ebool okState = FHE.not(FHE.and(p.frozenEnc, FHE.not(autoOpen)));
         okState = FHE.and(okState, FHE.not(_frozenAllEnc));
         okState = FHE.and(okState, FHE.lt(FHE.asEuint64(uint64(block.timestamp)), p.expiryEnc));
         // Overflow-safe period check: never compute spent+amount (euint64
@@ -1326,6 +1338,33 @@ contract BlindGuard is ZamaMultiChainConfig {
         }
         _policies[spender].frozenEnc = FHE.asEbool(true);
         _allowToOwner(_policies[spender].frozenEnc);
+        _policies[spender].freezeManual = true;
+        emit Activity(block.timestamp);
+    }
+
+    /// @notice v13 sealed freeze: encrypted reason code + encrypted
+    ///         auto-unfreeze time (unix seconds, 0 = manual only).
+    ///         Outsiders see only the generic
+    ///         Activity event and spends settling zero.
+    function freezeSealed(
+        address spender,
+        externalEuint64 reasonInput,
+        bytes calldata reasonProof,
+        externalEuint64 untilInput,
+        bytes calldata untilProof
+    ) external onlyOwnerOrGuardian nonReentrant {
+        if (msg.sender == _guardian && msg.sender != owner && !_policies[spender].active) {
+            revert NotActiveSpender();
+        }
+        if (reasonProof.length == 0 || untilProof.length == 0) revert EmptyProof();
+        Policy storage p = _policies[spender];
+        p.freezeManual = false;
+        p.frozenEnc = FHE.asEbool(true);
+        _allowToOwner(p.frozenEnc);
+        p.freezeReasonEnc = FHE.fromExternal(reasonInput, reasonProof);
+        _allowToOwner(p.freezeReasonEnc);
+        p.freezeUntilEnc = FHE.fromExternal(untilInput, untilProof);
+        _allowToOwner(p.freezeUntilEnc);
         emit Activity(block.timestamp);
     }
 
@@ -1456,8 +1495,8 @@ contract BlindGuard is ZamaMultiChainConfig {
         if (end > _spenders.length) end = _spenders.length;
         for (uint256 i = start; i < end; i++) {
             Policy storage p = _policies[_spenders[i]];
-            euint64[7] memory hs = [p.capPerTx, p.capPeriod, p.spent, p.lastTransferred,
-                p.expiryEnc, p.periodDurationEnc, p.periodStartEnc];
+            euint64[9] memory hs = [p.capPerTx, p.capPeriod, p.spent, p.lastTransferred,
+                p.expiryEnc, p.periodDurationEnc, p.periodStartEnc, p.freezeReasonEnc, p.freezeUntilEnc];
             for (uint256 j = 0; j < hs.length; j++) {
                 if (FHE.isInitialized(hs[j])) FHE.allow(hs[j], owner);
             }
@@ -1507,16 +1546,13 @@ contract BlindGuard is ZamaMultiChainConfig {
         return token.confidentialBalanceOf(address(this));
     }
 
-    function capPerTx(address spender) external view returns (euint64) {
-        return _policies[spender].capPerTx;
-    }
 
-    function capPeriod(address spender) external view returns (euint64) {
-        return _policies[spender].capPeriod;
-    }
 
-    function spent(address spender) external view returns (euint64) {
-        return _policies[spender].spent;
+
+    /// @notice v13 merged cap handles: (capPerTx, capPeriod, spent).
+    function policyCapHandles(address spender) external view returns (euint64, euint64, euint64) {
+        Policy storage p = _policies[spender];
+        return (p.capPerTx, p.capPeriod, p.spent);
     }
 
     function lastResult(address spender) external view returns (ebool) {
@@ -1541,43 +1577,27 @@ contract BlindGuard is ZamaMultiChainConfig {
         return FHE.isInitialized(_globalCap);
     }
 
-    /// @notice Encrypted global cap handle (owner decrypt; zero handle
-    ///         while unset).
-    function globalCap() external view returns (euint64) {
-        return _globalCap;
+
+
+
+
+
+
+    /// @notice v13 merged global handles: (globalCap, globalSpent,
+    ///         lastWithdrawn, frozenAll).
+    function globalHandles() external view returns (euint64, euint64, euint64, ebool) {
+        return (_globalCap, _globalSpent, _lastWithdrawn, _frozenAllEnc);
     }
 
-    /// @notice Encrypted cumulative global spent handle (owner decrypt).
-    function globalSpent() external view returns (euint64) {
-        return _globalSpent;
-    }
-
-    /// @notice v8: actual amount moved by last withdraw (owner decrypt).
-    function lastWithdrawn() external view returns (euint64) {
-        return _lastWithdrawn;
-    }
-
-
-
-
-    /// @notice v11 encrypted policy-state handles (owner decrypt).
-    function policyExpiry(address spender) external view returns (euint64) {
-        return _policies[spender].expiryEnc;
-    }
-
-    function policyFrozen(address spender) external view returns (ebool) {
-        return _policies[spender].frozenEnc;
-    }
-
-    function frozenAllHandle() external view returns (ebool) {
-        return _frozenAllEnc;
-    }
-
-    function policyPeriodDuration(address spender) external view returns (euint64) {
-        return _policies[spender].periodDurationEnc;
-    }
-
-    function policyPeriodStart(address spender) external view returns (euint64) {
-        return _policies[spender].periodStartEnc;
+    /// @notice v13 merged state handles: (expiry, frozen, freezeReason,
+    ///         freezeUntil, periodDuration, periodStart).
+    function policyStateHandles(address spender)
+        external
+        view
+        returns (euint64, ebool, euint64, euint64, euint64, euint64)
+    {
+        Policy storage p = _policies[spender];
+        return (p.expiryEnc, p.frozenEnc, p.freezeReasonEnc, p.freezeUntilEnc,
+            p.periodDurationEnc, p.periodStartEnc);
     }
 }

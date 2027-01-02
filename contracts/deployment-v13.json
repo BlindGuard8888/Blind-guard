@@ -1,0 +1,38 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "blindGuard": "0xc669D7EC7B5b92a9C96021B861eDfba5cA8a7998",
+  "factory": "0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542",
+  "boundRouter": "0x13bef0f28090c33b7b18b65b1fb8916955e089f6",
+  "version": "v13 sealed freeze (encrypted reason + encrypted auto-unfreeze time)",
+  "guardian": "0xEA3b9aeFb4B682C0b875BDeE97D08628A1a6A05e",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "underlying": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+  "owner": "0x2d542dd10ff3e8eb1c50a67b68757f4acb5ce25d",
+  "deployer": "0x2d542dd10ff3e8eb1c50a67b68757f4acb5ce25d",
+  "demoRouter": "0x720291c2444a803d6364f36a4c62aac6b18371d9",
+  "explorer": "https://testnet.bscscan.com/address/0xc669D7EC7B5b92a9C96021B861eDfba5cA8a7998",
+  "txs": {
+    "createVaultWithGuardian": "0xdb6f1502f193bb8a21820a0fc14c7c0d49b34523f4148c37e4b87903f1ca56ee",
+    "mintUSDCMock": "0x9dd896b2ebdde40d892854f5c419909973c40d83b36ec60add6d62f695635916",
+    "approveWrapper": "0x4fe8d4cc03661332e170e463b425b8e20ba76beaed36d871aeb6094f15937fcf",
+    "wrapIntoVault": "0x7e6accaa3ceb3d10bf04672abfa475f47c1c218b0e993f4c0889940c4f6a823c",
+    "setGlobalCap200": "0xa82450c890bbe81dc2eb0408e1ea00651ae23ed1080ed3fa1c0cfbbc260bee58",
+    "setPolicyWithPeriod": "0xe9c61f99f5628f22621c8008fc9d5e5b5596a0908e13828b59fc36e1dfe1b812",
+    "setBoundPolicy": "0x4c41890437067a4b1204f699ae936043eb29425476577c958542ef54fafbfc10",
+    "legitSpend40": "0x477da3e055232e49ee2780f2d3ca2428f29f641aadea16b58c7c6f58f9eb4455",
+    "drain900": "0x9d984f17bfed836d27fef4c9b14a48d5f9ede90c64879d2cfa978608715bf45b",
+    "freezeSealed": "0x93d42643da0c7db9eef9975aaa466d4239ac149df3b99f4ad02d38ff15d3075a",
+    "sealedFrozenSpend10": "0x53c2005ac5f6557e1ce9360eeb267f57cd63744293886045bad860e40a416692",
+    "unfreezeBoundRouter": "0x3f06129ed8c62303f0ddc55a30853bd400dfc94059e67c5113ddca70a67ae406",
+    "afterUnfreezeSpend10": "0xba3fa314c2a5bdcc3b31fd569f3dd7b82c0fb5959239fcf3d37f4dd19b1393d6"
+  },
+  "smoke": {
+    "legitSpend40": "pass, 40 settled",
+    "drain900": "blocked, 0 moved",
+    "sealedFrozenSpend10": "blocked, 0 moved, reason/unlock encrypted",
+    "ownerDecrypt": "reason 7, until 1798872139",
+    "afterUnfreezeSpend10": "pass, 10 settled"
+  },
+  "deployedAt": "2027-01-02T05:44:05.750Z"
+}

@@ -69,10 +69,10 @@ void describe('BlindGuard v10 hardening, v11 semantics', async function () {
     await guard.write.executeQueuedSensitiveAction(
       [3, router.account.address, ZERO, ZERO, 0n, false], { account: owner.account });
     await guard.write.executeQueuedSetPolicy([router.account.address], { account: owner.account });
-    assert.equal(await dec64(guard, await guard.read.capPeriod([router.account.address]), owner), 150n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 0n); // re-policy reset
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], owner), 150n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 0n); // re-policy reset
     await guard.write.executeQueuedWithdraw({ account: owner.account });
-    assert.equal(await dec64(guard, await guard.read.lastWithdrawn(), owner), 100n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[2], owner), 100n * USD);
     await assert.rejects(guard.write.executeQueuedWithdraw({ account: owner.account })); // consumed
   });
 
@@ -97,12 +97,12 @@ void describe('BlindGuard v10 hardening, v11 semantics', async function () {
     await policy(guard, router.account.address);
     assert.equal(await spend(guard, router, 40n * USD), true);
     await guard.write.grantAuditorScoped([auditor.account.address, router.account.address, BigInt((await now()) + DAY), false], { account: owner.account });
-    const oldCap = await guard.read.capPeriod([router.account.address]);
-    const oldSpent = await guard.read.spent([router.account.address]);
+    const oldCap = (await guard.read.policyCapHandles([router.account.address]))[1];
+    const oldSpent = (await guard.read.policyCapHandles([router.account.address]))[2];
     assert.equal(await dec64(guard, oldSpent, auditor), 40n * USD);
     await guard.write.revokeAuditor([auditor.account.address], { account: owner.account }); // v10: auto-rotate
-    const newCap = await guard.read.capPeriod([router.account.address]);
-    const newSpent = await guard.read.spent([router.account.address]);
+    const newCap = (await guard.read.policyCapHandles([router.account.address]))[1];
+    const newSpent = (await guard.read.policyCapHandles([router.account.address]))[2];
     assert.notEqual(newCap, oldCap);
     assert.notEqual(newSpent, oldSpent);
     await assert.rejects(dec64(guard, newCap, auditor));
@@ -112,13 +112,13 @@ void describe('BlindGuard v10 hardening, v11 semantics', async function () {
     // updateCaps rotates spent again; revoked auditor still cannot read it
     const a = await enc(guard, owner, 55n * USD), b = await enc(guard, owner, 130n * USD);
     await guard.write.updateCaps([router.account.address, a.externalEuint64, a.inputProof, b.externalEuint64, b.inputProof], { account: owner.account });
-    const spentAfterCaps = await guard.read.spent([router.account.address]);
+    const spentAfterCaps = (await guard.read.policyCapHandles([router.account.address]))[2];
     assert.notEqual(spentAfterCaps, newSpent);
     await assert.rejects(dec64(guard, spentAfterCaps, auditor));
     assert.equal(await dec64(guard, spentAfterCaps, owner), 40n * USD); // spent preserved
     // re-policy: fresh handles, revoked auditor gets nothing
     await policy(guard, router.account.address, 65n * USD, 140n * USD);
-    await assert.rejects(dec64(guard, await guard.read.capPeriod([router.account.address]), auditor));
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], auditor));
     assert.equal(await spend(guard, router, 10n * USD), true);
   });
 
@@ -141,7 +141,7 @@ void describe('BlindGuard v10 hardening, v11 semantics', async function () {
     await guard.write.queueWithdraw([w2.externalEuint64, w2.inputProof], { account: recipient.account });
     await advance(3601);
     await guard.write.executeQueuedWithdraw({ account: recipient.account });
-    assert.equal(await dec64(guard, await guard.read.lastWithdrawn(), recipient), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[2], recipient), 50n * USD);
   });
 
   void it('balance-handle allow cache and v11 period reset (re-anchors to triggering spend) keep decrypts correct', async function () {
@@ -156,20 +156,20 @@ void describe('BlindGuard v10 hardening, v11 semantics', async function () {
     }
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), owner), 1000n * USD);
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), auditor), 1000n * USD);
-    assert.equal(await dec64(guard, await guard.read.policyPeriodDuration([router.account.address]), owner), BigInt(DAY));
-    const start0 = await dec64(guard, await guard.read.policyPeriodStart([router.account.address]), owner);
+    assert.equal(await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[4], owner), BigInt(DAY));
+    const start0 = await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[5], owner);
     assert.ok(start0 > 0n);
     assert.equal(await spend(guard, router, 40n * USD), true);
     await advance(DAY + 1); // period rollover inside next spend
     assert.equal(await spend(guard, router, 40n * USD), true);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 40n * USD);
     // v11: window re-anchored to the triggering spend, not start0 + DAY.
-    const start1 = await dec64(guard, await guard.read.policyPeriodStart([router.account.address]), owner);
+    const start1 = await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[5], owner);
     assert.equal(start1, BigInt(await now()));
     assert.ok(start1 > start0 + BigInt(DAY));
-    assert.ok((await dec64(guard, await guard.read.policyExpiry([router.account.address]), owner)) > start1);
+    assert.ok((await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[0], owner)) > start1);
     assert.equal(
-      await fhevm.helpers.decryptBool({ ebool: await guard.read.policyFrozen([router.account.address]), contractAddress: guard.address, userAddress: owner.account.address }),
+      await fhevm.helpers.decryptBool({ ebool: (await guard.read.policyStateHandles([router.account.address]))[1], contractAddress: guard.address, userAddress: owner.account.address }),
       false,
     );
   });

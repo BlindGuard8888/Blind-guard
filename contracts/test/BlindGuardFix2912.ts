@@ -196,7 +196,7 @@ void describe('BlindGuard fix pass 2026-12-29', async function () {
     await execAction(guard, 3, spender.account.address);
     await execAction(guard, 4, ZERO);
     await execAction(guard, 5, auditor.account.address, spender.account.address, ZERO, audExpiry, false);
-    assert.equal(await dec64(guard, await guard.read.capPeriod([spender.account.address]), auditor), 120n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([spender.account.address]))[1], auditor), 120n * USD);
     await execAction(guard, 1, spender.account.address); // bound cleared
     // First-time (re)bind after a queued clear is instant again.
     await guard.write.setBoundPolicy(
@@ -308,7 +308,7 @@ void describe('BlindGuard fix pass 2026-12-29', async function () {
     await guard.write.setPolicy(
       [spender.account.address, a.externalEuint64, a.inputProof, b.externalEuint64, b.inputProof, UINT64_MAX],
       { account: owner.account });
-    assert.equal(await dec64(guard, await guard.read.policyExpiry([spender.account.address]), owner), UINT64_MAX);
+    assert.equal(await dec64(guard, (await guard.read.policyStateHandles([spender.account.address]))[0], owner), UINT64_MAX);
     assert.equal(await spend(guard, spender, 10n * USD), true);
   });
 
@@ -318,16 +318,16 @@ void describe('BlindGuard fix pass 2026-12-29', async function () {
     const other: any = await viem.deployContract('MockERC7984');
     const factory: any = await viem.deployContract('BlindGuardFactory', [token.address]);
     assert.equal((await factory.read.allowedToken()).toLowerCase(), token.address.toLowerCase());
-    await factory.write.createVault([token.address], { account: owner.account });
+    await factory.write.createVaultWithGuardian([token.address, '0x0000000000000000000000000000000000000000'], { account: owner.account });
     await factory.write.createVaultWithGuardian([token.address, guardian.account.address], { account: owner.account });
-    await assert.rejects(factory.write.createVault([other.address], { account: owner.account }));
+    await assert.rejects(factory.write.createVaultWithGuardian([other.address, '0x0000000000000000000000000000000000000000'], { account: owner.account }));
     await assert.rejects(factory.write.createVaultWithGuardian([other.address, guardian.account.address], { account: owner.account }));
-    await assert.rejects(factory.write.createVault([ZERO], { account: owner.account }));
+    await assert.rejects(factory.write.createVaultWithGuardian([ZERO, '0x0000000000000000000000000000000000000000'], { account: owner.account }));
     assert.equal((await factory.read.vaultsOfPage([owner.account.address, 0n, 10n])).length, 2);
     assert.equal((await factory.read.vaultsOfPage([owner.account.address, 1n, 1n])).length, 1);
     // Legacy unrestricted factory (local tests only) accepts any valid token.
     const legacy: any = await viem.deployContract('BlindGuardFactory', [ZERO]);
-    await legacy.write.createVault([other.address], { account: owner.account });
+    await legacy.write.createVaultWithGuardian([other.address, '0x0000000000000000000000000000000000000000'], { account: owner.account });
     assert.equal((await legacy.read.vaultsOfPage([owner.account.address, 0n, 10n])).length, 1);
   });
 });

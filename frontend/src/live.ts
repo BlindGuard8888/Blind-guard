@@ -401,8 +401,8 @@ export function initLive() {
         throw new Error(`No contract code at factory ${factory} on BSC testnet — check VITE_FACTORY_ADDRESS. No transaction sent.`);
       }
       const hash = await walletClient.writeContract({
-        address: factory, abi: blindGuardFactoryAbi, functionName: 'createVault',
-        args: [CUSDC_MOCK as Address], account, chain,
+        address: factory, abi: blindGuardFactoryAbi, functionName: 'createVaultWithGuardian',
+        args: [CUSDC_MOCK as Address, '0x0000000000000000000000000000000000000000' as Address], account, chain,
       });
       logLive(`createVault tx ${hash} — waiting for receipt…`);
       const receipt = await publicClient.waitForTransactionReceipt({ hash });
@@ -642,9 +642,9 @@ export function initLive() {
         publicClient.readContract({ address: guard, abi: blindGuardAbi as any, functionName: functionName as any, args: args as any }) as Promise<Hex>;
       const [balance, capTx, capPeriod, spent, lastResult, lastTransferred] = await Promise.all([
         read('vaultBalance'),
-        read('capPerTx', [spender]),
-        read('capPeriod', [spender]),
-        read('spent', [spender]),
+        (await read('policyCapHandles', [spender]))[0],
+        (await read('policyCapHandles', [spender]))[1],
+        (await read('policyCapHandles', [spender]))[2],
         read('lastResult', [spender]),
         read('lastTransferred', [spender]),
       ]);
@@ -759,7 +759,7 @@ export function initLive() {
       // Grant was includeBalance=false: do NOT request the balance handle
       // (the auditor has no ACL on it; asking would fail/mislead).
       const [capTx, capPeriod, spent] = await Promise.all([
-        read('capPerTx', [spender]), read('capPeriod', [spender]), read('spent', [spender]),
+        (await read('policyCapHandles', [spender]))[0], (await read('policyCapHandles', [spender]))[1], (await read('policyCapHandles', [spender]))[2],
       ]);
       out('Decrypting as auditor (connected wallet must be the granted auditor)…');
       await sdk!.permits.grantPermit([guard, CUSDC_MOCK as Address]);

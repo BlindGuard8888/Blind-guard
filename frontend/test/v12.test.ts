@@ -29,7 +29,7 @@ const TARGET = '0x3333333333333333333333333333333333333333';
 describe('v12 defaults (deployment-v12.json)', () => {
   it('vault/factory/router/multisig/guardian are the v12 addresses', () => {
     assert.equal(DEFAULT_BLINDGUARD_ADDRESS, '0x107f59483Dd816CFa36797527704c74c22373F61');
-    assert.equal(DEFAULT_FACTORY_ADDRESS, '0x11c5fabe3f31b3549d8a90a857c90986b712f096');
+    assert.equal(DEFAULT_FACTORY_ADDRESS, '0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542');
     assert.equal(BOUND_SPEND_ROUTER_ADDRESS, '0x229ed252d54412139d37bc2ecc106c94acbdf4e9');
     assert.equal(SHARED_VAULT_OWNER_MULTISIG, '0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c');
     assert.equal(SHARED_VAULT_GUARDIAN, '0xEA3b9aeFb4B682C0b875BDeE97D08628A1a6A05e');
@@ -54,7 +54,7 @@ describe('v12 sensitive-action queue', () => {
     assert.ok(names.includes('queueSensitiveAction' as never));
     assert.ok(names.includes('executeQueuedSensitiveAction' as never));
     const fac = blindGuardFactoryAbi.filter((x: any) => x.type === 'function').map((x: any) => x.name);
-    assert.deepEqual([...fac].sort(), ['allowedToken', 'createVault', 'createVaultWithGuardian', 'vaultsOfPage']);
+    assert.deepEqual([...fac].sort(), ['allowedToken', 'createVaultWithGuardian', 'vaultsOfPage']);
   });
   it('buildSensitiveAction zeroes unused fields per kind', () => {
     assert.deepEqual(buildSensitiveAction(3, { spender: SPENDER }),

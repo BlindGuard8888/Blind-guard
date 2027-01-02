@@ -19,7 +19,7 @@ void describe('v8 frontend guards', () => {
   });
   void it('abi has v8 functions and v11 generic factory Activity', () => {
     const names = blindGuardAbi.map((x:any)=>x.name);
-    for (const n of ['setGlobalCap','updateCaps','setBoundPolicy','requestSpendBound','grantAuditorScoped','lastWithdrawn','refreshOwnershipHandles']) assert.ok(names.includes(n), n);
+    for (const n of ['setGlobalCap','updateCaps','setBoundPolicy','requestSpendBound','grantAuditorScoped','globalHandles','refreshOwnershipHandles']) assert.ok(names.includes(n), n);
     const ev:any = blindGuardFactoryAbi.find((x:any)=>x.type==='event');
     assert.equal(ev.name,'Activity'); assert.deepEqual(ev.inputs.map((i:any)=>i.type),['uint256']);
     assert.ok(blindGuardFactoryAbi.some((x:any)=>x.name==='vaultsOfPage'));

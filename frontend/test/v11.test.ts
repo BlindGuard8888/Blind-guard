@@ -14,7 +14,7 @@ void describe('v11 metadata-minimized frontend', () => {
     const names = blindGuardAbi.map((x: any) => x.name);
     for (const n of ['policyMeta', 'auditorMeta', 'frozenAll', 'boundPolicy'])
       assert.ok(!names.includes(n), n);
-    for (const n of ['policyExpiry', 'policyFrozen', 'frozenAllHandle'])
+    for (const n of ['policyStateHandles', 'globalHandles', 'freezeSealed'])
       assert.ok(names.includes(n), n);
   });
   void it('one-time identity + vault rediscovery helpers', () => {

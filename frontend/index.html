@@ -112,7 +112,7 @@
       <li><b>Shield $1,000</b><span>Mint + wrap into ERC-7984 cUSDCMock inside the vault.</span></li>
       <li><b class="good">$40 legit spend passes</b><span>Encrypted amount checked homomorphically; owner decrypts: passed, $40 moved.</span></li>
       <li><b class="bad">$900 drain blocked</b><span>Owner decrypts: blocked, <b>$0 moved</b>. Public sees the identical generic event.</span></li>
-      <li><b>Panic freeze</b><span>Guardian/owner freezes the spender instantly; frozen spends settle $0.</span></li>
+      <li><b>Sealed freeze (v13)</b><span>Freeze instantly with an encrypted reason and encrypted auto-unfreeze time; frozen spends settle $0, outsiders see neither.</span></li>
       <li><b>Auditor, scoped</b><span>Read-only caps + spent for one spender, 7-day expiry, <b>no balance</b>, cannot move funds.</span></li>
       <li><b>Timelock 3600s</b><span>Sensitive changes queue first and execute only after the delay.</span></li>
       <li><b>Verify everything</b><span>Every step links its BscScan receipt; source is Sourcify exact_match.</span></li>
@@ -154,7 +154,8 @@
           <li>OwnerMultisig 2-of-3 <a href="https://testnet.bscscan.com/address/0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c">0xb8ca…4907c</a></li>
           <li>cUSDCMock (ERC-7984) <a href="https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78">0xbD87…9e78</a></li>
         </ul></div>
-      <div class="proof"><b>Verification</b><p>All 4 core contracts: <a href="https://sourcify.dev/#/lookup/0x107f59483Dd816CFa36797527704c74c22373F61">Sourcify exact_match</a> and BscScan verified. 202 contract tests + 96 frontend tests passing.</p></div>
+      <div class="proof"><b>Verification</b><p>All 4 core contracts: <a href="https://sourcify.dev/#/lookup/0x107f59483Dd816CFa36797527704c74c22373F61">Sourcify exact_match</a> and BscScan verified. 205 contract tests + 96 frontend tests passing.</p></div>
+      <div class="proof"><b>v13 sealed freeze — live</b><p>Vault <a href="https://testnet.bscscan.com/address/0xc669D7EC7B5b92a9C96021B861eDfba5cA8a7998">0xc669…7998</a> · Factory <a href="https://testnet.bscscan.com/address/0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542">0xa49a…3542</a> · Router <a href="https://testnet.bscscan.com/address/0x13bef0f28090c33b7b18b65b1fb8916955e089f6">0x13be…89f6</a>. $40 passed, $900 blocked at $0, sealed freeze blocked $10 at $0 with reason and unlock time encrypted (owner-only decrypt), unfreeze restored $10. <a href="https://testnet.bscscan.com/tx/0x93d42643da0c7db9eef9975aaa466d4239ac149df3b99f4ad02d38ff15d3075a">freezeSealed tx</a> · <a href="https://sourcify.dev/#/lookup/0xc669D7EC7B5b92a9C96021B861eDfba5cA8a7998">Sourcify match</a>.</p></div>
       <div class="proof"><b>Video demo (2:55)</b><p>Real web UI driving real testnet transactions: create → policy → shield → $40 passes → $900 blocked at $0 → freeze → auditor → timelock. <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">Watch on GitHub</a></p></div>
       <div class="proof"><b>Source &amp; docs</b><p><a href="https://github.com/BlindGuard8888/Blind-guard">GitHub repository</a> — contracts, frontend, evidence, security review and submission pack. Built for the <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">BNB Privacy Hackathon</a> (Zama track).</p></div>
     </div>

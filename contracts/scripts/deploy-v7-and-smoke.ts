@@ -60,7 +60,7 @@ async function enc(contractAddress: string, user: any, value: bigint) {
 // 1. Deploy factory, then create the live v7 vault through it (owner=deployer).
 const factory: any = await viem.deployContract('BlindGuardFactory', [CUSDC_MOCK]);
 console.log(`BlindGuardFactory deployed: ${factory.address}`);
-await wait('createVault', await factory.write.createVault([CUSDC_MOCK], { account: owner.account }));
+await wait('createVault', await factory.write.createVaultWithGuardian([CUSDC_MOCK, '0x0000000000000000000000000000000000000000'], { account: owner.account }));
 const mine = await factory.read.vaultsOf([owner.account.address]);
 const guard: any = await viem.getContractAt('BlindGuard', mine[mine.length-1]);
 console.log(`BlindGuard v7 vault: ${guard.address}`);

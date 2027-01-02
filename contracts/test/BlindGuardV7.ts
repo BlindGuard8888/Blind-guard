@@ -99,7 +99,7 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     const factory: any = await viem.deployContract('BlindGuardFactory', [token.address]);
 
     assertAbiAbsent(factory, ['VaultCreated', 'vaultsOf', 'allVaults', 'allVaultsPage', 'vaultCount', 'totalVaults']);
-    const hash = await factory.write.createVault([token.address], { account: owner.account });
+    const hash = await factory.write.createVaultWithGuardian([token.address, '0x0000000000000000000000000000000000000000'], { account: owner.account });
     const receipt = await publicClient.waitForTransactionReceipt({ hash });
     // v11: the factory's only log is one generic Activity(timestamp) —
     // no vault/user/token in the event.
@@ -120,8 +120,8 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     eqAddr(await guard.read.token(), token.address);
 
     // Second vault for same user + one for another user; stranger empty.
-    await factory.write.createVault([token.address], { account: owner.account });
-    await factory.write.createVault([token.address], { account: user2.account });
+    await factory.write.createVaultWithGuardian([token.address, '0x0000000000000000000000000000000000000000'], { account: owner.account });
+    await factory.write.createVaultWithGuardian([token.address, '0x0000000000000000000000000000000000000000'], { account: user2.account });
     assert.equal((await factory.read.vaultsOfPage([owner.account.address, 0n, 10n])).length, 2);
     const theirs = await factory.read.vaultsOfPage([user2.account.address, 0n, 10n]);
     assert.equal(theirs.length, 1);
@@ -139,7 +139,7 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
   void it('factory: vault is fully functional; invalid token reverts and registers nothing', async function () {
     const token: any = await viem.deployContract('MockERC7984');
     const factory: any = await viem.deployContract('BlindGuardFactory', [token.address]);
-    await factory.write.createVault([token.address], { account: owner.account });
+    await factory.write.createVaultWithGuardian([token.address, '0x0000000000000000000000000000000000000000'], { account: owner.account });
     const [vaultAddr] = await factory.read.vaultsOfPage([owner.account.address, 0n, 10n]);
     const guard: any = await viem.getContractAt('BlindGuard', vaultAddr);
 
@@ -153,8 +153,8 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     // Non-owner (incl. anyone but the creating user) cannot manage it.
     await assert.rejects(setPolicy(guard, router2, 5n * USD, 5n * USD, DAY, attacker));
 
-    await assert.rejects(factory.write.createVault([ZERO], { account: owner.account }));
-    await assert.rejects(factory.write.createVault([attacker.account.address], { account: owner.account }));
+    await assert.rejects(factory.write.createVaultWithGuardian([ZERO, '0x0000000000000000000000000000000000000000'], { account: owner.account }));
+    await assert.rejects(factory.write.createVaultWithGuardian([attacker.account.address, '0x0000000000000000000000000000000000000000'], { account: owner.account }));
     // Failed creations register nothing (v11: per-user page is the registry).
     assert.equal((await factory.read.vaultsOfPage([owner.account.address, 0n, 10n])).length, 1);
   });
@@ -177,10 +177,10 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     const { guard } = await setup();
     await setPolicy(guard, router2);
     assert.equal(await guard.read.globalCapSet(), false);
-    assert.equal(await dec64(guard, await guard.read.globalSpent(), owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[1], owner), 0n);
     assert.equal(await spend(guard, router, 50n * USD), true);
     assert.equal(await spend(guard, router2, 50n * USD), true);
-    assert.equal(await dec64(guard, await guard.read.globalSpent(), owner), 100n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[1], owner), 100n * USD);
   });
 
   void it('global cap blocks across spenders; owner decrypts; auditor cannot decrypt global handles', async function () {
@@ -188,7 +188,7 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     await setPolicy(guard, router2);
     await setGlobalCap(guard, 70n * USD);
     assert.equal(await guard.read.globalCapSet(), true);
-    assert.equal(await dec64(guard, await guard.read.globalCap(), owner), 70n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[0], owner), 70n * USD);
 
     assert.equal(await spend(guard, router, 50n * USD), true);
     // router2 is within its own caps but 50 + 30 exceeds the global 70.
@@ -196,15 +196,15 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     assert.equal(await bal(token, router2), 0n);
     assert.equal(await spend(guard, router2, 20n * USD), true); // exactly at global cap
     assert.equal(await spend(guard, router, 1n * USD), false); // global exhausted
-    assert.equal(await dec64(guard, await guard.read.globalSpent(), owner), 70n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[1], owner), 70n * USD);
 
     // Auditor scoped to router still gets no global handles.
     await guard.write.grantAuditor(
       [auditor.account.address, router.account.address, BigInt((await chainNow()) + DAY)],
       { account: owner.account },
     );
-    await assert.rejects(dec64(guard, await guard.read.globalCap(), auditor));
-    await assert.rejects(dec64(guard, await guard.read.globalSpent(), auditor));
+    await assert.rejects(dec64(guard, (await guard.read.globalHandles())[0], auditor));
+    await assert.rejects(dec64(guard, (await guard.read.globalHandles())[1], auditor));
 
     // Only owner manages the global cap; empty proof rejected.
     await assert.rejects(setGlobalCap(guard, 999n * USD, attacker));
@@ -222,7 +222,7 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
 
     // Raising extends the same cumulative budget: only 30 of headroom.
     await setGlobalCap(guard, 100n * USD);
-    assert.equal(await dec64(guard, await guard.read.globalSpent(), owner), 70n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[1], owner), 70n * USD);
     assert.equal(await spend(guard, router, 30n * USD), true);
     assert.equal(await spend(guard, router, 1n * USD), false);
 
@@ -230,17 +230,17 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     await setGlobalCap(guard, 50n * USD);
     assert.equal(await spend(guard, router, 1n * USD), false);
     await guard.write.resetGlobalSpent({ account: owner.account });
-    assert.equal(await dec64(guard, await guard.read.globalSpent(), owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[1], owner), 0n);
     // Per-spender spent was reset only by re-policy; give router a fresh
     // policy so the global check is the binding one.
     await setPolicy(guard, router);
     assert.equal(await spend(guard, router, 50n * USD), true);
-    assert.equal(await dec64(guard, await guard.read.globalSpent(), owner), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[1], owner), 50n * USD);
 
     // Owner withdraw bypasses policy and does not count as global spent.
     const w = await enc(guard, owner, 10n * USD);
     await guard.write.withdraw([w.externalEuint64, w.inputProof], { account: owner.account });
-    assert.equal(await dec64(guard, await guard.read.globalSpent(), owner), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[1], owner), 50n * USD);
   });
 
   // --- Period reset --------------------------------------------------------
@@ -249,16 +249,16 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     const { guard } = await setup(false);
     assertAbiAbsent(guard, ['policyPeriod', 'policyMeta', 'frozenAll', 'guardian', 'pendingOwner']);
     await setPolicyWithPeriod(guard, router, 3600);
-    const duration = await dec64(guard, await guard.read.policyPeriodDuration([router.account.address]), owner);
-    const start0 = await dec64(guard, await guard.read.policyPeriodStart([router.account.address]), owner);
+    const duration = await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[4], owner);
+    const start0 = await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[5], owner);
     assert.equal(duration, 3600n);
     assert.ok(start0 > 0n);
-    const expiry = await dec64(guard, await guard.read.policyExpiry([router.account.address]), owner);
+    const expiry = await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[0], owner);
     assert.ok(expiry > start0 && expiry - start0 <= BigInt(30 * DAY) && expiry - start0 > BigInt(30 * DAY - 60));
-    assert.equal(await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), false);
+    assert.equal(await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), false);
     // Encrypted policy-state handles are owner-decrypt only.
-    await assert.rejects(dec64(guard, await guard.read.policyExpiry([router.account.address]), attacker));
-    await assert.rejects(dec64(guard, await guard.read.policyPeriodStart([router.account.address]), attacker));
+    await assert.rejects(dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[0], attacker));
+    await assert.rejects(dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[5], attacker));
 
     assert.equal(await spend(guard, router, 50n * USD), true);
     assert.equal(await spend(guard, router, 20n * USD), false); // 50 + 20 > capPeriod 60
@@ -267,8 +267,8 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
 
     await advance(1900); // now past start0 + 3600
     assert.equal(await spend(guard, router, 50n * USD), true); // reset, then spend
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 50n * USD);
-    const start1 = await dec64(guard, await guard.read.policyPeriodStart([router.account.address]), owner);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 50n * USD);
+    const start1 = await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[5], owner);
     // v11: window re-anchors to the triggering spend, not start0 + 3600.
     assert.equal(start1, BigInt(await chainNow()));
     assert.ok(start1 > start0 + 3600n);
@@ -278,11 +278,11 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     const { token, guard } = await setup(false);
     await setPolicyWithPeriod(guard, router, 3600);
     assert.equal(await spend(guard, router, 50n * USD), true);
-    const start0 = await dec64(guard, await guard.read.policyPeriodStart([router.account.address]), owner);
+    const start0 = await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[5], owner);
 
     await advance(3 * 3600 + 100); // >3 periods idle
     assert.equal(await spend(guard, router, 50n * USD), true);
-    const start1 = await dec64(guard, await guard.read.policyPeriodStart([router.account.address]), owner);
+    const start1 = await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[5], owner);
     // v11: re-anchored to this triggering spend, not whole-period multiples.
     assert.equal(start1, BigInt(await chainNow()));
     assert.ok(start1 > start0 + 3n * 3600n);
@@ -291,29 +291,29 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     // lastResult=false, and the lazy period reset still triggers and
     // re-anchors to this frozen attempt.
     await guard.write.freeze([router.account.address], { account: owner.account });
-    assert.equal(await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), true);
+    assert.equal(await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), true);
     await advance(3700);
     assert.equal(await spend(guard, router, 50n * USD), false);
     assert.equal(await bal(token, router), 100n * USD); // nothing moved
     assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 0n);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 0n); // reset consumed
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 0n); // reset consumed
     assert.equal(
-      await dec64(guard, await guard.read.policyPeriodStart([router.account.address]), owner),
+      await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[5], owner),
       BigInt(await chainNow()),
     );
     await guard.write.unfreeze([router.account.address], { account: owner.account });
-    assert.equal(await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), false);
+    assert.equal(await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), false);
     assert.equal(await spend(guard, router, 50n * USD), true);
 
     // Legacy setPolicy (duration 0): no auto-reset however long passes.
     const { guard: legacy } = await setup(false);
     await setPolicy(legacy, router, 50n * USD, 60n * USD, 30 * DAY);
-    const legacyDuration = await dec64(legacy, await legacy.read.policyPeriodDuration([router.account.address]), owner);
+    const legacyDuration = await dec64(legacy, (await legacy.read.policyStateHandles([router.account.address]))[4], owner);
     assert.equal(legacyDuration, 0n);
     assert.equal(await spend(legacy, router, 50n * USD), true);
     await advance(2 * DAY);
     assert.equal(await spend(legacy, router, 20n * USD), false);
-    assert.equal(await dec64(legacy, await legacy.read.spent([router.account.address]), owner), 50n * USD);
+    assert.equal(await dec64(legacy, (await legacy.read.policyCapHandles([router.account.address]))[2], owner), 50n * USD);
 
     // Zero duration via the period entry point and non-owner both revert.
     await assert.rejects(setPolicyWithPeriod(legacy, router2, 0));
@@ -377,12 +377,12 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     await guard.write.acceptOwnership({ account: newOwner.account });
 
     await guard.write.refreshOwnershipHandles([0n, 10n], { account: newOwner.account }); // v8 paginated
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), newOwner), 50n * USD);
-    assert.equal(await dec64(guard, await guard.read.capPeriod([router.account.address]), newOwner), 120n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), newOwner), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], newOwner), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], newOwner), 120n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], newOwner), 40n * USD);
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), newOwner), 960n * USD);
-    assert.equal(await dec64(guard, await guard.read.globalCap(), newOwner), 500n * USD);
-    assert.equal(await dec64(guard, await guard.read.globalSpent(), newOwner), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[0], newOwner), 500n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[1], newOwner), 40n * USD);
 
     // Old owner's guardian/auditor appointments cleared (v11: no
     // guardian/auditorMeta getters — proven by lost powers).
@@ -390,20 +390,20 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     await assert.rejects(guard.write.refreshAuditorView([auditor.account.address], { account: auditor.account }));
     await assert.rejects(guard.write.freezeAll({ account: guardian.account }));
     // New owner decrypts the v11 encrypted policy-state handles too.
-    assert.ok((await dec64(guard, await guard.read.policyExpiry([router.account.address]), newOwner)) > 0n);
-    assert.equal(await decBool(guard, await guard.read.policyFrozen([router.account.address]), newOwner), false);
-    assert.equal(await decBool(guard, await guard.read.frozenAllHandle(), newOwner), false);
-    assert.equal(await dec64(guard, await guard.read.policyPeriodDuration([router.account.address]), newOwner), 0n);
-    assert.ok((await dec64(guard, await guard.read.policyPeriodStart([router.account.address]), newOwner)) > 0n);
+    assert.ok((await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[0], newOwner)) > 0n);
+    assert.equal(await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], newOwner), false);
+    assert.equal(await decBool(guard, (await guard.read.globalHandles())[3], newOwner), false);
+    assert.equal(await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[4], newOwner), 0n);
+    assert.ok((await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[5], newOwner)) > 0n);
 
     // New spend creates new handles: new owner decrypts, old owner and
     // ex-auditor do not (old handles remain theirs — documented ACL limit).
     assert.equal(await spend(guard, router, 10n * USD, newOwner), true);
-    const newSpent = await guard.read.spent([router.account.address]);
+    const newSpent = (await guard.read.policyCapHandles([router.account.address]))[2];
     assert.equal(await dec64(guard, newSpent, newOwner), 50n * USD);
     await assert.rejects(dec64(guard, newSpent, owner));
     await assert.rejects(dec64(guard, newSpent, auditor));
-    assert.equal(await dec64(guard, await guard.read.globalSpent(), newOwner), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[1], newOwner), 50n * USD);
   });
 
   // --- Guardian --------------------------------------------------------------
@@ -414,7 +414,7 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     await guard.write.setGuardian([guardian.account.address], { account: owner.account });
 
     await guard.write.freeze([router.account.address], { account: guardian.account });
-    assert.equal(await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), true);
+    assert.equal(await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), true);
     // v11: frozen spend settles exactly 0, lastResult=false, no revert.
     assert.equal(await spend(guard, router, 1n * USD), false);
     assert.equal(await bal(token, router), 0n);
@@ -440,11 +440,11 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     await guard.write.unfreeze([router.account.address], { account: owner.account });
     assert.equal(await spend(guard, router, 10n * USD), true);
     await guard.write.freezeAll({ account: guardian.account });
-    assert.equal(await decBool(guard, await guard.read.frozenAllHandle(), owner), true);
+    assert.equal(await decBool(guard, (await guard.read.globalHandles())[3], owner), true);
     assert.equal(await spend(guard, router, 1n * USD), false); // settles 0, no revert
     assert.equal(await bal(token, router), 10n * USD); // only the earlier legit spend
     await guard.write.unfreezeAll({ account: owner.account });
-    assert.equal(await decBool(guard, await guard.read.frozenAllHandle(), owner), false);
+    assert.equal(await decBool(guard, (await guard.read.globalHandles())[3], owner), false);
     await assert.rejects(guard.write.freeze([router.account.address], { account: attacker.account }));
     await assert.rejects(guard.write.freezeAll({ account: attacker.account }));
 
@@ -452,7 +452,7 @@ void describe('BlindGuard v7 features, v11 semantics (factory / global cap / per
     // no PolicyExpired revert.
     await setPolicy(guard, router2, 50n * USD, 120n * USD, 10);
     await advance(20);
-    assert.ok((await dec64(guard, await guard.read.policyExpiry([router2.account.address]), owner)) <= BigInt(await chainNow()));
+    assert.ok((await dec64(guard, (await guard.read.policyStateHandles([router2.account.address]))[0], owner)) <= BigInt(await chainNow()));
     assert.equal(await spend(guard, router2, 1n * USD), false);
     assert.equal(await bal(token, router2), 0n);
     assert.equal(await dec64(guard, await guard.read.lastTransferred([router2.account.address]), owner), 0n);

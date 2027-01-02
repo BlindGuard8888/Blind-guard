@@ -62,7 +62,7 @@ void describe('BlindGuard amount boundaries + invariants', async function () {
     return dec64(token, await token.read.confidentialBalanceOf([who.account.address]), who);
   }
   async function spentOf(guard: any, who: any = router) {
-    return dec64(guard, await guard.read.spent([who.account.address]), owner);
+    return dec64(guard, (await guard.read.policyCapHandles([who.account.address]))[2], owner);
   }
   async function vaultBal(guard: any) {
     await guard.write.grantBalanceView({ account: owner.account });
@@ -137,20 +137,20 @@ void describe('BlindGuard amount boundaries + invariants', async function () {
     // Policy exists (spend below settles zero instead of reverting
     // NoPolicy) with both caps encrypted-zero; owner decrypts the
     // v11 encrypted policy state.
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), owner), 0n);
-    assert.equal(await dec64(guard, await guard.read.capPeriod([router.account.address]), owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], owner), 0n);
     assert.equal(
-      await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), false,
+      await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), false,
     );
     assert.equal(
-      await dec64(guard, await guard.read.policyPeriodDuration([router.account.address]), owner), 0n,
+      await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[4], owner), 0n,
     );
     assert.ok(
-      (await dec64(guard, await guard.read.policyExpiry([router.account.address]), owner))
+      (await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[0], owner))
         > BigInt(await chainNow()),
     );
     const periodStart = await dec64(
-      guard, await guard.read.policyPeriodStart([router.account.address]), owner,
+      guard, (await guard.read.policyStateHandles([router.account.address]))[5], owner,
     );
     assert.ok(periodStart > 0n && periodStart <= BigInt(await chainNow()));
     assert.equal(await spend(guard, router, 1n), false);

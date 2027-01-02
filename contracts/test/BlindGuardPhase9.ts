@@ -55,7 +55,7 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
     );
   }
   async function frozenOf(guard: any, spender: any = router) {
-    return decBool(guard, await guard.read.policyFrozen([spender.account.address]), owner);
+    return decBool(guard, (await guard.read.policyStateHandles([spender.account.address]))[1], owner);
   }
   async function spend(guard: any, spender: any, amt: bigint) {
     const e = await enc(guard, spender, amt);
@@ -83,7 +83,7 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       'EmptyProof',
     );
     // Nothing moved a second time; spent/result untouched.
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 40n * USD);
     assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 40n * USD);
   });
 
@@ -100,8 +100,8 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
 
   void it('P9-1 setPolicy with empty proof on either cap reverts EmptyProof', async function () {
     const { guard } = await setup();
-    const capTxHandle = await guard.read.capPerTx([router.account.address]);
-    const capPeriodHandle = await guard.read.capPeriod([router.account.address]);
+    const capTxHandle = (await guard.read.policyCapHandles([router.account.address]))[0];
+    const capPeriodHandle = (await guard.read.policyCapHandles([router.account.address]))[1];
     const fresh = await enc(guard, owner, 10n * USD);
     const expiry = BigInt(now() + 86400);
     await expectError(guard.write.setPolicy(
@@ -112,8 +112,8 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       [router.account.address, fresh.externalEuint64, fresh.inputProof, capPeriodHandle, '0x', expiry],
       { account: owner.account },
     ), 'EmptyProof');
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), owner), 50n * USD);
-    assert.equal(await dec64(guard, await guard.read.capPeriod([router.account.address]), owner), 120n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], owner), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], owner), 120n * USD);
   });
 
   void it('P9-1 withdraw with empty proof reusing vault balance handle reverts EmptyProof', async function () {
@@ -136,14 +136,14 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
     await guard.write.freeze([router.account.address], { account: owner.account });
     await setPolicy(guard, router, 10n * USD, 25n * USD); // owner lowers caps while frozen
     assert.equal(await frozenOf(guard), true);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 0n);
     await spend(guard, router, 10n * USD);
     assert.equal(await decBool(guard, await guard.read.lastResult([router.account.address]), owner), false);
     assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 0n);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 0n);
     await guard.write.unfreeze([router.account.address], { account: owner.account });
     await spend(guard, router, 10n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 10n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 10n * USD);
     assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 10n * USD);
   });
 
@@ -184,7 +184,7 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
     assert.deepEqual(names, ['Activity']);
     assert.equal(await decBool(guard, await guard.read.lastResult([router.account.address]), owner), false);
     assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 0n);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 0n);
     // Zero-amount spend on empty vault passes exactly like an initialized
     // zero-balance vault (no distinguisher).
     await spend(guard, router, 0n);
@@ -235,7 +235,7 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       },
       check: async ({ guard }) => {
         // Caps/spent epoch untouched: outer 40 spend lands in original epoch.
-        assert.equal(await dec64(guard, await guard.read.capPeriod([router.account.address]), owner), 120n * USD);
+        assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], owner), 120n * USD);
       },
     },
     {
@@ -292,7 +292,7 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       }),
       // Behavior: auditor was not granted, caps stay undecryptable.
       check: async ({ guard }) => {
-        await assert.rejects(dec64(guard, await guard.read.capPerTx([router.account.address]), auditor));
+        await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], auditor));
       },
     },
     {
@@ -307,7 +307,7 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       // Behavior: auditor was not revoked, fresh spent handle was
       // still shared with them after the outer spend.
       check: async ({ guard }) => {
-        assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), auditor), 40n * USD);
+        assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], auditor), 40n * USD);
       },
     },
     {
@@ -364,7 +364,7 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       await exec(encodeFunctionData({
         abi: guard.abi, functionName: 'refreshAuditorView', args: [owner.account.address],
       }));
-      assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 40n * USD);
+      assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 40n * USD);
       assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), router), 40n * USD);
       if (c.check) await c.check(ctx);
     });
@@ -386,7 +386,7 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
     await guard.write.unfreezeAll({ account: owner.account });
     await setPolicy(guard, router);
     await spend(guard, router, 10n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 10n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 10n * USD);
     await guard.write.revoke([router.account.address], { account: owner.account });
     assert.equal(await frozenOf(guard), true);
     await assert.rejects(spend(guard, router, 1n * USD)); // NoPolicy after revoke

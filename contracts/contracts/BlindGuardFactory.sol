@@ -42,10 +42,6 @@ contract BlindGuardFactory {
         allowedToken = allowedToken_;
     }
 
-    function createVault(address token) external returns (address vault) {
-        return _create(token, address(0));
-    }
-
     /// @notice Create vault with freeze-only guardian set from birth.
     function createVaultWithGuardian(address token, address guardian) external returns (address vault) {
         return _create(token, guardian);

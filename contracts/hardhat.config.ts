@@ -18,14 +18,14 @@ export default defineConfig({
         settings: {
           // FHEVM requires at least the cancun EVM version.
           evmVersion: 'cancun',
-          optimizer: { enabled: true, runs: 1 }, viaIR: true,
+          optimizer: { enabled: true, runs: 1 }, viaIR: true, metadata: { bytecodeHash: 'none' },
         },
       },
       production: {
         version: '0.8.27',
         settings: {
           evmVersion: 'cancun',
-          optimizer: { enabled: true, runs: 1 }, viaIR: true,
+          optimizer: { enabled: true, runs: 1 }, viaIR: true, metadata: { bytecodeHash: 'none' },
         },
       },
     },

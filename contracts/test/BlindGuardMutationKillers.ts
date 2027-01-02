@@ -77,7 +77,7 @@ void describe('BlindGuard mutation killers', async function () {
     const e = await enc(guard, router, 40n * USD);
     await guard.write.requestSpend([e.externalEuint64, e.inputProof], { account: router.account });
     assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 10n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 10n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 10n * USD);
     assert.equal(await decBool(guard, await guard.read.lastResult([router.account.address]), owner), false);
   });
 });

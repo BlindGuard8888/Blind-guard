@@ -101,13 +101,13 @@ void describe('BlindGuard access control, ACL denials, proofs, events', async fu
       // State untouched by the rejected call: policy still in place
       // (caps decrypt), neither freeze flag set (owner decrypts the
       // v11 encrypted freeze state), expiry still in the future.
-      assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), owner), 50n * USD);
+      assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], owner), 50n * USD);
       assert.equal(
-        await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), false,
+        await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), false,
       );
-      assert.equal(await decBool(guard, await guard.read.frozenAllHandle(), owner), false);
+      assert.equal(await decBool(guard, (await guard.read.globalHandles())[3], owner), false);
       assert.ok(
-        (await dec64(guard, await guard.read.policyExpiry([router.account.address]), owner))
+        (await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[0], owner))
           > BigInt(await chainNow()),
       );
     });
@@ -122,14 +122,14 @@ void describe('BlindGuard access control, ACL denials, proofs, events', async fu
 
   void it('spender cannot decrypt period cap', async function () {
     const { guard } = await setup();
-    await assert.rejects(dec64(guard, await guard.read.capPeriod([router.account.address]), router));
-    assert.equal(await dec64(guard, await guard.read.capPeriod([router.account.address]), owner), 120n * USD);
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], router));
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], owner), 120n * USD);
   });
 
   void it('spender cannot decrypt cumulative spent', async function () {
     const { guard } = await setup();
     await spend(guard, router, 40n * USD);
-    await assert.rejects(dec64(guard, await guard.read.spent([router.account.address]), router));
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], router));
   });
 
   void it('spender cannot decrypt vault balance', async function () {
@@ -173,7 +173,7 @@ void describe('BlindGuard access control, ACL denials, proofs, events', async fu
     }));
     await assert.rejects(dec64(guard, await guard.read.lastTransferred([router.account.address]), auditor));
     // But the scoped disclosure itself works.
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), auditor), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], auditor), 40n * USD);
   });
 
   void it('input proof bound to another user cannot be replayed by the spender', async function () {
@@ -250,7 +250,7 @@ void describe('BlindGuard access control, ACL denials, proofs, events', async fu
     }
     // The setPolicy expiry is not in any log; owner decrypts it instead.
     assert.equal(
-      await dec64(guard, await guard.read.policyExpiry([router2.account.address]), owner),
+      await dec64(guard, (await guard.read.policyStateHandles([router2.account.address]))[0], owner),
       BigInt(expiry),
     );
   });

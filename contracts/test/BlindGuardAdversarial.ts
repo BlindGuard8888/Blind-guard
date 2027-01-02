@@ -93,7 +93,7 @@ void describe('BlindGuard adversarial audit (phase 5)', async function () {
     // must not accumulate: all 3 slots are free again, a 4th rejects.
     await assertAuditorSlotsExactlyThree(guard, 1000);
     await spend(guard, router, 10n * USD); // still functional
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 10n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 10n * USD);
   });
 
   void it('A2 expired auditors are pruned: slots freed after expiry churn', async function () {
@@ -171,12 +171,12 @@ void describe('BlindGuard adversarial audit (phase 5)', async function () {
     await token.write.setLie([true], { account: owner.account });
     await spend(guard, router, 40n * USD);
     // Accounting must clamp to the settled amount, not the token's lie.
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 40n * USD);
     assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 40n * USD);
     // Period cap still enforced afterwards: 40+40 ok, +41 over 120 blocks.
     await spend(guard, router, 40n * USD);
     await spend(guard, router, 41n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 80n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 80n * USD);
   });
 
   void it('A7 reentrancy: token callback into colluding router cannot double-spend period cap', async function () {
@@ -202,7 +202,7 @@ void describe('BlindGuard adversarial audit (phase 5)', async function () {
     // again with the SAME armed input (replay) mid-transfer.
     await evilRouter.write.attack({ account: attacker.account });
     assert.equal(await evilRouter.read.attackAttempted(), true);
-    const spent = await dec64(guard, await guard.read.spent([evilRouter.address]), owner);
+    const spent = await dec64(guard, (await guard.read.policyCapHandles([evilRouter.address]))[2], owner);
     assert.equal(spent, 50n * USD, 'exactly one 50 spend may settle');
   });
 
@@ -240,10 +240,10 @@ void describe('BlindGuard adversarial audit (phase 5)', async function () {
     };
     const freezeHash = await guard.write.freezeAll({ account: owner.account });
     assert.deepEqual(await guardEventNames(freezeHash), ['Activity']);
-    assert.equal(await decBool(guard, await guard.read.frozenAllHandle(), owner), true);
+    assert.equal(await decBool(guard, (await guard.read.globalHandles())[3], owner), true);
     const hash = await guard.write.unfreezeAll({ account: owner.account });
     assert.deepEqual(await guardEventNames(hash), ['Activity']);
-    assert.equal(await decBool(guard, await guard.read.frozenAllHandle(), owner), false);
+    assert.equal(await decBool(guard, (await guard.read.globalHandles())[3], owner), false);
   });
 
   void it('A11 constructor rejects non-ERC7984 token (EOA / wrong contract)', async function () {
@@ -283,9 +283,9 @@ void describe('BlindGuard adversarial audit (phase 5)', async function () {
     await spend(guard, router, 40n * USD);
     const w = await enc(guard, owner, 5000n * USD);
     await guard.write.withdraw([w.externalEuint64, w.inputProof], { account: owner.account });
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 40n * USD);
     await spend(guard, router, 10n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 40n * USD);
     assert.equal(await decBool(guard, await guard.read.lastResult([router.account.address]), owner), false);
   });
 
@@ -311,6 +311,6 @@ void describe('BlindGuard adversarial audit (phase 5)', async function () {
     assert.equal(
       await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 0n,
     );
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 100n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 100n * USD);
   });
 });

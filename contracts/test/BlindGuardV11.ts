@@ -73,19 +73,18 @@ void describe('BlindGuard v11 metadata-minimized', async function () {
       'auditorIncludeBalance', 'spendersCount']) {
       assert.ok(!fns.includes(n), `${n} must be removed`);
     }
-    for (const n of ['policyExpiry', 'policyFrozen', 'frozenAllHandle',
-      'policyPeriodDuration', 'policyPeriodStart']) {
+    for (const n of ['policyStateHandles', 'policyCapHandles', 'globalHandles']) {
       assert.ok(fns.includes(n), `${n} handle view present`);
     }
   });
 
   void it('expiry/freeze are encrypted owner-decryptable state', async function () {
     const { guard, expiry } = await setup();
-    assert.equal(await dec64(guard, await guard.read.policyExpiry([router.account.address]), owner), expiry);
-    assert.equal(await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), false);
-    assert.equal(await decBool(guard, await guard.read.frozenAllHandle(), owner), false);
+    assert.equal(await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[0], owner), expiry);
+    assert.equal(await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), false);
+    assert.equal(await decBool(guard, (await guard.read.globalHandles())[3], owner), false);
     await guard.write.freeze([router.account.address], { account: owner.account });
-    assert.equal(await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), true);
+    assert.equal(await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), true);
   });
 
   void it('pass, cap-block and frozen-block share identical Activity log shape; frozen settles 0', async function () {

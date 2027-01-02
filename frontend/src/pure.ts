@@ -10,9 +10,9 @@ export const DEFAULT_RPC_URL = 'https://bsc-testnet-rpc.publicnode.com';
 /** Deployed BlindGuard v12 on BSC testnet (contracts/deployment-v12.json). */
 export const DEFAULT_BLINDGUARD_ADDRESS =
   '0x107f59483Dd816CFa36797527704c74c22373F61';
-/** v12 factory + bound-spend router (contracts/deployment-v12.json). */
+/** v13 factory (contracts/deployment-v13.json) + v12 bound-spend router. */
 export const DEFAULT_FACTORY_ADDRESS =
-  '0x11c5fabe3f31b3549d8a90a857c90986b712f096';
+  '0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542';
 export const BOUND_SPEND_ROUTER_ADDRESS =
   '0x229ed252d54412139d37bc2ecc106c94acbdf4e9';
 /** The shared v12 vault is owned by this multisig (timelock 3600s enabled):
@@ -376,7 +376,7 @@ export function demoAttackerEvent(who: string): string {
 // only supported path is a factory contract deployed by the operator that
 // implements exactly this interface:
 //
-//   function createVault(address token) external returns (address vault);
+//   function createVaultWithGuardian(address token, address guardian) external returns (address vault);
 //   generic Activity(timestamp) event only; vault rediscovery
 //   via vaultsOfPage(owner, offset, limit).
 //
@@ -436,7 +436,7 @@ export function resolveFactoryAddress(
 export const FACTORY_NOT_CONFIGURED_HELP =
   'Not configured yet: this frontend bundles no BlindGuard bytecode, so it ' +
   'cannot deploy a vault directly. Operator setup: (1) deploy a ' +
-  'BlindGuardFactory implementing createVault(address token) returns ' +
+  'BlindGuardFactory implementing createVaultWithGuardian(address token, address guardian) returns ' +
   '(address vault), vaultsOfPage(user, offset, limit) and a generic ' +
   'Activity(timestamp) event, where msg.sender becomes the vault ' +
   'owner; (2) set ' +

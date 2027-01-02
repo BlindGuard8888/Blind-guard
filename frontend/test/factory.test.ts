@@ -55,17 +55,17 @@ describe('resolveFactoryAddress (VITE_FACTORY_ADDRESS)', () => {
   });
   test('help text states no bytecode + operator setup steps', () => {
     assert.match(FACTORY_NOT_CONFIGURED_HELP, /no BlindGuard bytecode/);
-    assert.match(FACTORY_NOT_CONFIGURED_HELP, /createVault\(address token\)/);
+    assert.match(FACTORY_NOT_CONFIGURED_HELP, /createVaultWithGuardian\(address token, address guardian\)/);
     assert.match(FACTORY_NOT_CONFIGURED_HELP, /VITE_FACTORY_ADDRESS=0x/);
   });
 });
 
 describe('blindGuardFactoryAbi', () => {
-  test('createVault(address) returns address, nonpayable', () => {
-    const fn = blindGuardFactoryAbi.find((x: any) => x.type === 'function' && x.name === 'createVault') as any;
-    assert.equal(fn.name, 'createVault');
+  test('createVaultWithGuardian(address,address) returns address, nonpayable', () => {
+    const fn = blindGuardFactoryAbi.find((x: any) => x.type === 'function' && x.name === 'createVaultWithGuardian') as any;
+    assert.equal(fn.name, 'createVaultWithGuardian');
     assert.equal(fn.stateMutability, 'nonpayable');
-    assert.deepEqual(fn.inputs.map((i: any) => `${i.name}:${i.type}`), ['token:address']);
+    assert.deepEqual(fn.inputs.map((i: any) => `${i.name}:${i.type}`), ['token:address', 'guardian:address']);
     assert.deepEqual(fn.outputs.map((o: any) => o.type), ['address']);
   });
   test('factory event is generic Activity(timestamp), no addresses', () => {

@@ -15,9 +15,9 @@ describe('blindGuardAbi', () => {
       'owner', 'token', 'setPolicy', 'requestSpend', 'withdraw',
       'grantBalanceView', 'grantAuditor', 'revokeAuditor',
       'refreshAuditorView', 'freeze', 'freezeAll', 'unfreeze',
-      'unfreezeAll', 'revoke', 'vaultBalance', 'capPerTx',
-      'policyExpiry', 'policyFrozen', 'frozenAllHandle',
-      'capPeriod', 'spent', 'lastResult', 'lastTransferred',
+      'unfreezeAll', 'revoke', 'vaultBalance', 'policyCapHandles',
+      'policyStateHandles', 'globalHandles', 'freezeSealed',
+      'lastResult', 'lastTransferred',
     ]) {
       assert.ok(byName.has(name as never), `missing ${name}`);
     }
@@ -37,7 +37,7 @@ describe('blindGuardAbi', () => {
     );
   });
   test('encrypted state getters return bytes32 handles, views are view', () => {
-    for (const name of ['vaultBalance', 'capPerTx', 'capPeriod', 'spent', 'lastResult', 'lastTransferred']) {
+    for (const name of ['vaultBalance', 'lastResult', 'lastTransferred']) {
       const f = byName.get(name as never) as any;
       assert.equal(f.stateMutability, 'view', name);
       assert.deepEqual(f.outputs.map((o: any) => o.type), ['bytes32'], name);
@@ -59,7 +59,7 @@ describe('blindGuardAbi', () => {
     assert.deepEqual(e.inputs.map((i: any) => `${i.name}:${i.type}`),
       ['kind:uint8', 'a:address', 'b:address', 'c:address', 'expiry:uint256', 'flag:bool']);
     for (const n of ['clearBoundPolicy', 'setGuardian', 'transferOwnership',
-      'acceptOwnership', 'boundNonce', 'globalCap', 'globalSpent',
+      'acceptOwnership', 'boundNonce', 'globalHandles',
       'pendingResetEta', 'pendingProbeCooldownEta', 'resetGlobalSpent',
       'MAX_AUDITORS', 'confidentialProtocolId'])
       assert.ok(byName.has(n as never), n);

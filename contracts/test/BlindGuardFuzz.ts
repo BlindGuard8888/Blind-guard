@@ -137,7 +137,7 @@ void describe('BlindGuard fuzz (seeded sequence vs plaintext model)', async func
       const p = policies[i];
       if (!p.active) return;
       const spent = await dec64(guard,
-        await guard.read.spent([spenders[i].account.address]), owner);
+        (await guard.read.policyCapHandles([spenders[i].account.address]))[2], owner);
       assert.equal(spent, p.spent, `spent[${i}] mismatch after ${where}`);
       assert.ok(spent <= p.capPeriod, `I1 spent>capPeriod after ${where}`);
     }
@@ -318,8 +318,7 @@ void describe('BlindGuard fuzz (seeded sequence vs plaintext model)', async func
             `I5 auditor must not decrypt unshared balance handle seed ${seed}`);
         }
         if (a.scope >= 0 && policies[a.scope].active) {
-          const spentHandle = await guard.read.spent(
-            [spenders[a.scope].account.address]);
+          const spentHandle = (await guard.read.policyCapHandles([spenders[a.scope].account.address]))[2];
           if (a.sharedSpentVersion === policies[a.scope].spentVersion) {
             assert.equal(await dec64(guard, spentHandle, auditors[j]),
               policies[a.scope].spent, `I5 auditor spent value seed ${seed}`);

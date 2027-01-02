@@ -78,14 +78,14 @@ void describe('BlindGuard (ERC-7984 settlement)', async function () {
     const { token, guard } = await setup();
 
     // Owner can decrypt own policy; caps are encrypted onchain.
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), owner), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], owner), 50n * USD);
     await guard.write.grantBalanceView({ account: owner.account });
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), owner), 1000n * USD);
 
     // Legitimate $40 swap under the encrypted cap: tokens actually move.
     assert.equal(await spend(guard, router, 40n * USD), true);
     assert.equal(await tokenBalance(token, router), 40n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 40n * USD);
     assert.equal(
       await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner),
       40n * USD,
@@ -99,7 +99,7 @@ void describe('BlindGuard (ERC-7984 settlement)', async function () {
       await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner),
       0n,
     );
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 40n * USD);
     await guard.write.grantBalanceView({ account: owner.account });
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), owner), 960n * USD);
   });
@@ -126,13 +126,13 @@ void describe('BlindGuard (ERC-7984 settlement)', async function () {
     await guard.write.freeze([router.account.address], { account: owner.account });
     // v11: frozen spend does not revert; it settles exactly zero.
     assert.equal(
-      await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), true,
+      await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), true,
     );
     assert.equal(await spend(guard, router, 1n * USD), false);
     assert.equal(
       await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 0n,
     );
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 0n);
     assert.equal(await tokenBalance(token, router), 0n);
     await guard.write.revoke([router.account.address], { account: owner.account });
     // Revoked = no active policy: spend reverts again (NoPolicy).

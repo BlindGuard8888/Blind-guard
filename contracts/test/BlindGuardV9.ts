@@ -83,10 +83,10 @@ void describe('BlindGuard v9 hardening, v11 semantics', async function () {
     await guard.write.executeQueuedSensitiveAction(
       [3, router.account.address, ZERO, ZERO, 0n, false], { account: owner.account });
     await guard.write.executeQueuedGlobalCap({ account: owner.account });
-    assert.equal(await dec64(guard, await guard.read.globalCap(), owner), 500n * USD);
+    assert.equal(await dec64(guard, (await guard.read.globalHandles())[0], owner), 500n * USD);
     await guard.write.executeQueuedReset({ account: owner.account });
     await guard.write.executeQueuedUpdateCaps([router.account.address], { account: owner.account });
-    assert.equal(await dec64(guard, await guard.read.capPeriod([router.account.address]), owner), 150n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], owner), 150n * USD);
     await assert.rejects(guard.write.executeQueuedGlobalCap({ account: owner.account })); // consumed
   });
 
@@ -116,10 +116,10 @@ void describe('BlindGuard v9 hardening, v11 semantics', async function () {
     const { guard } = await setup();
     await policy(guard, router.account.address);
     await guard.write.grantAuditorScoped([auditor.account.address, router.account.address, BigInt((await now()) + DAY), false], { account: owner.account });
-    const oldCap = await guard.read.capPeriod([router.account.address]);
+    const oldCap = (await guard.read.policyCapHandles([router.account.address]))[1];
     assert.equal(await dec64(guard, oldCap, auditor), 120n * USD);
     await guard.write.revokeAuditorAndRotate([auditor.account.address], { account: owner.account });
-    const newCap = await guard.read.capPeriod([router.account.address]);
+    const newCap = (await guard.read.policyCapHandles([router.account.address]))[1];
     assert.notEqual(newCap, oldCap);
     await assert.rejects(dec64(guard, newCap, auditor));
     assert.equal(await dec64(guard, newCap, owner), 120n * USD);
@@ -168,7 +168,7 @@ void describe('BlindGuard v9 hardening, v11 semantics', async function () {
     await guard.write.grantAuditorScoped([auditor.account.address, recipient.account.address, BigInt((await now()) + DAY), false], { account: owner.account });
     // re-policy router (new handles) must not share router caps with recipient-scoped auditor
     await policy(guard, router.account.address, 55n * USD, 130n * USD);
-    await assert.rejects(dec64(guard, await guard.read.capPeriod([router.account.address]), auditor));
-    assert.equal(await dec64(guard, await guard.read.capPeriod([recipient.account.address]), auditor), 120n * USD);
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], auditor));
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([recipient.account.address]))[1], auditor), 120n * USD);
   });
 });

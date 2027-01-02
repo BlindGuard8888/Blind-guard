@@ -68,7 +68,7 @@ void describe('BlindGuard edge cases + access control', async function () {
     const { token, guard } = await setup();
     assert.equal(await spend(guard, router, 0n), true);
     assert.equal(await bal(token, router), 0n);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 0n);
   });
 
   void it('many small spends accumulate to period cap then block', async function () {
@@ -84,7 +84,7 @@ void describe('BlindGuard edge cases + access control', async function () {
     const huge = (1n << 64n) - 1n;
     assert.equal(await spend(guard, router, huge), false);
     assert.equal(await bal(token, router), 10n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 10n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 10n * USD);
   });
 
   void it('setPolicy rejects zero spender and past expiry; non-owner cannot manage policy', async function () {
@@ -110,7 +110,7 @@ void describe('BlindGuard edge cases + access control', async function () {
     assert.equal(await spend(guard, router, 40n * USD), true);
     await guard.write.freeze([router.account.address], { account: owner.account });
     assert.equal(
-      await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), true,
+      await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), true,
     );
     // v11: frozen spend settles exactly zero, lastResult false.
     assert.equal(await spend(guard, router, 1n * USD), false);
@@ -120,9 +120,9 @@ void describe('BlindGuard edge cases + access control', async function () {
     assert.equal(await bal(token, router), 40n * USD);
     await guard.write.unfreeze([router.account.address], { account: owner.account });
     assert.equal(
-      await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), false,
+      await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), false,
     );
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 40n * USD);
     assert.equal(await spend(guard, router, 50n * USD), true); // 90 total
     assert.equal(await spend(guard, router, 31n * USD), false); // period cap intact
   });
@@ -130,14 +130,14 @@ void describe('BlindGuard edge cases + access control', async function () {
   void it('freezeAll settles zero for everyone (no revert); unfreezeAll restores', async function () {
     const { token, guard } = await setup();
     await guard.write.freezeAll({ account: owner.account });
-    assert.equal(await decBool(guard, await guard.read.frozenAllHandle(), owner), true);
+    assert.equal(await decBool(guard, (await guard.read.globalHandles())[3], owner), true);
     assert.equal(await spend(guard, router, 1n * USD), false);
     assert.equal(
       await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 0n,
     );
     assert.equal(await bal(token, router), 0n);
     await guard.write.unfreezeAll({ account: owner.account });
-    assert.equal(await decBool(guard, await guard.read.frozenAllHandle(), owner), false);
+    assert.equal(await decBool(guard, (await guard.read.globalHandles())[3], owner), false);
     assert.equal(await spend(guard, router, 1n * USD), true);
   });
 
@@ -148,11 +148,11 @@ void describe('BlindGuard edge cases + access control', async function () {
     const e = await enc(guard, router, 1n * USD);
     await assert.rejects(guard.write.requestSpend([e.externalEuint64, e.inputProof], { account: router.account }));
     await setPolicy(guard, router, 50n * USD, 120n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 0n);
     // Phase 9: re-policy does not clear the revoke freeze; v11 frozen
     // spend settles exactly zero instead of reverting.
     assert.equal(
-      await decBool(guard, await guard.read.policyFrozen([router.account.address]), owner), true,
+      await decBool(guard, (await guard.read.policyStateHandles([router.account.address]))[1], owner), true,
     );
     assert.equal(await spend(guard, router, 50n * USD), false);
     assert.equal(
@@ -176,7 +176,7 @@ void describe('BlindGuard edge cases + access control', async function () {
 
   void it('spender cannot decrypt caps; owner can', async function () {
     const { guard } = await setup();
-    const cap = await guard.read.capPerTx([router.account.address]);
+    const cap = (await guard.read.policyCapHandles([router.account.address]))[0];
     assert.equal(await dec64(guard, cap, owner), 50n * USD);
     await assert.rejects(dec64(guard, cap, router));
     await assert.rejects(dec64(guard, cap, attacker));
@@ -201,14 +201,14 @@ void describe('BlindGuard edge cases + access control', async function () {
     const { token, guard } = await setup();
     await publicClient.request({ method: 'evm_increaseTime', params: [90000] });
     await publicClient.request({ method: 'evm_mine', params: [] });
-    const expiry = await dec64(guard, await guard.read.policyExpiry([router.account.address]), owner);
+    const expiry = await dec64(guard, (await guard.read.policyStateHandles([router.account.address]))[0], owner);
     assert.ok(expiry <= BigInt(Number((await publicClient.getBlock()).timestamp)));
     // v11: expired spend settles exactly zero, lastResult false.
     assert.equal(await spend(guard, router, 1n * USD), false);
     assert.equal(
       await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 0n,
     );
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 0n);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 0n);
     assert.equal(await bal(token, router), 0n);
     await setPolicy(guard, router, 50n * USD, 120n * USD, 200000);
     assert.equal(await spend(guard, router, 1n * USD), true);

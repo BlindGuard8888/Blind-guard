@@ -54,11 +54,11 @@ void describe('BlindGuard auditor selective disclosure', async function () {
     const { guard } = await setup();
     await spend(guard, router, 40n * USD);
     // Before grant: nothing decryptable.
-    await assert.rejects(dec64(guard, await guard.read.capPerTx([router.account.address]), auditor));
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], auditor));
     await grant(guard, auditor);
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), auditor), 50n * USD);
-    assert.equal(await dec64(guard, await guard.read.capPeriod([router.account.address]), auditor), 120n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), auditor), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], auditor), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[1], auditor), 120n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], auditor), 40n * USD);
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), auditor), 960n * USD);
     // Grant is active: the auditor may refresh its own view.
     await guard.write.refreshAuditorView([auditor.account.address], { account: auditor.account });
@@ -80,10 +80,10 @@ void describe('BlindGuard auditor selective disclosure', async function () {
     const { guard } = await setup();
     await grant(guard, auditor);
     await spend(guard, router, 40n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), auditor), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], auditor), 40n * USD);
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), auditor), 960n * USD);
     await spend(guard, router, 10n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), auditor), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], auditor), 50n * USD);
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), auditor), 950n * USD);
   });
 
@@ -91,7 +91,7 @@ void describe('BlindGuard auditor selective disclosure', async function () {
     const { guard } = await setup();
     await grant(guard, auditor);
     await spend(guard, router, 40n * USD);
-    const oldSpent = await guard.read.spent([router.account.address]);
+    const oldSpent = (await guard.read.policyCapHandles([router.account.address]))[2];
     assert.equal(await dec64(guard, oldSpent, auditor), 40n * USD);
     await guard.write.revokeAuditor([auditor.account.address], { account: owner.account });
     // Revoked: a second revoke reverts (no active grant to revoke).
@@ -99,7 +99,7 @@ void describe('BlindGuard auditor selective disclosure', async function () {
       guard.write.revokeAuditor([auditor.account.address], { account: owner.account }),
     );
     await spend(guard, router, 10n * USD);
-    const newSpent = await guard.read.spent([router.account.address]);
+    const newSpent = (await guard.read.policyCapHandles([router.account.address]))[2];
     // Future handle not shared after revocation.
     await assert.rejects(dec64(guard, newSpent, auditor));
     await assert.rejects(dec64(guard, await guard.read.vaultBalance(), auditor));
@@ -115,7 +115,7 @@ void describe('BlindGuard auditor selective disclosure', async function () {
     const { guard } = await setup();
     await grant(guard, auditor, router, 60);
     await spend(guard, router, 40n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), auditor), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], auditor), 40n * USD);
     const publicClient: any = await viem.getPublicClient();
     await publicClient.request({ method: 'evm_increaseTime', params: [3600] });
     await publicClient.request({ method: 'evm_mine', params: [] });
@@ -124,7 +124,7 @@ void describe('BlindGuard auditor selective disclosure', async function () {
       guard.write.refreshAuditorView([auditor.account.address], { account: auditor.account }),
     );
     await spend(guard, router, 10n * USD);
-    await assert.rejects(dec64(guard, await guard.read.spent([router.account.address]), auditor));
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], auditor));
     await assert.rejects(guard.write.refreshAuditorView([auditor.account.address], { account: owner.account }));
   });
 
@@ -132,9 +132,9 @@ void describe('BlindGuard auditor selective disclosure', async function () {
     const { guard } = await setup();
     await setPolicy(guard, router2, 5n * USD, 5n * USD);
     await grant(guard, auditor, router);
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), auditor), 50n * USD);
-    await assert.rejects(dec64(guard, await guard.read.capPerTx([router2.account.address]), auditor));
-    await assert.rejects(dec64(guard, await guard.read.spent([router2.account.address]), auditor));
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], auditor), 50n * USD);
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router2.account.address]))[0], auditor));
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router2.account.address]))[2], auditor));
   });
 
   void it('grant validation: zero/owner/past-expiry rejected, max 3 active auditors', async function () {
@@ -159,7 +159,7 @@ void describe('BlindGuard auditor selective disclosure', async function () {
     await grant(guard, auditor4);
     // Freed slot really works: auditor4 decrypts the scoped caps and
     // may refresh its view.
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), auditor4), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], auditor4), 50n * USD);
     await guard.write.refreshAuditorView([auditor4.account.address], { account: auditor4.account });
   });
 
@@ -171,16 +171,16 @@ void describe('BlindGuard auditor selective disclosure', async function () {
     await grant(guard, auditor);
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), auditor), 1000n * USD);
     await setPolicy(guard, router);
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), auditor), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], auditor), 50n * USD);
     await spend(guard, router, 40n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), auditor), 40n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], auditor), 40n * USD);
   });
 
   void it('refreshAuditorView by auditor re-shares current handles', async function () {
     const { guard } = await setup();
     await grant(guard, auditor);
     await guard.write.refreshAuditorView([auditor.account.address], { account: auditor.account });
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), auditor), 0n);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], auditor), 0n);
     await assert.rejects(guard.write.refreshAuditorView([auditor.account.address], { account: attacker.account }));
   });
 
@@ -195,12 +195,12 @@ void describe('BlindGuard auditor selective disclosure', async function () {
   void it('re-policy after auditor revoke rotates caps handles away from auditor', async function () {
     const { guard } = await setup();
     await grant(guard, auditor);
-    const oldCap = await guard.read.capPerTx([router.account.address]);
+    const oldCap = (await guard.read.policyCapHandles([router.account.address]))[0];
     assert.equal(await dec64(guard, oldCap, auditor), 50n * USD);
     await guard.write.revokeAuditor([auditor.account.address], { account: owner.account });
     await setPolicy(guard, router, 60n * USD, 200n * USD);
-    await assert.rejects(dec64(guard, await guard.read.capPerTx([router.account.address]), auditor));
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), owner), 60n * USD);
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], auditor));
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], owner), 60n * USD);
   });
 
   void it('auditor sees withdraw balance change while grant active', async function () {

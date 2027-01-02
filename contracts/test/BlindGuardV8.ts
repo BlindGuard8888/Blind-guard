@@ -65,7 +65,7 @@ void describe('BlindGuard v8 hardening, v11 semantics', async function () {
     assert.equal(await spend(guard,routerEoa,40n*USD),true);
     const a=await enc(guard,owner,50n*USD),b=await enc(guard,owner,50n*USD);
     await guard.write.updateCaps([routerEoa.account.address,a.externalEuint64,a.inputProof,b.externalEuint64,b.inputProof],{account:owner.account});
-    assert.equal(await dec64(guard,await guard.read.spent([routerEoa.account.address]),owner),40n*USD);
+    assert.equal(await dec64(guard,(await guard.read.policyCapHandles([routerEoa.account.address]))[2],owner),40n*USD);
     assert.equal(await spend(guard,routerEoa,20n*USD),false); // only 10 headroom
     assert.equal(await spend(guard,routerEoa,10n*USD),true);
   });
@@ -74,7 +74,7 @@ void describe('BlindGuard v8 hardening, v11 semantics', async function () {
     const {guard}=await setup(true,guardian.account.address);
     assertAbiAbsent(guard,['guardian','frozenAll','pendingOwner']);
     await guard.write.freezeAll({account:guardian.account}); // preset guardian can freeze
-    assert.equal(await decBool(guard,await guard.read.frozenAllHandle(),owner),true);
+    assert.equal(await decBool(guard,(await guard.read.globalHandles())[3],owner),true);
     await guard.write.unfreezeAll({account:owner.account});
     await assert.rejects(policy(guard,routerEoa.account.address));
     const g=await enc(guard,owner,200n*USD);
@@ -90,7 +90,7 @@ void describe('BlindGuard v8 hardening, v11 semantics', async function () {
     await guard.write.freeze([attacker.account.address],{account:owner.account}); // owner pre-emptive
     await policy(guard,routerEoa.account.address);
     await guard.write.freeze([routerEoa.account.address],{account:guardian.account});
-    assert.equal(await decBool(guard,await guard.read.policyFrozen([routerEoa.account.address]),owner),true);
+    assert.equal(await decBool(guard,(await guard.read.policyStateHandles([routerEoa.account.address]))[1],owner),true);
     assert.equal(await spend(guard,routerEoa,10n*USD),false); // settles 0, no revert
     assert.equal(await bal(token,routerEoa),0n);
     assert.equal(await dec64(guard,await guard.read.lastTransferred([routerEoa.account.address]),owner),0n);
@@ -101,7 +101,7 @@ void describe('BlindGuard v8 hardening, v11 semantics', async function () {
     assertAbiAbsent(guard,['auditorIncludeBalance','auditorMeta','auditorList','policyMeta','boundPolicy','spenders']);
     await policy(guard,routerEoa.account.address);
     await guard.write.grantAuditorScoped([auditor.account.address,routerEoa.account.address,BigInt((await now())+DAY),false],{account:owner.account});
-    assert.equal(await dec64(guard,await guard.read.capPeriod([routerEoa.account.address]),auditor),120n*USD);
+    assert.equal(await dec64(guard,(await guard.read.policyCapHandles([routerEoa.account.address]))[1],auditor),120n*USD);
     await assert.rejects(dec64(guard,await guard.read.vaultBalance(),auditor));
     assert.equal(await spend(guard,routerEoa,40n*USD),true);
     await assert.rejects(dec64(guard,await guard.read.vaultBalance(),auditor));
@@ -111,7 +111,7 @@ void describe('BlindGuard v8 hardening, v11 semantics', async function () {
     const {token,guard}=await setup();
     const w=await enc(guard,owner,2000n*USD);
     await guard.write.withdraw([w.externalEuint64,w.inputProof],{account:owner.account});
-    const moved=await dec64(guard,await guard.read.lastWithdrawn(),owner);
+    const moved=await dec64(guard,(await guard.read.globalHandles())[2],owner);
     assert.ok(moved<=1000n*USD);
     assert.equal(await bal(token,owner),moved);
   });
@@ -121,8 +121,8 @@ void describe('BlindGuard v8 hardening, v11 semantics', async function () {
     const factory:any=await viem.deployContract('BlindGuardFactory', [token.address]);
     assertAbiAbsent(factory,['VaultCreated','vaultsOf','allVaults','allVaultsPage','vaultCount','totalVaults']);
     await factory.write.createVaultWithGuardian([token.address,guardian.account.address],{account:owner.account});
-    await factory.write.createVault([token.address],{account:owner.account});
-    await factory.write.createVault([token.address],{account:owner.account});
+    await factory.write.createVaultWithGuardian([token.address, '0x0000000000000000000000000000000000000000'],{account:owner.account});
+    await factory.write.createVaultWithGuardian([token.address, '0x0000000000000000000000000000000000000000'],{account:owner.account});
     const page=await factory.read.vaultsOfPage([owner.account.address,1n,1n]);
     assert.equal(page.length,1);
     assert.equal((await factory.read.vaultsOfPage([owner.account.address,0n,2n])).length,2);
@@ -135,7 +135,7 @@ void describe('BlindGuard v8 hardening, v11 semantics', async function () {
     // stranger has none, owner unfreezes.
     await assert.rejects(guard.write.freezeAll({account:attacker.account}));
     await guard.write.freezeAll({account:guardian.account});
-    assert.equal(await decBool(guard,await guard.read.frozenAllHandle(),owner),true);
+    assert.equal(await decBool(guard,(await guard.read.globalHandles())[3],owner),true);
     await guard.write.unfreezeAll({account:owner.account});
     assert.equal(await guard.read.globalCapRequired(),true);
   });

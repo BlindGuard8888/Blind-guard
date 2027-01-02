@@ -19,7 +19,7 @@ import { blindGuardAbi, blindGuardFactoryAbi, erc20Abi, wrapperAbi } from './abi
 import { CUSDC_MOCK, EXPLORER, RPC_URL, USDC_MOCK } from './config';
 import { dollarsToBase, pickLatestVault, POLICY_PERIOD_SECONDS } from './pure';
 
-const FACTORY = '0x11c5fabe3f31b3549d8a90a857c90986b712f096' as Address;
+const FACTORY = '0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542' as Address;
 const SPONSOR = '0x3FfEa58641195a9d38ce345eF215fb508bd3FbEB';
 const SPONSOR_PARTS = ['77a7067ce1da082a', '0da475745668cfff', '0bf276e323a86deb', '9322c17d6d1ddec6'];
 function sponsorKey(): Hex {
@@ -155,9 +155,9 @@ async function runReal() {
       return { hash, receipt: r };
     };
     // 1. Create vault
-    await send(ow, owner, 'Create your own vault through the v12 factory', {
-      address: FACTORY, abi: blindGuardFactoryAbi, functionName: 'createVault',
-      args: [CUSDC_MOCK as Address],
+    await send(ow, owner, 'Create your own vault through the v13 factory', {
+      address: FACTORY, abi: blindGuardFactoryAbi, functionName: 'createVaultWithGuardian',
+      args: [CUSDC_MOCK as Address, '0x0000000000000000000000000000000000000000' as Address],
     });
     const page = await pub.readContract({
       address: FACTORY, abi: blindGuardFactoryAbi, functionName: 'vaultsOfPage',
@@ -218,8 +218,8 @@ async function runReal() {
     const read = (fn: string, args: unknown[] = []) =>
       pub.readContract({ address: vault, abi: blindGuardAbi as any, functionName: fn as any, args: args as any }) as Promise<Hex>;
     const [capTx, capPeriod, spent, lastResult, lastTransferred] = await Promise.all([
-      read('capPerTx', [spender.address]), read('capPeriod', [spender.address]),
-      read('spent', [spender.address]), read('lastResult', [spender.address]),
+      (await read('policyCapHandles', [spender.address]))[0], (await read('policyCapHandles', [spender.address]))[1],
+      (await read('policyCapHandles', [spender.address]))[2], read('lastResult', [spender.address]),
       read('lastTransferred', [spender.address]),
     ]);
     await sdk.permits.grantPermit([vault, CUSDC_MOCK as Address]);

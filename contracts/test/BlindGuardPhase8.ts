@@ -29,7 +29,7 @@ void describe('BlindGuard phase-8 re-audit', async function () {
     });
   }
   async function frozenOf(guard: any, spender: any = router) {
-    return decBool(guard, await guard.read.policyFrozen([spender.account.address]), owner);
+    return decBool(guard, (await guard.read.policyStateHandles([spender.account.address]))[1], owner);
   }
   async function setup(tokenName = 'MockERC7984', withPolicy = true) {
     const token: any = await viem.deployContract(tokenName);
@@ -57,9 +57,9 @@ void describe('BlindGuard phase-8 re-audit', async function () {
     const { guard } = await setup('FeeERC7984');
     await spend(guard, router, 50n * USD);
     await spend(guard, router, 50n * USD);
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 100n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 100n * USD);
     await spend(guard, router, 50n * USD); // headroom 20 < 50: blocked, zero gross
-    assert.equal(await dec64(guard, await guard.read.spent([router.account.address]), owner), 100n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 100n * USD);
     assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), owner), 0n);
     await guard.write.grantBalanceView({ account: owner.account });
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), owner), 900n * USD);
@@ -153,9 +153,9 @@ void describe('BlindGuard phase-8 re-audit', async function () {
       [router.account.address, router2.account.address, BigInt(now() + 86400)],
       { account: owner.account },
     );
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router2.account.address]), router), 50n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router2.account.address]))[0], router), 50n * USD);
     // Own old caps still not decryptable by router.
-    await assert.rejects(dec64(guard, await guard.read.capPerTx([router.account.address]), router));
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], router));
   });
 
   // F-A3/F-A4 documented behaviour locked in: balance is vault-wide for
@@ -167,6 +167,6 @@ void describe('BlindGuard phase-8 re-audit', async function () {
       { account: owner.account },
     );
     assert.equal(await dec64(guard, await guard.read.vaultBalance(), auditor), 1000n * USD);
-    await assert.rejects(dec64(guard, await guard.read.capPerTx([router.account.address]), auditor));
+    await assert.rejects(dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], auditor));
   });
 });

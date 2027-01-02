@@ -62,7 +62,7 @@ void describe('BlindGuard policy lifecycle + expiry', async function () {
     return dec64(token, await token.read.confidentialBalanceOf([who.account.address]), who);
   }
   async function spentOf(guard: any, who: any = router) {
-    return dec64(guard, await guard.read.spent([who.account.address]), owner);
+    return dec64(guard, (await guard.read.policyCapHandles([who.account.address]))[2], owner);
   }
   async function decBool(guard: any, handle: any) {
     return fhevm.helpers.decryptBool({
@@ -72,13 +72,13 @@ void describe('BlindGuard policy lifecycle + expiry', async function () {
   }
   // v11: freeze/expiry state is encrypted; owner decrypts the handles.
   async function frozenOf(guard: any, who: any = router) {
-    return decBool(guard, await guard.read.policyFrozen([who.account.address]));
+    return decBool(guard, (await guard.read.policyStateHandles([who.account.address]))[1]);
   }
   async function frozenAllOf(guard: any) {
-    return decBool(guard, await guard.read.frozenAllHandle());
+    return decBool(guard, (await guard.read.globalHandles())[3]);
   }
   async function expiryOf(guard: any, who: any = router) {
-    return dec64(guard, await guard.read.policyExpiry([who.account.address]), owner);
+    return dec64(guard, (await guard.read.policyStateHandles([who.account.address]))[0], owner);
   }
   async function lastTransferredOf(guard: any, who: any = router) {
     return dec64(guard, await guard.read.lastTransferred([who.account.address]), owner);
@@ -99,10 +99,10 @@ void describe('BlindGuard policy lifecycle + expiry', async function () {
     const { guard } = await setup();
     // v11: no policyMeta/auditorMeta getters; unset encrypted state
     // reads back as the zero handle and behavior is NoPolicy/NoAuditor.
-    assert.equal(await guard.read.policyExpiry([attacker.account.address]), ZERO_HANDLE);
-    assert.equal(await guard.read.policyFrozen([attacker.account.address]), ZERO_HANDLE);
-    assert.equal(await guard.read.policyPeriodDuration([attacker.account.address]), ZERO_HANDLE);
-    assert.equal(await guard.read.policyPeriodStart([attacker.account.address]), ZERO_HANDLE);
+    assert.equal((await guard.read.policyStateHandles([attacker.account.address]))[0], ZERO_HANDLE);
+    assert.equal((await guard.read.policyStateHandles([attacker.account.address]))[1], ZERO_HANDLE);
+    assert.equal((await guard.read.policyStateHandles([attacker.account.address]))[4], ZERO_HANDLE);
+    assert.equal((await guard.read.policyStateHandles([attacker.account.address]))[5], ZERO_HANDLE);
     await assert.rejects(spendRaw(guard, attacker, 1n * USD));
     await assert.rejects(guard.write.refreshAuditorView(
       [attacker.account.address], { account: attacker.account }));
@@ -126,7 +126,7 @@ void describe('BlindGuard policy lifecycle + expiry', async function () {
     assert.equal(await spend(guard, router, 50n * USD), true);
     await setPolicy(guard, router, 10n * USD, 25n * USD);
     assert.equal(await spentOf(guard), 0n);
-    assert.equal(await dec64(guard, await guard.read.capPerTx([router.account.address]), owner), 10n * USD);
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[0], owner), 10n * USD);
     assert.equal(await spend(guard, router, 11n * USD), false);
     assert.equal(await spend(guard, router, 10n * USD), true);
     assert.equal(await bal(token, router), 60n * USD);
