@@ -1,0 +1,17 @@
+BlindGuard long fuzz evidence run (phase 7A)
+started_utc=2026-12-27T02:30:37Z
+command: FUZZ_SEED=900003 FUZZ_SEEDS=1 FUZZ_OPS=3000 npx hardhat test test/BlindGuardFuzz.ts
+cwd: contracts/
+No contracts to compile
+Running node:test tests
+
+fuzz seed=900003 ops=3000 stats={"spend":1288,"passed":161,"blocked":524,"reverted":603,"policy":393,"withdraw":220,"topup":173,"auditor":357,"freeze":208,"probe":149,"attacker":119} finalVault=530999998 ownerBal=39311298151
+  BlindGuard fuzz (seeded sequence vs plaintext model)
+    ✔ seed 900003: 3000 random ops vs plaintext model (353994ms)
+
+
+1 passing (1 nodejs)
+
+exit=0
+wall_seconds=364
+finished_utc=2026-12-27T02:36:41Z

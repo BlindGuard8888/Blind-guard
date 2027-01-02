@@ -38,9 +38,9 @@ Everything below this heading is historical context, not the current submission,
 
 | Metric | Value | Proof |
 |---|---|---|
-| Automated tests | **202 contract + 96 frontend passing / 0 failing** (v12; historical milestones: v11 192+78, v10 186+77, v9 181+76) | `evidence/test-output.txt` + `evidence/frontend-test-output.txt` (verbatim) |
-| BlindGuard.sol coverage | **coverage 87.16% line / 88.35% statement BlindGuard.sol re-measured on v11, not re-measured on v12 (v11 coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal v11 suite 192/192)** | `evidence/coverage.txt` (`npm run test:coverage`) |
-| All-files coverage total (v11 run) | **81.16% line / 82.80% statement** (incl. test mocks) | same file, stated honestly |
+| Automated tests | **224 contract + 96 frontend passing / 0 failing** (current submission v14; historical milestones: v13 205+96, v12 202+96, v11 192+78, v10 186+77, v9 181+76) | `evidence/test-output-v14.txt` + `evidence/frontend-test-output-v14.txt` (verbatim) |
+| BlindGuard.sol coverage | **coverage 89.11% line / 89.65% statement BlindGuard.sol re-measured on v14 (coverage run 185/224 passing; 39 KMS mock decrypt clock-skew failures under coverage instrumentation, normal v14 suite 224/224; historical v11 coverage 87.16% / 88.35%)** | `evidence/coverage.txt` + `evidence/coverage-v14-run.log` (`npm run test:coverage`) |
+| All-files coverage total (v14 run) | **83.37% line / 84.74% statement** (incl. test mocks; historical v11 run 81.16% / 82.80%) | same file, stated honestly |
 | Onchain smoke txs RPC-verified | **25 txs scoped to v2/v3** (14 v3 + 11 v2), all `status=1`, gas matches records; v4 smoke txs are recorded in `contracts/deployment-v4.json` (table below) but are **not** part of that 25-tx RPC-verification dump; historical v5 | `evidence/tx-verification.json` (hash, block, gas, from/to, log count per tx) |
 | Model-based check | 20-spend deterministic sequence vs plaintext policy model, exact at every step | test `deterministic 20-spend sequence…` in Boundaries suite |
 | Fuzz campaign (phase 6) | **3,600 random ops** (3 seeds × 1,200), 0 invariant violations, 0 bugs | `evidence/fuzz-seed-20261227.log`, `evidence/fuzz-seed-777001.log`, `evidence/fuzz-seed-424242.log` |
@@ -281,8 +281,8 @@ drain $900, grant auditor, decrypt — the exact states the cards show).
 ```bash
 git clone https://github.com/BlindGuard8888/Blind-guard blindguard && cd blindguard/contracts
 npm install
-npm test                    # 202 passing (v12; history: v9 181+76, v10 186+77, v11 192+78)
-npm run test:coverage       # coverage 87.16% line / 88.35% statement BlindGuard.sol re-measured on v11, not re-measured on v12 (v11 coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal v11 suite 192/192)
+npm test                    # 224 passing (current submission v14; history: v9 181+76, v10 186+77, v11 192+78, v12 202+96, v13 205+96)
+npm run test:coverage       # coverage 89.11% line / 89.65% statement BlindGuard.sol re-measured on v14 (coverage run 185/224 passing; 39 KMS mock decrypt clock-skew failures, normal v14 suite 224/224)
 cd ../frontend && npm install && npm run build   # demo + live SDK mode
 ```
 
@@ -412,7 +412,7 @@ Real-wallet click-through remains a user-only step.
 
 Final counts (phase 8): **136 contract tests (128 + 8 phase-8), coverage 87.16% line / 88.35% statement BlindGuard.sol re-measured on v11 (coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal suite 192/192); 38/38 frontend tests; frontend build green; historical v5 `0x8f0fe980d5b2f08317a40b26d873776f83f753ad`, Sourcify exact_match creation+runtime, matchId 63876518).**
 
-## Phase 9 — audit-slice fixes + v6 (2026-12-27, historical; current v12 = 202+96)
+## Phase 9 — audit-slice fixes + v6 (2026-12-27, historical; superseded — current submission is v14 = 224+96, see banner)
 - **156 contract + 39 frontend tests, coverage 87.16% line / 88.35% statement BlindGuard.sol re-measured on v11 (coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal suite 192/192)** (verbatim `evidence/test-output.txt` + `evidence/coverage.txt`). Phase-9 titles: empty-proof reuse reverts EmptyProof (spend lastTransferred / zero handle / setPolicy either cap / withdraw balance handle); re-policy while frozen and after revoke stays frozen until explicit unfreeze; mock mirrors ERC7984ZeroBalance; empty-vault spend settles zero + SpendAttempted, withdraw graceful zero; management reentrancy blocked for setPolicy/freeze/unfreeze/freezeAll/unfreezeAll/revoke/grantAuditor/revokeAuditor/grantBalanceView/refreshAuditorView; normal management flows unaffected.
 - **v6 (historical, was live) `0x13bbf3e0fe1b4f698f988abf4fe8b94514d5fd28`** (BSC testnet), Sourcify exact_match creation+runtime, matchId 63877596, verified 2026-12-27T04:14:52Z; smoke `contracts/deployment-v6.json` (shield $1,000 → $40 pass → $900 blocked 0 → empty-proof revert → freeze/re-policy-stays-frozen/unfreeze → auditor grant/decrypt/revoke → vault $940). Historical v5 `0x8f0fe980d5b2f08317a40b26d873776f83f753ad` (matchId 63876518).
 - Docs: SECURITY-REVIEW.md phase-9 section (composition/spec/economics/crypto-liveness/invariants I1–I6/rules verdict), README integration warnings, PROBING-ANALYSIS.md economics correction (~$0.1/probe; oracle min(capPerTx, remaining, balance)).
@@ -424,7 +424,7 @@ Final counts (phase 8): **136 contract tests (128 + 8 phase-8), coverage 87.16% 
 - Live UI: Unfreeze button added; steps numbered in safe order; every button labelled with tx/signature count; decrypt-permit scope/TTL explained before click; DEMO/LIVE prefixes on duplicate labels; demo attacker-view event log separated from owner/demo result log; auditor irrevocable-handle/vault-wide-balance warning beside grant button; Sourcify link + EIP-55 checksummed contract address display.
 - **52 frontend tests** (39 + 13 new pure-logic tests: override warning, token() guard, checksum validation, confirm copy, Sourcify URL, attacker-event identity), `npm test` + `npm run build` green; contract code/tests untouched (156). Current-state docs synced to 156+52. Step-1 sync 2026-12-27: pitch script, proof sheet, evidence.html and video generator synced to 156+52 and verbatim frontend output added (`evidence/frontend-test-output.txt`, 52/52); the mp4 recorded at that time still said 39 (historical; superseded — current mp4 is the v12 cut `evidence/blindguard-pitch-v12.mp4`, 144.5s, narration 202+96, historical upload note superseded; the linked video is the v12 historical recording linked in README (v11 cut historical)). Fuzz 18,600 ops and mutation 20/20 are historical pre-v6 campaigns, not rerun on final v6 code.
 
-## v12 deployment + smoke evidence (2026-12-29, current)
+## v12 deployment + smoke evidence (2026-12-29, historical milestone — current submission is v14, see banner)
 
 - Vault `0x107f59483Dd816CFa36797527704c74c22373F61`, factory `0x11c5fabe3f31b3549d8a90a857c90986b712f096`, BoundSpendRouter `0x229ed252d54412139d37bc2ecc106c94acbdf4e9`, OwnerMultisig sample `0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c` (owner = multisig, timelock 3600s, probe cooldown 3600s), BSC testnet chain 97. Record: `contracts/deployment-v12.json` (full tx list incl. multisig accept-ownership, guardian set, timelock/cooldown enable, queued-action submit/confirm/execute + cancel).
 - Sourcify exact_match all 4: vault matchId 64254559, factory 64254624, BoundSpendRouter 64254633, OwnerMultisig 64254642. BscScan testnet verification confirmed for all 4 via the official Etherscan keyless MCP (evidence: `evidence/bscscan-v12-verification.md`).

@@ -1,0 +1,14 @@
+BlindGuard fuzz evidence run (rerun: parallel compile-cache race in first attempt, not a contract failure)
+2026-12-27T02:04:10+00:00
+command: FUZZ_SEED=20261227 FUZZ_SEEDS=1 FUZZ_OPS=1200 npx hardhat test test/BlindGuardFuzz.ts
+No contracts to compile
+Running node:test tests
+
+fuzz seed=20261227 ops=1200 stats={"spend":535,"passed":52,"blocked":191,"reverted":292,"policy":138,"withdraw":115,"topup":59,"auditor":120,"freeze":107,"probe":51,"attacker":34} finalVault=273999998 ownerBal=13789999992
+  BlindGuard fuzz (seeded sequence vs plaintext model)
+    ✔ seed 20261227: 1200 random ops vs plaintext model (102805ms)
+
+
+1 passing (1 nodejs)
+
+exit=0
