@@ -246,12 +246,12 @@ void describe('BlindGuard fix pass 2026-12-29', async function () {
     await queueAction(guard, 3, spender.account.address, ZERO, ZERO, 0n, false, recipient);
     await advance(3601);
     await execAction(guard, 3, spender.account.address, ZERO, ZERO, 0n, false, recipient);
-    // Unfrozen, policy still live (lastResult decrypts as spender;
-    // the vault owner is now recipient).
+    // Unfrozen, policy still live (v14: lastResult decrypts as the
+    // vault owner, now recipient; the spender has no grant).
     const e = await enc(guard, spender, 10n * USD);
     await guard.write.requestSpend([e.externalEuint64, e.inputProof], { account: spender.account });
     assert.equal(await fhevm.helpers.decryptBool(
-      { ebool: await guard.read.lastResult([spender.account.address]), contractAddress: guard.address, userAddress: spender.account.address }), true);
+      { ebool: await guard.read.lastResult([spender.account.address]), contractAddress: guard.address, userAddress: recipient.account.address }), true);
   });
 
   // --- (3) Bound nonce desync -------------------------------------------

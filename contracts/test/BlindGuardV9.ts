@@ -150,14 +150,26 @@ void describe('BlindGuard v9 hardening, v11 semantics', async function () {
     await assertOnlyActivity(freezeHash, [ms.address, guard.address]);
     // No policyMeta in v11, and policyFrozen is decryptable by the owner
     // (now the multisig contract, not the EOA): freeze is proven by the
-    // frozen spend settling exactly 0 with lastResult=false (spender
-    // decrypts its own result), not by a revert.
+    // frozen spend settling exactly 0 with lastResult=false (v14:
+    // owner-only decrypt, here the multisig), not by a revert.
     assert.equal(guard.abi.some((e: any) => e.name === 'policyMeta'), false);
     const e = await enc(guard, router, 10n * USD);
     const spendHash = await guard.write.requestSpend([e.externalEuint64, e.inputProof], { account: router.account });
     await assertOnlyActivity(spendHash, [guard.address]);
-    assert.equal(await decBool(guard, await guard.read.lastResult([router.account.address]), router), false);
-    assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), router), 0n);
+    // v14: result/amount are owner-only (the multisig contract), so
+    // neither spender nor old owner EOA can decrypt them. Prove the
+    // frozen spend settled zero via an auditor grant executed by the
+    // multisig: spent stays 0.
+    await assert.rejects(decBool(guard, await guard.read.lastResult([router.account.address]), router));
+    await assert.rejects(dec64(guard, await guard.read.lastTransferred([router.account.address]), owner));
+    const grantData = encodeFunctionData({
+      abi: guard.abi, functionName: 'grantAuditor',
+      args: [auditor.account.address, router.account.address, BigInt((await now()) + 7 * DAY)],
+    });
+    await ms.write.submit([guard.address, 0n, grantData], { account: owner.account });
+    await ms.write.confirm([2n], { account: co1.account });
+    await ms.write.execute([2n], { account: co1.account });
+    assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], auditor), 0n);
     await assert.rejects(ms.write.submit([guard.address, 0n, freezeData], { account: attacker.account }));
   });
 

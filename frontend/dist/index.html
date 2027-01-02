@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BlindGuard — Confidential Approval Firewall</title>
+<meta name="description" content="BlindGuard — $40 passes, $900 is blocked at $0 — and nobody can see the limit. Encrypted spending policies on BNB Smart Chain testnet with Zama FHE." />
+<link rel="icon" type="image/webp" href="./logo.webp" />
+<meta property="og:title" content="BlindGuard — Confidential Approval Firewall" />
+<meta property="og:description" content="$40 passes, $900 is blocked at $0 — and nobody can see the limit. One click runs a real BSC-testnet lifecycle — no wallet, no coins." />
+<meta property="og:image" content="https://blindguard8888.github.io/Blind-guard/logo.webp" />
+  <script type="module" crossorigin src="./assets/index-DzzysRFD.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BrYIpvk5.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-C5G_3AVl.css">
+</head>
+<body>
+<header class="topnav">
+  <a class="brand" href="./"><img src="./logo.webp" alt="BlindGuard logo — shield with a covered eye" width="44" height="44" /><span>BlindGuard</span></a>
+  <nav class="links">
+    <a class="nav-cta" href="#judge">Run judge demo</a>
+    <a href="#how">How it works</a>
+    <a href="#proof">Proof</a>
+    <a href="#live">LIVE panel</a>
+    <a href="https://github.com/BlindGuard8888/Blind-guard">GitHub</a>
+    <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Video (2:55)</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+  <div class="hero-copy">
+  <div class="eyebrow">Confidential approval firewall · Zama FHE</div>
+  <h1>Approvals you can&rsquo;t read.<br /><span class="gold">Limits attackers can&rsquo;t read.</span></h1>
+  <p class="hero-oneliner"><b>$40 passes, $900 is blocked at $0 — and nobody can see the limit.</b></p>
+  <ul class="points hero-points"><li>Your spending limits stay <b>encrypted onchain</b> (Zama FHE).</li><li>The contract checks every pull <b>without decrypting</b> the limit.</li><li>A hacked router pulling $900 is <b>blocked at exactly $0</b>.</li><li>The attacker never learns how close the limit was.</li></ul>
+  <div class="badge" id="liveModeBadge">Zama FHE · BNB Smart Chain Testnet (chain 97) · ERC-7984 cUSDCMock settlement</div>
+  <div class="hero-cta">
+    <a class="cta primary" href="#judge"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Run the real lifecycle — no wallet, no coins</a>
+    <a class="cta" href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Watch the 2:55 video</a>
+  </div>
+  </div>
+  <div class="hero-art">
+    <img class="hero-logo" src="./logo.webp" alt="BlindGuard logo — a shield guarding a covered eye: the policy executes, nobody sees the numbers" width="300" height="300" />
+    <div class="hero-art-note"><b>$40 passes · $900 blocked at $0</b><span>Same generic public event. The limit is never revealed.</span></div>
+  </div>
+  </div>
+
+  <div class="gate" aria-label="BlindGuard approval firewall: a 40 dollar pull passes through the encrypted policy wall, a 900 dollar drain bounces off at zero">
+    <span class="packet packet-ok" aria-hidden="true">$40</span>
+    <span class="packet packet-bad" aria-hidden="true">$900</span>
+    <div class="gate-head"><span class="gate-kicker">THE APPROVAL FIREWALL</span><b>Every pull hits the wall first. The wall never shows its numbers.</b></div>
+    <div class="gate-grid">
+      <div class="gate-col gate-in">
+        <span class="gate-label">INCOMING PULLS</span>
+        <div class="tx tx-ok"><b>$40</b><span>legit swap</span><code>amount: encrypted</code></div>
+        <div class="tx tx-bad"><b>$900</b><span>router drain, no new signature</span><code>amount: encrypted</code></div>
+      </div>
+      <div class="gate-arrow" aria-hidden="true">→</div>
+      <div class="gate-wall">
+        <img src="./logo.webp" alt="" width="72" height="72" />
+        <b>ENCRYPTED POLICY WALL</b>
+        <code>cap / tx&nbsp;&nbsp;0x••••••••</code>
+        <code>cap / day&nbsp;0x••••••••</code>
+        <code>spent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x••••••••</code>
+        <span class="gate-fhe">checked on ciphertext · Zama FHE · nothing decrypted</span>
+      </div>
+      <div class="gate-arrow" aria-hidden="true">→</div>
+      <div class="gate-col gate-out">
+        <span class="gate-label">WHAT COMES OUT</span>
+        <div class="tx out-ok"><b>PASS</b><span>$40 moved</span></div>
+        <div class="tx out-bad"><b>BLOCKED</b><span>$0 moved — bounces off</span></div>
+      </div>
+    </div>
+    <div class="gate-roles">
+      <div><b class="gold-t">Owner</b><span>sets the policy, encrypted, before funds move</span></div>
+      <div><b class="red-t">Spender</b><span>can pull, can never read the limit it is checked against</span></div>
+      <div><b class="cyan-t">Auditor</b><span>reads caps and spent only — never the balance</span></div>
+    </div>
+    <p class="gate-note">Publicly, pass and block emit the identical generic event. An attacker cannot tell which limit stopped them, or how close they were.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>0</b><span>policy numbers publicly decrypted</span></div>
+    <div class="stat"><b>$900 → $0</b><span>drain blocked, zero moved</span></div>
+    <div class="stat"><b>202 + 96</b><span>contract + frontend tests passing</span></div>
+    <div class="stat"><b>4 / 4</b><span>contracts Sourcify exact_match + BscScan verified</span></div>
+    <div class="stat"><b>16 tx</b><span>real lifecycle, every receipt linked</span></div>
+  </div>
+</section>
+
+<main>
+
+  <section class="card process" id="process">
+    <div class="sec-head"><span class="sec-no">01</span><div><h2>The process — five steps, in order</h2>
+    <p class="muted">Every BlindGuard vault follows the same flow. Policy first, money second, proof always.</p></div></div>
+    <ol class="flow">
+      <li><span class="flow-no">1</span><b>Create vault</b><span>Owner deploys a personal vault through the factory.</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="flow-no">2</span><b>Seal the policy</b><span>$50/tx · $120/day · $200 cap — encrypted before funds move.</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="flow-no">3</span><b>Shield funds</b><span>$1,000 wrapped as ERC-7984 cUSDCMock inside the vault.</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="flow-no">4</span><b>Spender pulls</b><span>$40 passes. $900 is blocked at exactly $0. Same public event.</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="flow-no">5</span><b>Owner controls</b><span>Freeze, scoped auditor, timelock, 2-of-3 multisig.</span></li>
+    </ol>
+  </section>
+  <section class="card judge" id="judge">
+    <div class="sec-head"><span class="sec-no">02</span><div><h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> JUDGE MODE — click once, REAL transactions, no wallet, no coins</h2></div></div>
+    <ul class="points"><li><b>One click. Real transactions.</b> BSC testnet (chain 97), sent from your browser.</li><li>No wallet. No coins. No signup. Throwaway wallets are created locally; a capped testnet sponsor pays gas.</li><li>Flow: create vault → encrypted policy ($50/tx, $120/day) → shield $1,000 → $40 passes → <b>$900 blocked at $0</b> → freeze → auditor → timelock.</li><li>Every step links its BscScan receipt. <b>0 policy numbers are publicly decrypted.</b></li><li>Prefer not to send? Verify the recorded lifecycle instead — same receipts, re-checked live.</li></ul>
+    
+    <ol class="timeline">
+      <li><b>Create vault</b><span>Your own BlindGuard vault via the factory — you are the owner.</span></li>
+      <li><b>Encrypted policy first</b><span>$50 per tx · $120 per day · $200 global cap, set <i>before</i> any funds move in.</span></li>
+      <li><b>Shield $1,000</b><span>Mint + wrap into ERC-7984 cUSDCMock inside the vault.</span></li>
+      <li><b class="good">$40 legit spend passes</b><span>Encrypted amount checked homomorphically; owner decrypts: passed, $40 moved.</span></li>
+      <li><b class="bad">$900 drain blocked</b><span>Owner decrypts: blocked, <b>$0 moved</b>. Public sees the identical generic event.</span></li>
+      <li><b>Silent duress (v14)</b><span>Same wallet, same spend, encrypted duress code: forced $900 settles only $40 decoy, main funds auto sealed-freeze, guardian alert stays encrypted.</span></li>
+      <li><b>Sealed freeze (v13)</b><span>Freeze instantly with an encrypted reason and encrypted auto-unfreeze time; frozen spends settle $0, outsiders see neither.</span></li>
+      <li><b>Auditor, scoped</b><span>Read-only caps + spent for one spender, 7-day expiry, <b>no balance</b>, cannot move funds.</span></li>
+      <li><b>Timelock 3600s</b><span>Sensitive changes queue first and execute only after the delay.</span></li>
+      <li><b>Verify everything</b><span>Every step links its BscScan receipt; source is Sourcify exact_match.</span></li>
+    </ol>
+    <div class="btns">
+      <button id="judgeRealBtn"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Run REAL lifecycle — no wallet, no coins</button>
+      <button id="judgeRunBtn">Verify recorded lifecycle</button>
+      <button id="judgeView-owner" class="view-btn"><span class="view-icon owner" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span><span>Owner view</span></button>
+      <button id="judgeView-attacker" class="view-btn"><span class="view-icon attacker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L17.5 6.5"/><path d="M14 4l6 6"/><path d="M20 20L6.5 6.5"/><path d="M10 4L4 10"/><path d="M3 21l3-1-2-2-1 3z"/><path d="M21 21l-3-1 2-2 1 3z"/></svg></span><span>Attacker / public view</span></button>
+      <button id="judgeView-auditor" class="view-btn"><span class="view-icon auditor" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span>Auditor view</span></button>
+    </div>
+    <pre id="judgePerspective"></pre>
+    <ul id="judgeLog" class="loglist"></ul>
+  </section>
+
+  <section class="card story">
+    <div class="sec-head"><span class="sec-no">03</span><div><h2>24 Dec 2026 — the ButterSwap lesson</h2></div></div>
+    <ul class="points"><li>A router bug drained ~$3.2–4.3M through <b>standing unlimited approvals</b>.</li><li>Victims signed nothing new.</li><li>A public limit does not fix it — attackers read it and drain just under it.</li><li>BlindGuard keeps the limit itself <b>encrypted</b>.</li></ul>
+  </section>
+  <section class="card" id="how">
+    <div class="sec-head"><span class="sec-no">04</span><div><h2>How BlindGuard works — in 30 seconds</h2></div></div>
+    <div class="steps">
+      <div class="step"><span class="step-no">1</span><h3>Policy is encrypted</h3><p>Caps, spent, balance: all FHE ciphertexts. Nobody can read them — not even to probe them.</p></div>
+      <div class="step"><span class="step-no">2</span><h3>Contract checks ciphertext</h3><p>Encrypted amount vs encrypted caps, compared homomorphically. No decryption. No oracle. No trusted server.</p></div>
+      <div class="step"><span class="step-no">3</span><h3>Pass and block look identical</h3><p>Same generic <code>Activity</code> event either way. The attacker cannot tell which limit stopped them.</p></div>
+      <div class="step"><span class="step-no">4</span><h3>Owner stays in control</h3><p>Panic freeze · guardian · 2-of-3 multisig · timelock · expiring policies · scoped read-only auditor.</p></div>
+    </div>
+    <p class="keyline"><b>A public limit is a target. An encrypted limit cannot be aimed at.</b> Confidentiality is the mechanism — not a bolted-on feature.</p>
+  </section>
+
+  <section class="card" id="proof">
+    <div class="sec-head"><span class="sec-no">05</span><div><h2>Proof — check every claim yourself</h2></div></div>
+    <div class="proof-grid">
+      <div class="proof"><b>Live contracts (BSC testnet 97)</b>
+        <ul class="addr">
+          <li>Vault <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">0x107f…F61</a></li>
+          <li>Factory <a href="https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096">0x11c5…096</a></li>
+          <li>BoundSpendRouter <a href="https://testnet.bscscan.com/address/0x229ed252d54412139d37bc2ecc106c94acbdf4e9">0x229e…df4e9</a></li>
+          <li>OwnerMultisig 2-of-3 <a href="https://testnet.bscscan.com/address/0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c">0xb8ca…4907c</a></li>
+          <li>cUSDCMock (ERC-7984) <a href="https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78">0xbD87…9e78</a></li>
+        </ul></div>
+      <div class="proof"><b>Verification</b><p>All 4 core contracts: <a href="https://sourcify.dev/#/lookup/0x107f59483Dd816CFa36797527704c74c22373F61">Sourcify exact_match</a> and BscScan verified. 224 contract tests + 96 frontend tests passing.</p></div>
+      <div class="proof"><b>v14 silent duress — live</b><p>Vault <a href="https://testnet.bscscan.com/address/0xffa0ea96500e6b51ead2e5c7a5e3927aee100362">0xffa0…0362</a> · Router <a href="https://testnet.bscscan.com/address/0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9">0x7d28…61a9</a>. Same wallet, same spend function, two encrypted codes: normal $40 passed; forced $900 with duress code settled only $40 total decoy, auto sealed-froze main funds, next normal $10 blocked at $0; encrypted alert counter decryptable only by guardian+owner. <a href="https://testnet.bscscan.com/tx/0xd35cbd0345b83fa6f3916022db19c048515593b95757a16553155be996679c21">duress tx</a> · <a href="https://sourcify.dev/#/lookup/0xffa0ea96500e6b51ead2e5c7a5e3927aee100362">Sourcify match</a>.</p></div>
+      <div class="proof"><b>v13 sealed freeze — live</b><p>Vault <a href="https://testnet.bscscan.com/address/0xc669D7EC7B5b92a9C96021B861eDfba5cA8a7998">0xc669…7998</a> · Factory <a href="https://testnet.bscscan.com/address/0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542">0xa49a…3542</a> · Router <a href="https://testnet.bscscan.com/address/0x13bef0f28090c33b7b18b65b1fb8916955e089f6">0x13be…89f6</a>. $40 passed, $900 blocked at $0, sealed freeze blocked $10 at $0 with reason and unlock time encrypted (owner-only decrypt), unfreeze restored $10. <a href="https://testnet.bscscan.com/tx/0x93d42643da0c7db9eef9975aaa466d4239ac149df3b99f4ad02d38ff15d3075a">freezeSealed tx</a> · <a href="https://sourcify.dev/#/lookup/0xc669D7EC7B5b92a9C96021B861eDfba5cA8a7998">Sourcify match</a>.</p></div>
+      <div class="proof"><b>Video demo (2:55)</b><p>Real web UI driving real testnet transactions: create → policy → shield → $40 passes → $900 blocked at $0 → freeze → auditor → timelock. <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">Watch on GitHub</a></p></div>
+      <div class="proof"><b>Source &amp; docs</b><p><a href="https://github.com/BlindGuard8888/Blind-guard">GitHub repository</a> — contracts, frontend, evidence, security review and submission pack. Built for the <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">BNB Privacy Hackathon</a> (Zama track).</p></div>
+    </div>
+    <h3>Honest limits — stated up front</h3>
+    <ul class="limits">
+      <li>BlindGuard protects funds <b>inside the vault</b>. Approvals already granted to other contracts must still be revoked separately.</li>
+      <li>Metadata is reduced, not erased: wallet relationships, timing and token transfer events remain visible. This is confidentiality of amounts and policy — not anonymity.</li>
+      <li>Testnet only, unaudited. Mainnet needs a production ERC-7984 wrapper and an independent audit; the demo token is a mock.</li>
+      <li>Auditor grants cannot un-share handles already granted; revocation and expiry stop future handles.</li>
+    </ul>
+  </section>
+
+
+  <details class="card"><summary><b>Local simulation (optional, collapsed)</b> — the real run above and LIVE panel below are the proof</summary>
+  <div class="grid">
+    <section class="card">
+      <h2>DEMO — Owner vault (simulation)</h2>
+      <div class="row"><span>Vault balance</span><b id="balance"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> encrypted</b></div>
+      <div class="row"><span>Per-tx cap (router)</span><b id="capTx"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> encrypted</b></div>
+      <div class="row"><span>Period cap</span><b id="capPeriod"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> encrypted</b></div>
+      <div class="row"><span>Spent this period</span><b id="spent"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> encrypted</b></div>
+      <div class="row"><span>Policy expiry</span><b>7 days · auto-expire</b></div>
+      <div class="row"><span>Status</span><b id="status"><span class="status-dot" aria-hidden="true"></span> active</b></div>
+      <div class="btns">
+        <button id="decryptBtn">DEMO <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.8-1.2"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> Decrypt my policy (owner only)</button>
+        <button id="freezeBtn" class="danger">DEMO <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M12 3l-2.2 2.4M12 3l2.2 2.4M12 21l-2.2-2.4M12 21l2.2-2.4"/></svg></span> Panic freeze router</button>
+        <button id="resetBtn">DEMO <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9a8 8 0 1 1-.6 5"/><path d="M4 4v5h5"/></svg></span> Reset demo</button>
+      </div>
+      <label>Per-tx cap $ <input id="capTxInput" type="range" min="10" max="200" step="10" value="50"><span id="capTxVal">50</span></label>
+      <label>Period cap $ <input id="capPeriodInput" type="range" min="50" max="500" step="10" value="120"><span id="capPeriodVal">120</span></label>
+    </section>
+
+    <section class="card">
+      <h2>DEMO — Router / attacker attempts (simulation)</h2>
+      <p class="muted">Encrypted amount in. <b>Identical public event</b> out — pass or block.</p>
+      <div class="btns col">
+        <button id="legitBtn">DEMO <span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span> Legit swap — pull $40</button>
+        <button id="drainBtn" class="danger">DEMO <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span> Butter drain — pull $900</button>
+        <button id="slowBtn">DEMO <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2M9.5 2.5h5"/></svg></span> Slow-drain probe — pull $50</button>
+        <button id="strangerBtn">DEMO <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> Attacker pull $10 (not whitelisted)</button>
+      </div>
+      <h3>What the attacker sees</h3>
+      <pre id="attackerView">capPerTx:  ████████ (encrypted)
+capPeriod: ████████ (encrypted)
+spent:     ████████ (encrypted)
+balance:   ████████ (encrypted)
+→ cannot compute a safe drain amount</pre>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"/></svg></span> DEMO — Attacker view (public onchain event)</h2>
+    <p class="muted">All the public sees: one identical event. No amount. No result. No which-limit-failed.</p>
+    <ul id="attackerLog" class="loglist"></ul>
+    <h3>DEMO — Result log (attacker cannot see this)</h3>
+    <ul id="log" class="loglist"></ul>
+  </section>
+
+  </details>
+
+  <section class="card">
+    <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M14 9l2.2 2.2"/></svg></span> What stays encrypted / who can decrypt</h2>
+    <table>
+      <tr><th>Data</th><th>Owner</th><th>Auditor (granted, expiring)</th><th>Router</th><th>Public / attacker</th></tr>
+      <tr><td>Per-tx &amp; policy-period caps (scoped spender)</td><td><span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span> decrypt</td><td><span class="ico eye" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span> read-only, scoped</td><td><span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></td><td><span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></td></tr>
+      <tr><td>Cumulative spent (scoped) / vault balance (vault-wide)</td><td><span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span> decrypt</td><td><span class="ico eye" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span> spent read-only; balance <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span> not shared (includeBalance=false)</td><td><span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></td><td><span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></td></tr>
+      <tr><td>Spend amount</td><td>—</td><td><span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></td><td>knows own request</td><td><span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span> encrypted</td></tr>
+      <tr><td>Pass / block result</td><td><span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span></td><td>inferable from spent/balance deltas</td><td><span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span> binary only</td><td>generic event only</td></tr>
+      <tr><td>Whitelist, expiry, freeze</td><td><span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span></td><td><span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span></td><td><span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span></td><td><span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span> plaintext by design</td></tr>
+    </table>
+    <h3>DEMO — Auditor selective disclosure (simulation)</h3>
+    <ul class="points"><li>Read-only access to <b>one spender's caps + spent</b>. No balance (<code>includeBalance=false</code>).</li><li>Has an expiry. The auditor can never move funds.</li><li>Honest limit: revoke stops <b>future</b> handles. Already-granted handles cannot be un-granted.</li></ul>
+    <div class="row"><span>Auditor access</span><b id="auditorStatus"><span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> none</b></div>
+    <pre id="auditorView">auditor sees: nothing (no grant)</pre>
+    <div class="btns">
+      <button id="grantAuditorBtn">DEMO · Grant auditor read-only (7 days)</button>
+      <button id="revokeAuditorBtn" class="danger">DEMO <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> Revoke auditor</button>
+    </div>
+    <p class="keyline">BlindGuard protects funds <b>inside the vault</b>. Old approvals elsewhere must still be revoked by you.</p>
+  </section>
+
+  <section class="card">
+    <h2 id="live"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg></span> LIVE onchain — BSC testnet 97, real transactions</h2>
+    <div id="overrideBanner" class="banner" hidden></div>
+    <ul class="points"><li>Real ERC-7984 settlement in cUSDCMock (<code>0xbD87…9e78</code>). Writes here are <b>real testnet transactions</b> — you need a wallet + tBNB for gas.</li><li>Before any write, the app checks the vault's <code>token()</code> is the expected cUSDCMock. Wrong token = abort.</li><li><b>Safe order: set policy → decrypt-verify caps → only then shield funds in.</b></li><li><b>Shared v12 vault = inspect-only</b> (multisig + timelock). Owner actions revert; shielding into it would trap funds, so this page blocks them.</li><li><b>Step 2 is REQUIRED:</b> create your own vault to use BlindGuard.</li></ul>
+    <div class="row"><span>Active vault</span><b id="contractAddr"><a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">0x107f59483Dd816CFa36797527704c74c22373F61</a></b></div>
+    <div class="row"><span>Active vault source</span><b id="vaultSource">shared inspect-only vault — create your own (Step 2, required)</b></div>
+    <div class="row"><span>Source verification</span><b id="sourcifyLink"><a href="https://sourcify.dev/#/lookup/0x107f59483Dd816CFa36797527704c74c22373F61">Sourcify exact_match — verify source</a> · <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61#code">BscScan verified</a></b></div>
+
+    <h3>LIVE Step 1 — Connect (0 transactions)</h3>
+    <div class="connect-wrap">
+      <button id="connectBtn" class="connect-wallet-btn" type="button">
+        <span class="connect-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 9a2 2 0 0 1 2-2h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="13.5" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+        <span class="connect-text"><b id="connectLabel">Connect Wallet BSC test</b><small id="connectSub">BSC testnet · chain 97</small></span>
+        <span class="connect-state"><i class="connect-dot" aria-hidden="true"></i><span id="connectState">Not connected</span></span>
+        <span class="connect-arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="connect-hint">MetaMask or any injected wallet. Connecting only reads your address — no signature, no funds move.</p>
+      <div id="walletOpenOptions" class="wallet-open" hidden>
+        <p>No wallet found in this browser. On a phone, open this page inside your wallet app, then tap Connect Wallet BSC test again:</p>
+        <a class="wallet-open-btn" href="https://metamask.app.link/dapp/blindguard8888.github.io/Blind-guard/">Open in MetaMask app</a>
+        <a class="wallet-open-btn" href="https://link.trustwallet.com/open_url?coin_id=60&amp;url=https%3A%2F%2Fblindguard8888.github.io%2FBlind-guard%2F">Open in Trust Wallet app</a>
+      </div>
+    </div>
+
+    <h3>LIVE Step 2 (REQUIRED) — Create your own vault</h3>
+    <ul class="points"><li><b>You must do this step.</b> The shared vault is multisig-owned and timelocked — your actions there revert.</li><li>Create a fresh vault owned by <b>your</b> wallet. Steps 3–7 then act on your vault.</li><li>1 transaction, testnet gas only, no funds move.</li><li>The app verifies <code>token()</code> = cUSDCMock and <code>owner()</code> = you before switching.</li><li>Your vault is remembered in this browser and re-verified onchain on later visits.</li><li>Connect your wallet (Step 1) first.</li></ul>
+    <div class="row"><span>BlindGuardFactory</span><b id="factoryAddr"><a href="https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096">0x11c5fabe3f31b3549d8a90a857c90986b712f096</a></b></div>
+    <div class="row"><span>My vault</span><b id="myVaultAddr">none yet</b></div>
+    <p class="warn" id="factoryHelp" hidden></p>
+    <div class="btns">
+      <button id="deployMineBtn" disabled>LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 21V10l6 4v-4l6 4V5h5v16z"/><path d="M7 17.5h2M12 17.5h2M17 17.5h1"/></svg></span> Deploy my BlindGuard</button>
+      <button id="useSharedBtn" hidden>Inspect shared vault (read-only)</button>
+      <button id="useMineBtn" hidden>Use my vault</button>
+    </div>
+
+    <h3>LIVE Step 3 — Set encrypted policy BEFORE shielding (1 tx, your vault)</h3>
+    <ul class="points"><li><b>Clipboard risk:</b> malware can swap a copied address. Compare the confirm dialog character-by-character.</li><li>Whitelist only spender contracts that bind initiator + recipient.</li><li>Never whitelist a generic multicall / forwarder.</li></ul>
+    <div class="btns">
+      <input id="spenderInput" placeholder="Router / spender address 0x… (EIP-55 checksummed)" size="44">
+      <button id="ephemeralBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span> Set spender address (paste your wallet — no keys generated)</button>
+      <button id="policyBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M14 9l2.2 2.2"/></svg></span> Set encrypted policy · $50/tx · $120/day</button>
+    </div>
+
+    <h3>LIVE Step 4 — Decrypt-verify your policy (1 tx + up to 1 signature)</h3>
+    <ul class="points"><li>Your wallet may ask for <b>one EIP-712 signature</b>. It is not a transaction and cannot move funds.</li><li>It authorises decryption <b>only</b> for BlindGuard + cUSDCMock.</li><li>The SDK stores the permit in your browser until expiry. While valid, no new signature is asked.</li><li>The 1 transaction is <code>grantBalanceView</code> — it shares the current balance handle with you.</li></ul>
+    <div class="btns">
+      <button id="liveDecryptBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.8-1.2"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> Decrypt-verify my policy</button>
+    </div>
+
+    <h3>LIVE Step 5 — Fund YOUR vault, only after Step 4 checks out</h3>
+    <div class="btns">
+      <button id="mintBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 8.8c-.7-1-1.8-1.4-3-1.4-1.9 0-3.2 1-3.2 2.4 0 3.3 6.5 1.7 6.5 4.4 0 1.5-1.5 2.5-3.3 2.5-1.3 0-2.5-.5-3.2-1.5"/></svg></span> Mint 1,000 test tokens</button>
+      <button id="shieldBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span> Shield $1,000 into vault</button>
+    </div>
+
+    <h3>LIVE Step 6 — Spend attempts (connect as spender)</h3>
+    <p class="muted">Checked against the <b>connected wallet</b> (<code>msg.sender</code>). Reconnect as the spender first.</p>
+    <div class="btns">
+      <button id="liveLegitBtn">LIVE <span class="ico good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span> Legit spend $40</button>
+      <button id="liveDrainBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span> Butter drain $900</button>
+    </div>
+
+    <h3>LIVE Step 7 — Panic controls &amp; exit (owner)</h3>
+    <div class="btns">
+      <button id="liveFreezeBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M12 3l-2.2 2.4M12 3l2.2 2.4M12 21l-2.2-2.4M12 21l2.2-2.4"/></svg></span> Panic freeze spender</button>
+      <button id="liveUnfreezeBtn">LIVE <span class="status-dot" aria-hidden="true"></span> Unfreeze spender</button>
+      <button id="liveRevokeBtn" class="danger">LIVE <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> Revoke policy</button>
+      <button id="unshieldBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6L4 10.5 8.5 15"/><path d="M4.5 10.5H14a6 6 0 0 1 0 12h-3"/></svg></span> Withdraw + unshield $100</button>
+      <button id="activityBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"/></svg></span> Onchain activity</button>
+    </div>
+
+    <h3>LIVE — Timelock queue (owner)</h3>
+    <ul class="points"><li>Timelock on? Policy / withdraw / global-cap changes <b>queue first</b>. Nothing happens until executed after the ETA.</li><li>Execute each item once its ETA passes. Buttons refuse early — before signing.</li><li>Or cancel all queued actions for the spender above.</li><li>A queued step is <b>not done</b> until its execute receipt succeeds.</li></ul>
+    <div class="btns">
+      <button id="enableTimelockBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Enable timelock · 3600s</button>
+      <button id="queueStatusBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Queue status / ETAs</button>
+      <button id="executePolicyBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute queued policy</button>
+      <button id="executeWithdrawBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute queued withdraw</button>
+      <button id="executeGlobalCapBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute queued global cap</button>
+      <button id="cancelQueuedBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span> Cancel queued actions</button>
+    </div>
+    <p class="keyline">That cancel does <b>not</b> clear sensitive-action entries below. No onchain cancel exists for them — re-queue restarts the delay, otherwise they expire.</p>
+
+    <h3>LIVE — Sensitive actions: queue → wait → execute</h3>
+    <ul class="points"><li>Timelock on? These revert if called directly: <b>clearBoundPolicy, unfreeze, unfreezeAll, grantAuditor, setGuardian (change), transferOwnership</b>.</li><li><b>1. Queue</b> the action hash (<code>queueSensitiveAction</code>) — nothing changes yet.</li><li><b>2. Wait</b> out the timelock delay.</li><li><b>3. Execute</b> with the <b>exact same parameters</b> (<code>executeQueuedSensitiveAction</code>), within 7 days of the ETA.</li><li>Freeze / freezeAll / revoke / revokeAuditor stay <b>instant</b> (panic path).</li><li><b>No onchain cancel.</b> The button below only re-queues to <b>restart the delay</b>; otherwise the entry expires after ETA + 7 days.</li><li>Kinds: <b>1</b> clearBoundPolicy · <b>3</b> unfreeze · <b>4</b> unfreezeAll · <b>5</b> grantAuditor (no balance, 7-day expiry) · <b>6</b> setGuardian (blank = remove) · <b>7</b> transferOwnership (new owner then calls acceptOwnership).</li><li>Last queued parameters are remembered in this browser, so execute resubmits them exactly.</li></ul>
+    <div class="btns">
+      <select id="sensitiveKind">
+        <option value="1">1 · clearBoundPolicy (spender above)</option>
+        <option value="3" selected>3 · unfreeze (spender above)</option>
+        <option value="4">4 · unfreezeAll</option>
+        <option value="5">5 · grantAuditor (auditor + spender, no balance)</option>
+        <option value="6">6 · setGuardian (target below; blank = remove)</option>
+        <option value="7">7 · transferOwnership (target below)</option>
+      </select>
+      <input id="sensitiveTargetInput" placeholder="Target for kind 6/7: new guardian / new owner 0x…" size="44">
+      <button id="queueSensitiveBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Queue sensitive action</button>
+      <button id="executeSensitiveBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Execute sensitive action</button>
+      <button id="cancelSensitiveBtn" class="danger">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span> Re-queue sensitive action (restart delay)</button>
+    </div>
+
+    <h3>LIVE — Auditor access (read-only, caps/spent only)</h3>
+    <ul class="points warn-points"><li><b>Already-shared handles cannot be un-granted.</b> Revoke / expiry stop future handles only.</li><li>Granted with <code>includeBalance=false</code>: caps + spent only. <b>No vault balance.</b></li><li>Use short expiries. Re-policy after revoke before granting a replacement auditor.</li></ul>
+    <div class="btns">
+      <input id="auditorInput" placeholder="Auditor address 0x… (EIP-55 checksummed, read-only, 7 days)" size="44">
+      <button id="liveGrantAuditorBtn">LIVE · Grant auditor</button>
+      <button id="liveRevokeAuditorBtn" class="danger">LIVE <span class="ico bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span> Revoke auditor</button>
+      <button id="liveAuditorDecryptBtn">LIVE <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.8-1.2"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span> Decrypt as auditor</button>
+    </div>
+    <p class="muted">Same permit flow as Step 4. The 1 tx is <code>refreshAuditorView</code>. Connect as the granted auditor.</p>
+    <pre id="liveOut"></pre>
+    <pre id="chainOut"></pre>
+    <ul id="liveLog" class="loglist"></ul>
+  </section>
+</main>
+<footer><img src="./logo.webp" alt="BlindGuard logo" width="40" height="40" class="foot-logo" /><br />BlindGuard · Zama Developer Program Season 6 · BNB Privacy Hackathon<br><nav class="links"><a href="https://blindguard8888.github.io/Blind-guard/">Live demo</a>
+    <a href="https://github.com/BlindGuard8888/Blind-guard">GitHub</a> <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">Video demo</a> <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">HackQuest</a> <a href="https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61">BscScan vault</a> <a href="https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096">BscScan factory</a></nav></footer>
+</body>
+</html>

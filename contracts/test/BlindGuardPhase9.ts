@@ -244,7 +244,9 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       // Behavior: router is not frozen, a follow-up spend still passes.
       check: async ({ guard }) => {
         await spend(guard, router, 40n * USD);
-        assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), router), 40n * USD);
+        // v14: lastTransferred is owner-contract-only; spent (auditor
+        // view) proves the follow-up spend settled: 40 + 40 = 80.
+        assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 80n * USD);
       },
     },
     {
@@ -255,10 +257,15 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       },
       data: async ({ guard }) => encodeFunctionData({ abi: guard.abi, functionName: 'unfreeze', args: [router2.account.address] }),
       // Behavior: router2 stayed frozen, its spend settles exactly zero.
-      check: async ({ guard }) => {
+      check: async ({ guard, exec }: any) => {
         await spend(guard, router2, 10n * USD);
-        assert.equal(await decBool(guard, await guard.read.lastResult([router2.account.address]), router2), false);
-        assert.equal(await dec64(guard, await guard.read.lastTransferred([router2.account.address]), router2), 0n);
+        // v14: result/amount owner-contract-only; prove zero settle
+        // via an auditor grant for router2 scope: spent stays 0.
+        await exec(encodeFunctionData({
+          abi: guard.abi, functionName: 'grantAuditor',
+          args: [auditor.account.address, router2.account.address, BigInt(now() + 86400)],
+        }));
+        assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router2.account.address]))[2], auditor), 0n);
       },
     },
     {
@@ -267,7 +274,9 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       // Behavior: no global freeze landed, a follow-up spend still passes.
       check: async ({ guard }) => {
         await spend(guard, router, 40n * USD);
-        assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), router), 40n * USD);
+        // v14: lastTransferred is owner-contract-only; spent (auditor
+        // view) proves the follow-up spend settled: 40 + 40 = 80.
+        assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 80n * USD);
       },
     },
     {
@@ -281,7 +290,9 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       // NoPolicy), a follow-up spend still passes.
       check: async ({ guard }) => {
         await spend(guard, router, 40n * USD);
-        assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), router), 40n * USD);
+        // v14: lastTransferred is owner-contract-only; spent (auditor
+        // view) proves the follow-up spend settled: 40 + 40 = 80.
+        assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 80n * USD);
       },
     },
     {
@@ -359,13 +370,16 @@ void describe('BlindGuard phase-9 audit fixes', async function () {
       await spend(guard, router, 40n * USD);
       assert.equal(await attacker.read.attackAttempted(), true);
       assert.equal(await attacker.read.attackSucceeded(), false, `${c.name} must revert mid-spend`);
-      // Refresh auditor view (normal flow, post-spend) then decrypt spent;
-      // lastTransferred is ACL'd to owner-contract + spender, decrypt as spender.
+      // Refresh auditor view (normal flow, post-spend) then decrypt spent.
+      // v14: lastTransferred is owner-contract-only, so neither the
+      // auditor EOA nor the spender can decrypt it; spent proves the
+      // single settlement.
       await exec(encodeFunctionData({
         abi: guard.abi, functionName: 'refreshAuditorView', args: [owner.account.address],
       }));
       assert.equal(await dec64(guard, (await guard.read.policyCapHandles([router.account.address]))[2], owner), 40n * USD);
-      assert.equal(await dec64(guard, await guard.read.lastTransferred([router.account.address]), router), 40n * USD);
+      await assert.rejects(dec64(guard, await guard.read.lastTransferred([router.account.address]), owner));
+      await assert.rejects(dec64(guard, await guard.read.lastTransferred([router.account.address]), router));
       if (c.check) await c.check(ctx);
     });
   }

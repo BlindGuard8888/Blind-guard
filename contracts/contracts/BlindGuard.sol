@@ -29,6 +29,28 @@ import {IERC7984, IERC165} from "./interfaces/IERC7984.sol";
 ///      BlindGuard
 ///      protects funds inside the vault; it does NOT retroactively cancel
 ///      approvals already granted elsewhere — those must still be revoked.
+/// @notice v14 silent duress: one spend entry point
+///         (requestSpendWithCode) for both codes. The owner stores an
+///         encrypted normal code and an encrypted duress code
+///         (euint64, allowThis only — NO decrypt grant to owner,
+///         guardian, spender or anyone) plus an encrypted total decoy
+///         budget. The submitted code is compared on ciphertext with
+///         FHE.eq. Normal code: the v13 policy checks apply. Duress
+///         code: a forced amount (e.g. $900) settles only the decoy
+///         remainder (total budget, e.g. $40 across all duress
+///         spends), the main policy is sealed-frozen (v13 reason/
+///         until handles, no auto-unfreeze), and an encrypted alert
+///         counter increments for guardian + owner decrypt only.
+///         A code matching neither settles exactly zero, with no
+///         alert and no freeze. Once duress is configured the legacy
+///         no-code spend paths settle exactly zero. The spender no
+///         longer receives a decrypt grant for lastResult/
+///         lastTransferred (owner only), so a coercer controlling
+///         the spender wallet cannot read the settled amount from
+///         the vault. Generic Activity event unchanged. Honest
+///         limits: token-transfer events, calldata, timing and gas
+///         remain public; the decoy pocket is bounded by the total
+///         encrypted budget even across repeats and unfreezes.
 /// @notice v11 metadata-minimized: one generic Activity event for every
 ///         management/spend action (no spender/auditor/initiator/
 ///         recipient/expiry in logs), no public relationship getters
@@ -198,6 +220,12 @@ contract BlindGuard is ZamaMultiChainConfig {
         address boundRecipient; // funds settle here, not to spender
         uint256 boundNonce; // next expected nonce (replay protection)
         uint256 lastSpendAt; // v9 probe-cooldown timestamp (plaintext)
+        // v14 silent duress (all encrypted):
+        euint64 normalCodeEnc; // allowThis only, nobody can decrypt
+        euint64 duressCodeEnc; // allowThis only, nobody can decrypt
+        euint64 decoyBudgetEnc; // total duress budget, owner decrypt
+        euint64 decoySpentEnc; // cumulative decoy settled, owner decrypt
+        euint64 duressAlertEnc; // alert counter, guardian+owner decrypt
     }
 
     mapping(address => Policy) private _policies;
@@ -468,6 +496,14 @@ contract BlindGuard is ZamaMultiChainConfig {
             p.frozenEnc = FHE.asEbool(false);
             _allowToOwner(p.frozenEnc);
         }
+        // v14: reason/until always initialized so a duress spend can
+        // sealed-freeze via FHE.select in constant shape.
+        if (!FHE.isInitialized(p.freezeReasonEnc)) {
+            p.freezeReasonEnc = FHE.asEuint64(uint64(0));
+            _allowToOwner(p.freezeReasonEnc);
+            p.freezeUntilEnc = FHE.asEuint64(uint64(0));
+            _allowToOwner(p.freezeUntilEnc);
+        }
         p.capPerTx = capPerTx;
         p.capPeriod = capPeriod;
         p.spent = FHE.asEuint64(uint64(0));
@@ -479,10 +515,10 @@ contract BlindGuard is ZamaMultiChainConfig {
         // Clear stale result from any previous policy period.
         p.lastResult = FHE.asEbool(false);
         p.lastTransferred = FHE.asEuint64(uint64(0));
+        // v14: result/actual amount are owner-decrypt only. The
+        // spender (possibly coerced or compromised) gets no grant.
         _allowToOwner(p.lastResult);
-        FHE.allow(p.lastResult, spender);
         _allowToOwner(p.lastTransferred);
-        FHE.allow(p.lastTransferred, spender);
         _shareAfterPolicy(spender); // new handles: active auditors only
         emit Activity(block.timestamp);
     }
@@ -907,6 +943,54 @@ contract BlindGuard is ZamaMultiChainConfig {
         FHE.allow(p.periodStartEnc, owner);
     }
 
+    /// @notice v14: configure silent duress for an active spender
+    ///         policy. Codes are encrypted euint64 values compared on
+    ///         ciphertext at spend time; they receive allowThis ONLY
+    ///         (no decrypt grant to anyone, including the owner).
+    ///         Use two different high-entropy codes: if both codes
+    ///         are equal the duress path wins (fail-safe decoy +
+    ///         freeze). decoyBudget is the TOTAL amount all duress
+    ///         spends together may ever settle (not per transaction);
+    ///         re-configuring codes/budget preserves decoySpent and
+    ///         the alert counter, and unfreezing never resets them.
+    ///         Configure before enabling a timelock is not required:
+    ///         the owner can already withdraw everything, so this
+    ///         adds no power beyond the owner key.
+    function setDuressPolicy(
+        address spender,
+        externalEuint64 normalCodeInput,
+        bytes calldata normalCodeProof,
+        externalEuint64 duressCodeInput,
+        bytes calldata duressCodeProof,
+        externalEuint64 decoyBudgetInput,
+        bytes calldata decoyBudgetProof
+    ) external onlyOwner nonReentrant {
+        if (normalCodeProof.length == 0 || duressCodeProof.length == 0 || decoyBudgetProof.length == 0) {
+            revert EmptyProof();
+        }
+        Policy storage p = _policies[spender];
+        if (!p.active) revert NoPolicy();
+        p.normalCodeEnc = FHE.fromExternal(normalCodeInput, normalCodeProof);
+        FHE.allowThis(p.normalCodeEnc); // nobody can decrypt the code
+        p.duressCodeEnc = FHE.fromExternal(duressCodeInput, duressCodeProof);
+        FHE.allowThis(p.duressCodeEnc); // nobody can decrypt the code
+        p.decoyBudgetEnc = FHE.fromExternal(decoyBudgetInput, decoyBudgetProof);
+        _allowToOwner(p.decoyBudgetEnc);
+        if (!FHE.isInitialized(p.decoySpentEnc)) {
+            // Distinct operations, not asEuint64(0) twice: trivial
+            // encryptions (and identical operations) of the same
+            // value share one handle, so an alert grant would also
+            // decrypt the decoy-spent handle. sub(1,1) vs add(0,0)
+            // give separate handles and separate ACLs.
+            p.decoySpentEnc = FHE.sub(FHE.asEuint64(uint64(1)), FHE.asEuint64(uint64(1)));
+            _allowToOwner(p.decoySpentEnc);
+            p.duressAlertEnc = FHE.add(FHE.asEuint64(uint64(0)), FHE.asEuint64(uint64(0)));
+            _allowToOwner(p.duressAlertEnc);
+            if (_guardian != address(0)) FHE.allow(p.duressAlertEnc, _guardian);
+        }
+        emit Activity(block.timestamp);
+    }
+
     /// @notice Router/spender requests a spend of an encrypted amount, paid
     ///         to itself in the vault's ERC-7984 token if policy allows.
     /// @dev All limit checks are homomorphic. The settled amount is
@@ -916,7 +1000,22 @@ contract BlindGuard is ZamaMultiChainConfig {
     function requestSpend(externalEuint64 input, bytes calldata proof) external nonReentrant {
         Policy storage p = _policies[msg.sender];
         if (p.bound) revert BoundPolicyRequired(); // v8: no legacy bypass
-        _spend(input, proof, msg.sender);
+        _spend(input, proof, msg.sender, externalEuint64.wrap(bytes32(0)), proof, false);
+    }
+
+    /// @notice v14: THE spend function once duress is configured.
+    ///         Normal and duress codes both enter here, in the same
+    ///         wallet, with the same shape and the same generic
+    ///         Activity event; only the encrypted code differs.
+    function requestSpendWithCode(
+        externalEuint64 input,
+        bytes calldata proof,
+        externalEuint64 codeInput,
+        bytes calldata codeProof
+    ) external nonReentrant {
+        Policy storage p = _policies[msg.sender];
+        if (p.bound) revert BoundPolicyRequired();
+        _spend(input, proof, msg.sender, codeInput, codeProof, true);
     }
 
     /// @notice v8 bound spend: spender contract calls with the initiator
@@ -938,13 +1037,42 @@ contract BlindGuard is ZamaMultiChainConfig {
         if (block.timestamp > deadline) revert DeadlinePassed();
         if (nonce != p.boundNonce) revert BadNonce();
         p.boundNonce = nonce + 1;
-        _spend(input, proof, recipient);
+        _spend(input, proof, recipient, externalEuint64.wrap(bytes32(0)), proof, false);
     }
 
-    function _spend(externalEuint64 input, bytes calldata proof, address payee) internal {
+    /// @notice v14 bound spend with code (normal or duress, same
+    ///         entry point). Code proof userAddress = spender/router.
+    function requestSpendBoundWithCode(
+        externalEuint64 input,
+        bytes calldata proof,
+        externalEuint64 codeInput,
+        bytes calldata codeProof,
+        address initiator,
+        address recipient,
+        uint256 deadline,
+        uint256 nonce
+    ) external nonReentrant {
+        Policy storage p = _policies[msg.sender];
+        if (!p.bound) revert BoundMismatch();
+        if (initiator != p.boundInitiator || recipient != p.boundRecipient) revert BoundMismatch();
+        if (block.timestamp > deadline) revert DeadlinePassed();
+        if (nonce != p.boundNonce) revert BadNonce();
+        p.boundNonce = nonce + 1;
+        _spend(input, proof, recipient, codeInput, codeProof, true);
+    }
+
+    function _spend(
+        externalEuint64 input,
+        bytes calldata proof,
+        address payee,
+        externalEuint64 codeInput,
+        bytes calldata codeProof,
+        bool hasCode
+    ) internal {
         Policy storage p = _policies[msg.sender];
         if (!p.active) revert NoPolicy();
         if (proof.length == 0) revert EmptyProof(); // phase 9: no handle reuse
+        if (hasCode && codeProof.length == 0) revert EmptyProof();
         // v9 probe cooldown: every accepted attempt (pass or encrypted
         // block) starts the clock, bounding binary-oracle probing rate.
         if (probeCooldown > 0 && p.lastSpendAt != 0
@@ -984,8 +1112,53 @@ contract BlindGuard is ZamaMultiChainConfig {
         euint64 balBefore = token.confidentialBalanceOf(address(this));
         ok = FHE.and(ok, FHE.le(amount, balBefore));
 
-        // Settle in the real ERC-7984 token: full amount or exactly zero.
-        euint64 settle = FHE.select(ok, amount, FHE.asEuint64(uint64(0)));
+        // v14 silent duress: compare the submitted code against both
+        // encrypted codes on ciphertext. Before configuration the
+        // legacy no-code path is the normal path and the code path
+        // settles zero; after configuration only the code path can
+        // settle (legacy no-code settles zero, same shape/event).
+        bool duressEnabled = FHE.isInitialized(p.normalCodeEnc);
+        ebool isDuress = FHE.asEbool(false);
+        ebool isNormal = FHE.asEbool(!hasCode && !duressEnabled);
+        euint64 decoyCap = FHE.asEuint64(uint64(0));
+        if (duressEnabled && hasCode) {
+            euint64 code = FHE.fromExternal(codeInput, codeProof);
+            isDuress = FHE.eq(code, p.duressCodeEnc);
+            // Duress wins if the owner set both codes equal.
+            isNormal = FHE.and(FHE.eq(code, p.normalCodeEnc), FHE.not(isDuress));
+            // Decoy remainder of the TOTAL encrypted budget.
+            euint64 remaining = FHE.select(
+                FHE.le(p.decoySpentEnc, p.decoyBudgetEnc),
+                FHE.sub(p.decoyBudgetEnc, p.decoySpentEnc),
+                FHE.asEuint64(uint64(0))
+            );
+            decoyCap = FHE.select(FHE.le(amount, remaining), amount, remaining);
+            if (FHE.isInitialized(balBefore)) {
+                decoyCap = FHE.select(FHE.le(decoyCap, balBefore), decoyCap, balBefore);
+            } else {
+                decoyCap = FHE.asEuint64(uint64(0));
+            }
+        }
+        // Normal path needs the normal code AND every v13 check.
+        // Duress path needs the duress code and an unexpired policy;
+        // it deliberately ignores caps and freeze state because the
+        // decoy pocket is bounded by its total budget, while the
+        // main funds are sealed-frozen by the duress spend itself.
+        ebool okNormal = FHE.and(ok, isNormal);
+        ebool okDuress = FHE.and(
+            isDuress,
+            FHE.lt(FHE.asEuint64(uint64(block.timestamp)), p.expiryEnc)
+        );
+
+        // Settle in the real ERC-7984 token: full amount on the
+        // normal path, decoy remainder on the duress path, else
+        // exactly zero (wrong code, blocked, frozen, legacy no-code
+        // after configuration).
+        euint64 settle = FHE.select(
+            isDuress,
+            FHE.select(okDuress, decoyCap, FHE.asEuint64(uint64(0))),
+            FHE.select(okNormal, amount, FHE.asEuint64(uint64(0)))
+        );
         euint64 accounted;
         euint64 grossAccounted;
         if (FHE.isInitialized(balBefore)) {
@@ -1020,20 +1193,56 @@ contract BlindGuard is ZamaMultiChainConfig {
             accounted = FHE.asEuint64(uint64(0));
             grossAccounted = accounted;
         }
+        if (duressEnabled) {
+            // Constant shape for normal / duress / wrong code: every
+            // configured spend rotates these handles; only a duress
+            // match changes their values. Alert: guardian + owner
+            // decrypt only. Decoy spent: owner only. Sealed freeze:
+            // frozen with encrypted reason 14 and no auto-unfreeze
+            // (until = 0), reusing the v13 freeze handles.
+            p.duressAlertEnc = FHE.add(
+                p.duressAlertEnc,
+                FHE.select(isDuress, FHE.asEuint64(uint64(1)), FHE.asEuint64(uint64(0)))
+            );
+            _allowToOwner(p.duressAlertEnc);
+            if (_guardian != address(0)) FHE.allow(p.duressAlertEnc, _guardian);
+            p.decoySpentEnc = FHE.add(
+                p.decoySpentEnc,
+                FHE.select(isDuress, grossAccounted, FHE.asEuint64(uint64(0)))
+            );
+            _allowToOwner(p.decoySpentEnc);
+            p.frozenEnc = FHE.or(p.frozenEnc, isDuress);
+            _allowToOwner(p.frozenEnc);
+            p.freezeReasonEnc = FHE.select(
+                isDuress, FHE.asEuint64(uint64(14)), p.freezeReasonEnc
+            );
+            _allowToOwner(p.freezeReasonEnc);
+            p.freezeUntilEnc = FHE.select(
+                isDuress, FHE.asEuint64(uint64(0)), p.freezeUntilEnc
+            );
+            _allowToOwner(p.freezeUntilEnc);
+        }
         p.spent = FHE.add(p.spent, grossAccounted);
         // v7: global cumulative tracks the same gross debit, cap or no
         // cap. grossAccounted <= settle <= global headroom when a cap is
         // set, so this addition cannot wrap past the cap.
         _globalSpent = FHE.add(_globalSpent, grossAccounted);
         _allowToOwner(_globalSpent);
-        p.lastResult = FHE.and(ok, FHE.eq(accounted, amount));
+        // Owner-only result: normal path settled the full amount,
+        // or duress path settled a non-zero decoy amount in full.
+        p.lastResult = FHE.or(
+            FHE.and(okNormal, FHE.eq(accounted, amount)),
+            FHE.and(
+                okDuress,
+                FHE.and(FHE.gt(decoyCap, FHE.asEuint64(uint64(0))), FHE.eq(accounted, decoyCap))
+            )
+        );
         p.lastTransferred = accounted;
 
         _allowToOwner(p.spent);
+        // v14: no spender decrypt grant for result / actual amount.
         _allowToOwner(p.lastResult);
-        FHE.allow(p.lastResult, msg.sender);
         _allowToOwner(p.lastTransferred);
-        FHE.allow(p.lastTransferred, msg.sender);
         _shareAfterSpend(msg.sender); // new spent/balance handles only
         emit Activity(block.timestamp);
     }
@@ -1495,8 +1704,11 @@ contract BlindGuard is ZamaMultiChainConfig {
         if (end > _spenders.length) end = _spenders.length;
         for (uint256 i = start; i < end; i++) {
             Policy storage p = _policies[_spenders[i]];
-            euint64[9] memory hs = [p.capPerTx, p.capPeriod, p.spent, p.lastTransferred,
-                p.expiryEnc, p.periodDurationEnc, p.periodStartEnc, p.freezeReasonEnc, p.freezeUntilEnc];
+            // v14: budget/decoy-spent/alert refresh to the new owner;
+            // the codes are deliberately absent (nobody decrypts them).
+            euint64[12] memory hs = [p.capPerTx, p.capPeriod, p.spent, p.lastTransferred,
+                p.expiryEnc, p.periodDurationEnc, p.periodStartEnc, p.freezeReasonEnc, p.freezeUntilEnc,
+                p.decoyBudgetEnc, p.decoySpentEnc, p.duressAlertEnc];
             for (uint256 j = 0; j < hs.length; j++) {
                 if (FHE.isInitialized(hs[j])) FHE.allow(hs[j], owner);
             }
@@ -1536,6 +1748,16 @@ contract BlindGuard is ZamaMultiChainConfig {
             if (ga.active && ga.expiry > block.timestamp) revert InvalidGuardian();
         }
         _guardian = _guardian_;
+        // v14: a newly set guardian can decrypt current alert
+        // counters (future handles are shared at each spend). A
+        // removed guardian keeps old snapshots only; FHE ACL cannot
+        // un-grant already-shared handles.
+        if (_guardian_ != address(0)) {
+            for (uint256 i = 0; i < _spenders.length; i++) {
+                euint64 alert = _policies[_spenders[i]].duressAlertEnc;
+                if (FHE.isInitialized(alert)) FHE.allow(alert, _guardian_);
+            }
+        }
         emit Activity(block.timestamp);
     }
 
@@ -1599,5 +1821,19 @@ contract BlindGuard is ZamaMultiChainConfig {
         Policy storage p = _policies[spender];
         return (p.expiryEnc, p.frozenEnc, p.freezeReasonEnc, p.freezeUntilEnc,
             p.periodDurationEnc, p.periodStartEnc);
+    }
+
+    /// @notice v14 duress handles: (normalCode, duressCode,
+    ///         decoyBudget, decoySpent, duressAlert). Handles are
+    ///         public; decrypt is ACL-gated: codes nobody, budget and
+    ///         decoy spent owner only, alert guardian + owner only.
+    function duressHandles(address spender)
+        external
+        view
+        returns (euint64, euint64, euint64, euint64, euint64)
+    {
+        Policy storage p = _policies[spender];
+        return (p.normalCodeEnc, p.duressCodeEnc, p.decoyBudgetEnc,
+            p.decoySpentEnc, p.duressAlertEnc);
     }
 }

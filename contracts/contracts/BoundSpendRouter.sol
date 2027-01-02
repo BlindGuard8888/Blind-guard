@@ -59,6 +59,26 @@ contract BoundSpendRouter {
         _guard.requestSpendBound(input, proof, _initiator, _recipient, deadline, nonce);
     }
 
+    /// @notice v14: bound spend carrying an encrypted code (normal
+    ///         or duress, same entry point and shape). The code proof
+    ///         must be created with userAddress = this router.
+    function executeWithCode(
+        externalEuint64 input,
+        bytes calldata proof,
+        externalEuint64 codeInput,
+        bytes calldata codeProof,
+        uint256 deadline,
+        uint256 nonce
+    ) external {
+        if (msg.sender != _initiator) revert NotInitiator();
+        if (block.timestamp > deadline) revert DeadlinePassed();
+        if (nonce != _nextNonce) revert BadNonce();
+        _nextNonce = nonce + 1;
+        _guard.requestSpendBoundWithCode(
+            input, proof, codeInput, codeProof, _initiator, _recipient, deadline, nonce
+        );
+    }
+
     /// @notice Next nonce this router will accept. Compare with
     ///         BlindGuard.boundNonce(address(this)) on the vault.
     function nextNonce() external view returns (uint256) {

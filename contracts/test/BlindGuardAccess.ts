@@ -139,12 +139,15 @@ void describe('BlindGuard access control, ACL denials, proofs, events', async fu
     await assert.rejects(dec64(guard, await guard.read.vaultBalance(), attacker));
   });
 
-  void it('spender decrypts own lastResult; attacker cannot', async function () {
+  void it('v14: spender cannot decrypt lastResult; owner can, attacker cannot', async function () {
     const { guard } = await setup();
     await spend(guard, router, 40n * USD);
     const handle = await guard.read.lastResult([router.account.address]);
-    const own = await fhevm.helpers.decryptBool({
+    await assert.rejects(fhevm.helpers.decryptBool({
       ebool: handle, contractAddress: guard.address, userAddress: router.account.address,
+    }));
+    const own = await fhevm.helpers.decryptBool({
+      ebool: handle, contractAddress: guard.address, userAddress: owner.account.address,
     });
     assert.equal(own, true);
     await assert.rejects(fhevm.helpers.decryptBool({
@@ -152,11 +155,12 @@ void describe('BlindGuard access control, ACL denials, proofs, events', async fu
     }));
   });
 
-  void it('spender decrypts own lastTransferred; attacker cannot', async function () {
+  void it('v14: spender cannot decrypt lastTransferred; owner can, attacker cannot', async function () {
     const { guard } = await setup();
     await spend(guard, router, 40n * USD);
     const handle = await guard.read.lastTransferred([router.account.address]);
-    assert.equal(await dec64(guard, handle, router), 40n * USD);
+    await assert.rejects(dec64(guard, handle, router));
+    assert.equal(await dec64(guard, handle, owner), 40n * USD);
     await assert.rejects(dec64(guard, handle, attacker));
   });
 

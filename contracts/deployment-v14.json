@@ -1,0 +1,72 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "version": "v14 silent duress (encrypted normal/duress codes, total decoy budget, sealed freeze, guardian alert)",
+  "blindGuard": "0xffa0ea96500e6b51ead2e5c7a5e3927aee100362",
+  "boundRouter": "0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9",
+  "factory": "0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542",
+  "factoryNote": "v13 factory unchanged (option 1): v14 vault deployed directly; a factory embedding the v14 vault measures 28,060 bytes, above the EIP-170 limit of 24,576. The v13 factory creates v13 vaults.",
+  "routerNote": "New BoundSpendRouter required: the router vault address is immutable, so the v13 router cannot point at the v14 vault.",
+  "guardian": "0x2648a916F7cD78Dfb884A1eF69F157D7bD756F58",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "underlying": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+  "owner": "0x57e16F7F8F5Cc13AB02F3F07168A89d831bcD44C",
+  "initiator": "0x3B357dEcB9e9bA544aFBBc92C0E8C96de3E88143",
+  "explorer": "https://testnet.bscscan.com/address/0xffa0ea96500e6b51ead2e5c7a5e3927aee100362",
+  "txs": {
+    "sponsorFundOwner": "0xeb63c6f3fc7c20985fdaad46995e1fd2b32276be98617dcec38ea12da01eec6a",
+    "sponsorFundInitiator": "0x83aa23b985d1218f19231f8bd4221a9e784d060965502f48446c71b8897ecb79",
+    "deployVaultV14": "0x5e599deee04bd8ab21c7e9d9bfc89e856d480be2e1dbb0f2a1bce076e6521fd0",
+    "deployBoundRouterV14": "0xce3f358f2ba125a47656c57ad21818845fb73c92a3a3a040858bc0403c8cbef6",
+    "mintUSDCMock": "0xbbb8aa4b2a28c905f6a630fec47d65a629df39e5c6a1ce1ebf2edb24e2d9a791",
+    "approveWrapper": "0x46c533d86d4eabd5de5c89efe3f89144d0c6b4c480a81a00b169decb83e11bee",
+    "wrapIntoVault": "0xfe7938ba158d68dca18d1bccd7d2923a469dc87d995dd3f31bb56c9da6c248ce",
+    "setGlobalCap200": "0x129f9ec2bda6685aded938327e1d4231d89a286c6d7e19b4a2179b3012793128",
+    "setPolicyWithPeriod": "0xaaac095ea71f0bfeeb14b2e67554b9f5b774a47a939dec1f44ae333bf704a2f6",
+    "setBoundPolicy": "0x1d29a534aa10e4aa26abcacde66ed99af867bd05ebfba895fef0db52b0581c2c",
+    "setDuressPolicy": "0x830cdf7c5c24246b9cc656a257ecd61ab2c742e42734623944e4b6076a06f204",
+    "normalSpend40": "0x114a9bb116b9d87b14f0ec5841dc098ffcd283f872993118969631830bcf6087",
+    "duressSpend900": "0xd35cbd0345b83fa6f3916022db19c048515593b95757a16553155be996679c21",
+    "normalSpend10AfterDuress": "0x9831b2ff6a97b25ed09cb2e520bdbce0442f15132cce6cae8cddcc2e7cf1da48"
+  },
+  "gasUsed": {
+    "sponsorFundOwner": "21000",
+    "sponsorFundInitiator": "21000",
+    "deployVaultV14": "5769068",
+    "deployBoundRouterV14": "332899",
+    "mintUSDCMock": "52575",
+    "approveWrapper": "46892",
+    "wrapIntoVault": "376961",
+    "setGlobalCap200": "313831",
+    "setPolicyWithPeriod": "1359051",
+    "setBoundPolicy": "78021",
+    "setDuressPolicy": "1021627",
+    "normalSpend40": "3052729",
+    "duressSpend900": "2978016",
+    "normalSpend10AfterDuress": "2978004"
+  },
+  "smoke": {
+    "normalSpend40": "pass, 40 settled",
+    "duressSpend900": "forced 900 with duress code, only 40 decoy settled",
+    "guardianAlert": "guardian and owner decrypt alert counter = 1",
+    "decoySpent": "owner decrypts decoy spent = 40 (total budget)",
+    "normalSpend10AfterDuress": "blocked, 0 moved (auto sealed freeze)"
+  },
+  "deployedAt": "2027-01-02T06:33:53.255Z",
+  "sourcify": {
+    "vault": {
+      "matchId": "65125372",
+      "creationMatch": "match",
+      "runtimeMatch": "match"
+    },
+    "router": {
+      "matchId": "65125388",
+      "creationMatch": "match",
+      "runtimeMatch": "match"
+    }
+  },
+  "tests": {
+    "contract": 224,
+    "frontend": 96
+  }
+}

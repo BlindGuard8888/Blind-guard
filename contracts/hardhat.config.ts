@@ -31,9 +31,21 @@ export default defineConfig({
     },
   },
   networks: {
+    // Tests use network.create() = the `default` simulated network.
+    default: {
+      type: 'edr-simulated',
+      chainType: 'l1',
+      allowUnlimitedContractSize: true, // see hardhatMainnet note below
+    },
     hardhatMainnet: {
       type: 'edr-simulated',
       chainType: 'l1',
+      // v14 option 1: the vault itself is under the EIP-170 limit
+      // (24,488 bytes) and is deployed directly; a factory embedding
+      // it would measure 28,060 bytes and is NOT deployed (the v13
+      // factory stays live). Local simulation only, so the legacy
+      // factory/mock logic tests can still run against v14 code.
+      allowUnlimitedContractSize: true,
     },
     localhost: {
       type: 'http',
