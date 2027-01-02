@@ -1,6 +1,6 @@
 # BlindGuard — Submission pack (v14, submission version)
 
-> **$40 passes, $900 is blocked at $0 — and outsiders cannot see the limit.**
+> **$40 passes. Forced $900 with a duress code settles only the $40 decoy budget — and outsiders cannot see the limit.**
 > Silent Duress: the same wallet and spend function. A normal code spends
 > normally. A duress code settles only a small decoy, auto-freezes the main
 > funds, and alerts the guardian — all encrypted.

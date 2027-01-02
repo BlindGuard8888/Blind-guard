@@ -1,6 +1,6 @@
 # BlindGuard — Confidential Approval Firewall
 
-> **$40 passes, $900 is blocked at $0 — and outsiders cannot see the limit.**
+> **$40 passes. Forced $900 with a duress code settles only the $40 decoy budget — and outsiders cannot see the limit.**
 
 **▶ Live demo (one click, REAL transactions, no wallet, no coins): https://blindguard8888.github.io/Blind-guard/**
 · [Video demo (2:55, 174.5s, v12 historical)](evidence/blindguard-v12-web-live-demo.mp4)

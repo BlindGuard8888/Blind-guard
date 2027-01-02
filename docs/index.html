@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>BlindGuard — Confidential Approval Firewall</title>
-<meta name="description" content="BlindGuard — $40 passes, $900 is blocked at $0 — and outsiders cannot see the limit. Encrypted spending policies on BNB Smart Chain testnet with Zama FHE." />
+<meta name="description" content="BlindGuard — $40 passes. Forced $900 with a duress code settles only the $40 decoy budget — and outsiders cannot see the limit. Encrypted spending policies on BNB Smart Chain testnet with Zama FHE." />
 <link rel="icon" type="image/webp" href="./logo.webp" />
 <meta property="og:title" content="BlindGuard — Confidential Approval Firewall" />
-<meta property="og:description" content="$40 passes, $900 is blocked at $0 — and outsiders cannot see the limit. One click runs a real BSC-testnet lifecycle — no wallet, no coins." />
+<meta property="og:description" content="$40 passes. Forced $900 with a duress code settles only the $40 decoy budget — and outsiders cannot see the limit. One click runs a real BSC-testnet lifecycle — no wallet, no coins." />
 <meta property="og:image" content="https://blindguard8888.github.io/Blind-guard/logo.webp" />
   <script type="module" crossorigin src="./assets/index-B0bEdvI8.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BrYIpvk5.js">
@@ -31,9 +31,9 @@
   <div class="hero-copy">
   <div class="eyebrow">Confidential approval firewall · Zama FHE</div>
   <h1>Approvals you can&rsquo;t read.<br /><span class="gold">Limits attackers can&rsquo;t read.</span></h1>
-  <p class="hero-oneliner"><b>$40 passes, $900 is blocked at $0 — and outsiders cannot see the limit.</b></p>
+  <p class="hero-oneliner"><b>$40 passes. Forced $900 with a duress code settles only the $40 decoy budget — and outsiders cannot see the limit.</b></p>
   <p class="muted">Silent Duress: the same wallet and spend function. A normal code spends normally. A duress code settles only a small decoy, auto-freezes the main funds, and alerts the guardian — all encrypted.</p>
-  <ul class="points hero-points"><li>Your spending limits stay <b>encrypted onchain</b> (Zama FHE).</li><li>The contract checks every pull <b>without decrypting</b> the limit.</li><li>A hacked router pulling $900 is <b>blocked at exactly $0</b>.</li><li>The attacker does not learn the exact limit — only a binary pass/block outcome.</li></ul>
+  <ul class="points hero-points"><li>Your spending limits stay <b>encrypted onchain</b> (Zama FHE).</li><li>The contract checks every pull <b>without decrypting</b> the limit.</li><li>Forced $900 with a duress code settles only the <b>$40 decoy budget</b>; main funds auto sealed-freeze.</li><li>The attacker does not learn the exact limit — only a binary pass/block outcome.</li></ul>
   <div class="badge" id="liveModeBadge">Zama FHE · BNB Smart Chain Testnet (chain 97) · ERC-7984 cUSDCMock settlement</div>
   <div class="hero-cta">
     <a class="cta primary" href="#judge"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Run the real lifecycle — no wallet, no coins</a>
@@ -42,11 +42,11 @@
   </div>
   <div class="hero-art">
     <img class="hero-logo" src="./logo.webp" alt="BlindGuard logo — a shield guarding a covered eye: the policy executes, outsiders do not see the numbers" width="300" height="300" />
-    <div class="hero-art-note"><b>$40 passes · $900 blocked at $0</b><span>Same generic public event. The exact limit is not revealed to outsiders.</span></div>
+    <div class="hero-art-note"><b>$40 passes · forced $900 settles only $40 decoy</b><span>Same generic public event. The exact limit is not revealed to outsiders.</span></div>
   </div>
   </div>
 
-  <div class="gate" aria-label="BlindGuard approval firewall: a 40 dollar pull passes through the encrypted policy wall, a 900 dollar drain bounces off at zero">
+  <div class="gate" aria-label="BlindGuard approval firewall: a 40 dollar pull passes through the encrypted policy wall, a forced 900 dollar duress spend settles only the 40 dollar decoy budget">
     <span class="packet packet-ok" aria-hidden="true">$40</span>
     <span class="packet packet-bad" aria-hidden="true">$900</span>
     <div class="gate-head"><span class="gate-kicker">THE APPROVAL FIREWALL</span><b>Every pull hits the wall first. The wall does not show its numbers to outsiders.</b></div>
@@ -54,7 +54,7 @@
       <div class="gate-col gate-in">
         <span class="gate-label">INCOMING PULLS</span>
         <div class="tx tx-ok"><b>$40</b><span>legit swap</span><code>amount: encrypted</code></div>
-        <div class="tx tx-bad"><b>$900</b><span>router drain, no new signature</span><code>amount: encrypted</code></div>
+        <div class="tx tx-bad"><b>$900</b><span>forced spend, duress code</span><code>amount: encrypted</code></div>
       </div>
       <div class="gate-arrow" aria-hidden="true">→</div>
       <div class="gate-wall">
@@ -69,7 +69,7 @@
       <div class="gate-col gate-out">
         <span class="gate-label">WHAT COMES OUT</span>
         <div class="tx out-ok"><b>PASS</b><span>$40 moved</span></div>
-        <div class="tx out-bad"><b>BLOCKED</b><span>$0 moved — bounces off</span></div>
+        <div class="tx out-bad"><b>DECOY</b><span>only $40 decoy budget settles</span></div>
       </div>
     </div>
     <div class="gate-roles">
@@ -77,11 +77,11 @@
       <div><b class="red-t">Spender</b><span>can pull, cannot read the limit it is checked against</span></div>
       <div><b class="cyan-t">Auditor</b><span>reads caps and spent only — not the balance</span></div>
     </div>
-    <p class="gate-note">Publicly, pass and block emit the identical generic event. An attacker cannot tell which limit stopped them, or how close they were.</p>
+    <p class="gate-note">Publicly, normal and duress spends emit the identical generic event. Main funds auto sealed-freeze and the guardian alert stays encrypted.</p>
   </div>
   <div class="stats">
     <div class="stat"><b>0</b><span>policy numbers publicly decrypted</span></div>
-    <div class="stat"><b>$900 → $0</b><span>drain blocked, zero moved</span></div>
+    <div class="stat"><b>$900 → $40</b><span>forced duress settles only decoy budget</span></div>
     <div class="stat"><b>224 + 96</b><span>contract + frontend tests passing</span></div>
     <div class="stat"><b>4 / 4</b><span>historical v12 contracts Sourcify exact_match + BscScan verified</span></div>
     <div class="stat"><b>16 tx</b><span>real lifecycle, every receipt linked</span></div>
@@ -100,7 +100,7 @@
       <li class="arrow" aria-hidden="true">→</li>
       <li><span class="flow-no">3</span><b>Shield funds</b><span>$1,000 wrapped as ERC-7984 cUSDCMock inside the vault.</span></li>
       <li class="arrow" aria-hidden="true">→</li>
-      <li><span class="flow-no">4</span><b>Spender pulls</b><span>$40 passes. $900 is blocked at exactly $0. Same public event.</span></li>
+      <li><span class="flow-no">4</span><b>Spender pulls</b><span>$40 passes. Forced $900 with a duress code settles only the $40 decoy budget. Same public event.</span></li>
       <li class="arrow" aria-hidden="true">→</li>
       <li><span class="flow-no">5</span><b>Owner controls</b><span>Freeze, scoped auditor, timelock, 2-of-3 multisig.</span></li>
     </ol>
