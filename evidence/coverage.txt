@@ -1,10 +1,12 @@
-BlindGuard v11 coverage (2026-12-29, hardhat test --coverage)
-BlindGuard.sol: 87.16% line / 88.35% statement
+BlindGuard v14 coverage (2027-01-02, hardhat test --coverage)
+BlindGuard.sol: 89.11% line / 89.65% statement
 BlindGuardFactory.sol: 100% line / 100% statement
-BoundSpendRouter.sol: 100% line / 100% statement
-OwnerMultisig.sol: 84.38% line / 87.50% statement
-All files incl. test mocks: 81.16% line / 82.80% statement
-Coverage run: 181/192 passing; 11 failures were KMS mock decrypt
+BoundSpendRouter.sol: 82.61% line / 87.10% statement
+OwnerMultisig.sol: 85.06% line / 88.89% statement
+All files incl. test mocks: 83.37% line / 84.74% statement
+Coverage run: 185/224 passing; 39 failures were KMS mock decrypt
 CleartextErrorStartTimestampInFuture (chain/wall-clock skew under coverage
-instrumentation), not assertions. Normal suite same day: 192/192 passing
-(evidence/test-output.txt). Full log: evidence/coverage-v11-run.log
+instrumentation), not assertions. Normal v14 suite: 224/224 passing
+(evidence/test-output-v14.txt). Full log: evidence/coverage-v14-run.log
+Historical v11 coverage: 87.16% line / 88.35% statement BlindGuard.sol
+(evidence/coverage-v11-run.log).
