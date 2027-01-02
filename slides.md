@@ -1,6 +1,6 @@
 # BlindGuard — slide deck (HackQuest submission)
 
-> **Current submission: BlindGuard v14 Silent Duress (BSC testnet 97).** Vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362`, router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13 `0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542`. Same wallet and spend function: normal code spends normally; duress code settles only a $40 decoy, auto sealed-freezes main funds, and increments an encrypted guardian alert. Tests: 224 contract + 96 frontend passing. Coverage was measured on v11 only and not re-measured on v14. Judge mode creates fresh vaults through the unchanged v13 factory, then re-verifies the recorded v14 silent-duress vault code and three duress receipts live on-chain; a fresh v14 vault is not factory-created because a factory embedding the 24,488-byte v14 vault would exceed EIP-170. Sections below describing v12/v11 are historical milestones unless stated otherwise.
+> **Current submission: BlindGuard v14 Silent Duress (BSC testnet 97).** Vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362`, router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13 `0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542`. Same wallet and spend function: normal code spends normally; duress code settles only a $40 decoy, auto sealed-freezes main funds, and increments an encrypted guardian alert. Tests: 224 contract + 96 frontend passing. Coverage re-measured on v14: 89.11% line / 89.65% statement BlindGuard.sol (evidence/coverage.txt). Judge mode creates fresh vaults through the unchanged v13 factory, then re-verifies the recorded v14 silent-duress vault code and three duress receipts live on-chain; a fresh v14 vault is not factory-created because a factory embedding the 24,488-byte v14 vault would exceed EIP-170. Sections below describing v12/v11 are historical milestones unless stated otherwise.
 
 
 Short deck, 8 slides. Export to PDF/PPTX or paste into Google Slides.
@@ -10,6 +10,21 @@ Submission version **v14** vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362` (r
 
 ## 1. BlindGuard 🛡️
 **Approvals you can't read. Limits attackers can't read at rest — probing gets only a binary pass/fail oracle.**
+
+## Current submission body — v14 Silent Duress
+
+- Current version: **v14 Silent Duress** on BSC testnet 97. Vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362`; router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`; factory unchanged v13 `0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542`.
+- Story: $40 passes, $900 is blocked at $0 — and outsiders cannot see the limit. Silent Duress uses the same wallet and spend function: a normal code spends normally; a duress code settles only a $40 decoy, auto sealed-freezes main funds, and increments an encrypted guardian alert.
+- Proof: normal $40 passed; forced $900 settled only $40 decoy; next normal $10 blocked at $0. Tests: **224 contract + 96 frontend passing** (`evidence/test-output-v14.txt`, `evidence/frontend-test-output-v14.txt`).
+- Judge mode creates fresh vaults through the v13 factory, then re-verifies the recorded v14 duress vault and receipts live on-chain; a fresh v14 vault is not factory-created (EIP-170 size limit), stated plainly.
+- Honest limits: testnet only, unaudited; wallet addresses, timing, transaction existence and token-transfer events remain public; metadata-minimized confidentiality, not full anonymity.
+- Coverage: see `evidence/coverage.txt` for the measured version and log; do not read historical coverage as v14 coverage unless that file says v14.
+- Fuzz logs in `evidence/` are historical unless named v14; current v14 proof is the 224+96 test logs and on-chain duress receipts above.
+
+## Historical milestones (v13 / v12 / earlier)
+
+Everything below this heading is historical context, not the current submission, unless a line explicitly says v14.
+
 Confidential approval firewall · Zama track, BNB Privacy Hackathon
 Team: BlindGuard builder (HackQuest profile details are maintained in the HackQuest form)
 
@@ -52,7 +67,7 @@ Remove encryption and the product collapses into a readable public allowance. Ol
 - ⛔ $900 Butter-style drain blocked, 0 moved (v12 smoke, gasUsed 1,784,605) — tx 0x50ffbed300d6a396f88c6ca3690058cadae52dd1737c662dcec39f713dc29605
 - ⛔ Frozen $10 blocked, 0 moved, generic Activity event (v12 smoke, gasUsed 1,784,605) — tx 0x11da54c10bf44e059dacfa71652814db86c9778897762acdde38eb0e772f8109
 - Demo: https://blindguard8888.github.io/Blind-guard/ · Code: https://github.com/BlindGuard8888/Blind-guard · Video/X: https://x.com/NgocNguyen58882/status/2137993441003118846
-- 224 contract + 96 frontend tests pass on v14 · coverage 87.16% line / 88.35% statement BlindGuard.sol measured on v11, not re-measured on v14 · 1,200-op v11 long fuzz (seed 900011, 0 violations) + 18,600 historical pre-v6 fuzz ops, 0 violations · v11 targeted mutation 5/5 killed + historical pre-v6 mutation 20/20 (fuzz/mutation not re-run for v12) · historical v12 set, Sourcify exact_match all 4 (historical v11/v10/v9/v6/v5/v4) · auditor grant/decrypt/revoke proof onchain (v6)
+- 224 contract + 96 frontend tests pass on v14 · coverage 89.11% line / 89.65% statement BlindGuard.sol re-measured on v14 (historical v11: 87.16% / 88.35%) · 1,200-op v11 long fuzz (seed 900011, 0 violations) + 18,600 historical pre-v6 fuzz ops, 0 violations · v11 targeted mutation 5/5 killed + historical pre-v6 mutation 20/20 (fuzz/mutation not re-run for v12) · historical v12 set, Sourcify exact_match all 4 (historical v11/v10/v9/v6/v5/v4) · auditor grant/decrypt/revoke proof onchain (v6)
 
 ## 7. Why it matters
 - Every DeFi user/agent with standing approvals is one router bug from zero
