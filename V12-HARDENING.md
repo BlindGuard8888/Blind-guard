@@ -1,6 +1,6 @@
 # BlindGuard v12 — fix pass on top of v11 metadata minimization
 
-v12 is the current deployment on BSC testnet (chain 97), deployed 2026-12-29.
+v12 was deployed 2026-12-29 on BSC testnet (chain 97). Historical milestone: the current submission is v14 Silent Duress; v12 remains deployed untouched as history.
 It keeps the v11 security core and metadata minimization (encrypted
 caps/spent/global cap, bound spends, timelock, probe cooldown, auditor handle
 rotation, multisig owner, one generic `Activity(timestamp)` event, no public

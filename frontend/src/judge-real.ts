@@ -274,7 +274,8 @@ async function runReal() {
     const secs = Math.round((Date.now() - t0) / 1000);
     log(`<b>Done in ${secs}s.</b> You just ran a full BlindGuard lifecycle with real transactions — ` +
       `vault ${addrLink(vault)}. Switch Owner / Attacker / Auditor views above to see who can decrypt what. ` +
-      `Sponsor ${addrLink(SPONSOR)} holds capped valueless tBNB only.`, 'good');
+      `Sponsor ${addrLink(SPONSOR)} holds capped valueless tBNB only. ` +
+      `<b>Honest limitation:</b> this run created a fresh v13-factory vault and re-verified recorded v14 duress receipts; it did NOT execute a new duress spend (factory embedding the v14 vault would exceed EIP-170).`, 'good');
     btn.textContent = 'Run it again — real transactions, no wallet';
   } catch (e: any) {
     log(`Real run stopped: ${e?.shortMessage ?? e?.message ?? String(e)} ` +

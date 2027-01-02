@@ -1,5 +1,7 @@
 # Competitor Gap — BlindGuard vs Zama track, BNB Privacy Hackathon
 
+> **Current submission: BlindGuard v14 Silent Duress (BSC testnet 97), 224 contract + 96 frontend tests, coverage re-measured on v14 (89.11% line / 89.65% statement BlindGuard.sol). Everything below describing v12/v11 or earlier is a historical milestone record, not the current submission.**
+
 Date scanned: 2026-12-27. **Historical scan; BlindGuard baseline below is the v9-era state at scan time, superseded by v12 (2026-12-29): 202 contract + 96 frontend tests (history v9 181+76, v10 186+77, v11 192+78), v12 video mp4 rendered (144.5s, narration 202+96, upload pending user; v11 cut 130.3s historical), generic `Activity(timestamp)` event with no plaintext relationship getters, frozen/expired settle exactly zero, period auto-reset when `periodDuration` ≥ 3600s, measured spend gas v4 ~1.12M / v6 ~1.26M / v9 ~1.5M / v12 1,784,605 blocked / 1,861,306 pass, Sourcify exact_match + BscScan testnet verified for all 4 v12 contracts (evidence: `evidence/bscscan-v12-verification.md`), frontend defaults synced to v12, self-chosen safety target 06:59 VN 15/01/2027 ahead of the published 23:59 UTC 15/01/2027 deadline.** Method: public web search + page fetch only. No competitor code copied. "Not found" = not found in public pages scanned, not proof of absence. Claims below are as stated by each project unless a HackQuest page / live link corroborates them; contract/tx claims were not independently re-executed on-chain in this scan.
 
 ## Track frame (verified)

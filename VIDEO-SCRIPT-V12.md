@@ -1,6 +1,6 @@
 # BlindGuard — video script v12 (2026-12-29)
 
-> File riêng cho phần video v12; `pitch-script.md` cũng đã đồng bộ v12/202+96.
+> File riêng cho phần video v12; `pitch-script.md` đã đồng bộ v14 Silent Duress/224+96; tệp này là kịch bản video v12 lịch sử.
 >
 > **v12 live (BSC testnet 97):** vault `0x107f59483Dd816CFa36797527704c74c22373F61`,
 > factory `0x11c5fabe3f31b3549d8a90a857c90986b712f096`,

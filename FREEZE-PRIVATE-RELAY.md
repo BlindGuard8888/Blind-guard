@@ -1,5 +1,7 @@
 # Freeze without front-running — private relay runbook (current v12; written for v9, generic event/getters since v11, kept in v12)
 
+> **Current submission: BlindGuard v14 Silent Duress (BSC testnet 97), 224 contract + 96 frontend tests, coverage re-measured on v14 (89.11% line / 89.65% statement BlindGuard.sol). Everything below describing v12/v11 or earlier is a historical milestone record, not the current submission.**
+
 Problem: `freeze(spender)` / `freezeAll()` in the public mempool can be
 seen by the spender, who spends up to the remaining cap before the
 freeze lands. The contract cannot hide a pending transaction. Mitigate

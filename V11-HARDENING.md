@@ -1,6 +1,6 @@
 # BlindGuard v11 — metadata-minimized mode
 
-> Historical milestone (192 contract + 78 frontend tests). Current deployment is v12 (202+96; see `V12-HARDENING.md`); v11 is kept as history only.
+> Historical milestone (192 contract + 78 frontend tests). Current submission is v14 Silent Duress (224+96); v11 and v12 are kept as history only.
 
 v11 keeps the v10 security core (encrypted caps/spent/global cap,
 bound spends, timelock covering setPolicy/withdraw, probe cooldown,

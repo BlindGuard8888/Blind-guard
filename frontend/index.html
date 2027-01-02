@@ -123,6 +123,7 @@
     <ul class="points"><li><b>Silent Duress, in short:</b> forced spend $900 → only the $40 decoy moves → main funds auto sealed-freeze, guardian alert stays encrypted.</li></ul>
     <p class="keyline"><b>Click once to run a full demo. No wallet or test BNB needed.</b></p>
     <div class="btns">
+      <p class="muted"><b>Honest limitation:</b> this click creates a fresh vault through the v13 factory and runs the real lifecycle there, then re-verifies the recorded v14 silent-duress receipts live on-chain. It does <b>NOT</b> execute a new duress spend: the v14 vault is deployed directly, because a factory embedding the 24,488-byte v14 vault would exceed the EIP-170 contract size limit.</p>
       <button id="judgeRealBtn"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Run REAL lifecycle — no wallet, no coins</button>
       <button id="judgeRunBtn">Verify recorded lifecycle</button>
       <button id="judgeView-owner" class="view-btn"><span class="view-icon owner" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span><span>Owner view</span></button>

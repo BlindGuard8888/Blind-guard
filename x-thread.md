@@ -1,4 +1,6 @@
-# BlindGuard — published X post
+# BlindGuard — published X post (v12 historical) + v14 Silent Duress update draft
+
+> The published post below is the historical v12 post. The v14 Silent Duress update draft at the end of this file has not been posted yet.
 
 Published: https://x.com/NgocNguyen58882/status/2137993441003118846
 
@@ -26,8 +28,20 @@ Video: https://x.com/NgocNguyen58882/status/2137993441003118846
 
 7/ Replay (v12 smoke): $40 pull settles; $900 drain blocked, zero moves; frozen spend settles zero. Owner decrypts; auditor gets expiring read-only disclosure, never fund movement. Users deploy their own vault from the factory.
 
-8/ Proof: v14 live BSC testnet 0xffa0ea96500e6b51ead2e5c7a5e3927aee100362 · 224 contract + 96 frontend tests · Sourcify exact_match + BscScan verified (vault, factory, router, multisig).
+8/ Proof: v14 live BSC testnet 0xffa0ea96500e6b51ead2e5c7a5e3927aee100362 · 224 contract + 96 frontend tests · Sourcify match for v14 vault/router; exact_match + BscScan verified is the historical v12 set (vault, factory, router, multisig).
 
 9/ Video (2:55): https://x.com/NgocNguyen58882/status/2137993441003118846 · Demo: https://blindguard8888.github.io/Blind-guard/ · Code: https://github.com/BlindGuard8888/Blind-guard
 
 10/ BlindGuard protects vault funds only; old approvals elsewhere still need revoking. Approvals you can't read. Limits attackers can't read at rest — probing gets only a binary pass/fail oracle. @zama @BNBCHAIN #ZamaDeveloperProgram
+
+---
+
+## v14 Silent Duress update draft (not yet posted)
+
+1/ BlindGuard v14 adds Silent Duress: the same wallet, the same spend function, two encrypted codes. A normal code spends normally. A duress code settles only a small decoy, auto-freezes the main funds, and alerts the guardian — all encrypted. @zama FHE, BSC testnet. #ZamaDeveloperProgram
+
+2/ Forced to spend $900? With the duress code only the $40 decoy budget settles, main funds auto sealed-freeze, and the encrypted guardian alert increments. The next normal $10 is blocked at $0. Outsiders see the same generic event.
+
+3/ Live v14 vault: 0xffa0ea96500e6b51ead2e5c7a5e3927aee100362 · 224 contract + 96 frontend tests · coverage re-measured on v14: 89.11% line BlindGuard.sol. Demo: https://blindguard8888.github.io/Blind-guard/ Code: https://github.com/BlindGuard8888/Blind-guard @zama @BNBCHAIN #ZamaDeveloperProgram
+
+Honest limit: judge mode creates fresh vaults through the unchanged v13 factory and re-verifies the recorded v14 duress receipts live on-chain; it does not execute a new duress spend, because a factory embedding the 24,488-byte v14 vault would exceed EIP-170.

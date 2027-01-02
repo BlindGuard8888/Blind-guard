@@ -23,7 +23,7 @@
 ## Proof
 - Normal spend $40 passes; forced $900 with the duress code settles only the $40 total decoy budget, auto sealed-freezes main funds (next normal $10 blocked at $0), encrypted alert counter decryptable only by guardian and owner. See `V14-SILENT-DURESS.md`.
 - Tests: 224 contract + 96 frontend passing (`evidence/test-output-v14.txt`, `evidence/frontend-test-output-v14.txt`). Test-count history: v9 181+76, v10 186+77, v11 192+78, v12 202+96, v13 205+96, v14 224+96.
-- Coverage measured on v11 only: 87.16% line / 88.35% statement BlindGuard.sol (`evidence/coverage.txt`, full log `evidence/coverage-v11-run.log`); not re-measured on v14.
+- Coverage re-measured on v14: 89.11% line / 89.65% statement BlindGuard.sol (all-files 83.37% / 84.74%; coverage run 185/224 passing, 39 KMS mock decrypt clock-skew failures under instrumentation, normal v14 suite 224/224; historical v11 coverage 87.16% / 88.35%) (`evidence/coverage.txt`, full log `evidence/coverage-v14-run.log`).
 
 ## Honest limits
 BlindGuard hides the spending limit, the reason for blocking, and the freeze
