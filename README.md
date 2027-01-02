@@ -92,7 +92,7 @@ selective disclosure** (owner decrypt + expiring read-only auditor grants).
 contracts/contracts/BlindGuard.sol   FHE policy vault (ZamaMultiChainConfig)
 contracts/contracts/interfaces/      Minimal ERC-7984 interface (EIP-7984)
 contracts/contracts/mocks/           Local ERC-7984 test double (tests only)
-contracts/test/                     Hardhat FHEVM tests (224 passing on v14; coverage 87.16% line / 88.35% statement BlindGuard.sol measured on v11, not re-measured on v14 (v11 coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal v11 suite 192/192))
+contracts/test/                     Hardhat FHEVM tests (224 passing on v14; coverage 89.11% line / 89.65% statement BlindGuard.sol re-measured on v14 (historical v11: 87.16% / 88.35%) (v11 coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal v11 suite 192/192))
 contracts/scripts/deploy-and-smoke.ts BSC-testnet deploy + onchain smoke flow
 contracts/ignition/modules/          Deploy module (cUSDCMock wired)
 frontend/                            Vite DEMO simulation + LIVE Zama SDK mode
