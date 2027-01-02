@@ -1,26 +1,26 @@
 # BlindGuard — HackQuest project description (paste-ready)
 
-> **$40 passes, $900 is blocked at $0 — and nobody can see the limit.**
+> **$40 passes, $900 is blocked at $0 — and outsiders cannot see the limit.**
 
 > **v12 live (2026-12-29, BSC testnet 97):** vault `0x107f59483Dd816CFa36797527704c74c22373F61`, factory `0x11c5fabe3f31b3549d8a90a857c90986b712f096`, BoundSpendRouter `0x229ed252d54412139d37bc2ecc106c94acbdf4e9`, OwnerMultisig sample `0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c` (owner = multisig; timelock 3600s + probe cooldown 3600s enabled). Smoke: legit $40 PASS (moved $40, tx `0xc1b39836c3e180b53dcad267b82575b50fb51181339d3abc6de973c5e883f31a`, gasUsed 1,861,306), $900 drain BLOCKED (moved $0, tx `0x50ffbed300d6a396f88c6ca3690058cadae52dd1737c662dcec39f713dc29605`, gasUsed 1,784,605), frozen $10 BLOCKED (moved $0, generic `Activity` event, tx `0x11da54c10bf44e059dacfa71652814db86c9778897762acdde38eb0e772f8109`, gasUsed 1,784,605). Tests: contract 202 passing, frontend 96 passing. Sourcify exact_match for all 4 v12 contracts (vault matchId 64254559, factory 64254624, BoundSpendRouter 64254633, OwnerMultisig 64254642). BscScan testnet verification is **confirmed for all 4 contracts** (verified source returned via the official Etherscan keyless MCP; evidence in `evidence/bscscan-v12-verification.md`). v12 keeps the v11 metadata minimization (one generic `Activity(timestamp)` event for every application action, no spender/auditor/recipient/expiry in BlindGuard logs, public relationship getters removed, expiry/period/freeze state FHE-encrypted, constant-shape spend settling exactly zero when frozen/frozen-all/expired) and adds the 2026-12-29 fix pass: multisig nonexistent-id/zero-target reverts, confirmation revoke, owner rotation/threshold only via multisig self-call, submitted-tx TTL expiry; timelock coverage extended to clearBound/unfreeze(-all)/grantAuditor/guardian-removal/ownership transfer (freeze stays instant), queued-action expiry and stale-owner invalidation; bound-router clear + re-bind resumes the nonce instead of wedging; expiry/period above uint64 max revert instead of truncating; factory immutable allowed-token enforcement. Honest privacy limit: metadata-minimized, **not anonymous** — wallet relationships, calldata addresses, `msg.sender`, timing/block, gas payer and ERC-7984 token-transfer `from`/`to` events remain public, and some plaintext state (auditor expiry/scope, bound initiator/recipient) remains readable via storage slots if the address is known. See `V12-HARDENING.md` (and `V11-HARDENING.md` for the metadata design). Coverage was last re-measured on v11 (87.16% line / 88.35% statement BlindGuard.sol; coverage run 181/192 passing, 11 KMS decrypt clock-skew failures; normal v11 suite 192/192) and has **not** been re-measured on v12. The v12 pitch video is rendered: `evidence/blindguard-pitch-v12.mp4` (144.5s, narration 202+96, script `VIDEO-SCRIPT-V12.md`); upload pending user. The v11 cut `evidence/blindguard-pitch.mp4` (130.3s, 192+78) is historical only. Historical v11 vault `0xc6D85CF770e5b375195424330973A3DeD1e503A5` (192+78 tests at that milestone), historical v10 vault `0x13dc3aAF08B6F527b70FE8E38d43f03f2e9c3E0C` (186+77), historical v9 vault `0x7881b4c1545e18791e549AF2f2b37Fa714C8d9B0`.
 
 
-Copy-ready except the fields marked [CẦN NGƯỜI DÙNG CUNG CẤP: ...] — those
+Copy-ready. Team/contact fields are filled by the owner in the HackQuest form — those
 are not known yet and must be filled by the user before submitting. Contract
 and token below are already filled (v12 + factory + bound router on-chain).
 
 **Project name:** BlindGuard — Confidential Approval Firewall
 **Track:** Zama — Confidential Onchain Finance / Build Confidential Stablecoins on BNB Chain
-**Team:** [CẦN NGƯỜI DÙNG CUNG CẤP: team name] · Members: [CẦN NGƯỜI DÙNG CUNG CẤP: member names, 1–5]
-**Contact for prize:** [CẦN NGƯỜI DÙNG CUNG CẤP: email / Telegram / X handle]
-**Codebase (public):** [CẦN NGƯỜI DÙNG CUNG CẤP: GitHub repo URL sau khi push public]
-**Hosted demo (pending):** [CẦN NGƯỜI DÙNG CUNG CẤP: demo URL sau khi host] — live contract below; hosted demo not yet published
+**Team:** filled by the owner in the HackQuest form (not stored in this repository)
+**Contact for prize:** filled by the owner in the HackQuest form
+**Codebase (public):** https://github.com/BlindGuard8888/Blind-guard
+**Hosted demo:** https://blindguard8888.github.io/Blind-guard/
 **Contract v12 (BSC testnet, chain 97; factory 0x11c5fabe3f31b3549d8a90a857c90986b712f096, BoundSpendRouter 0x229ed252d54412139d37bc2ecc106c94acbdf4e9, OwnerMultisig sample 0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c; Sourcify exact_match all 4, matchIds 64254559/64254624/64254633/64254642; BscScan testnet verified for all 4 (evidence: `evidence/bscscan-v12-verification.md`)):** 0x107f59483Dd816CFa36797527704c74c22373F61 (https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61)
 **Token:** ERC-7984 cUSDCMock `0xbD875FBC6048461f703691793049Da082CeF9e78` (BSC testnet, chain 97)
-**Video pitch (≤3 min, file v12 đã render 144.5s, narration 202+96 — chờ upload):** [CẦN NGƯỜI DÙNG CUNG CẤP: video URL sau khi upload]
-**X thread:** [CẦN NGƯỜI DÙNG CUNG CẤP: X post URL sau khi đăng thread]
+**Video:** https://x.com/NgocNguyen58882/status/2137993441003118846 (final v14 videos to be recorded against the frozen v14 web build)
+**X post:** https://x.com/NgocNguyen58882/status/2137993441003118846
 
-**Version note:** v12 above is the deployed on-chain contract (factory 0x11c5fabe3f31b3549d8a90a857c90986b712f096), owner = OwnerMultisig 2-of-3 sample `0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c`. Historical v11/v10/v9/v8/v7/v6 in deployment records; historical v6: `0x13bbf3e0fe1b4f698f988abf4fe8b94514d5fd28`.
+**Version note:** v14 is the submission version (vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362`, router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13; 224 contract + 96 frontend tests). v12 below is a historical milestone (factory 0x11c5fabe3f31b3549d8a90a857c90986b712f096), owner = OwnerMultisig 2-of-3 sample `0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c`. Historical v11/v10/v9/v8/v7/v6 in deployment records; historical v6: `0x13bbf3e0fe1b4f698f988abf4fe8b94514d5fd28`.
 
 ## Privacy problem
 On 24 Dec 2026 the ButterSwap Router V3 exploit reportedly drained roughly $3.2M (per Blockaid reporting; source below)
@@ -51,7 +51,7 @@ transaction conditions, DeFi-compatible by design.
 - $40 pull to whitelisted spender settles real cUSDCMock (swap execution outside BlindGuard; v12 smoke tx, gasUsed 1,861,306): 0xc1b39836c3e180b53dcad267b82575b50fb51181339d3abc6de973c5e883f31a
 - $900 Butter-style drain blocked, zero moved (v12 smoke tx, gasUsed 1,784,605): 0x50ffbed300d6a396f88c6ca3690058cadae52dd1737c662dcec39f713dc29605
 - Frozen $10 spend blocked, zero moved, generic Activity event (v12 smoke tx, gasUsed 1,784,605): 0x11da54c10bf44e059dacfa71652814db86c9778897762acdde38eb0e772f8109
-- 202 contract + 96 frontend tests pass; coverage 87.16% line / 88.35% statement BlindGuard.sol re-measured on v11, not re-measured on v12 (v11 coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal v11 suite 192/192); 1,200-op v11 long fuzz (seed 900011, 0 violations) + 18,600 historical pre-v6 fuzz ops with 0 invariant violations; v11 targeted mutation 5/5 killed + historical pre-v6 mutation 20/20 (fuzz/mutation not re-run for v12); v12 vault/factory/router/multisig live, Sourcify exact_match + BscScan testnet verified all 4 (evidence: `evidence/bscscan-v12-verification.md`; historical v11/v10/v9/v6/v5/v4); auditor grant/decrypt/revoke proven onchain on v6 (EVIDENCE.md); frontend live mode uses the Zama SDK for
+- 224 contract + 96 frontend tests pass on v14 (logs in evidence/test-output-v14.txt and evidence/frontend-test-output-v14.txt); coverage 87.16% line / 88.35% statement BlindGuard.sol measured on v11, not re-measured on v14 (v11 coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal v11 suite 192/192); 1,200-op v11 long fuzz (seed 900011, 0 violations) + 18,600 historical pre-v6 fuzz ops with 0 invariant violations; v11 targeted mutation 5/5 killed + historical pre-v6 mutation 20/20 (fuzz/mutation not re-run for v12); v12 vault/factory/router/multisig live, Sourcify exact_match + BscScan testnet verified all 4 (evidence: `evidence/bscscan-v12-verification.md`; historical v11/v10/v9/v6/v5/v4); auditor grant/decrypt/revoke proven onchain on v6 (EVIDENCE.md); frontend live mode uses the Zama SDK for
   browser encrypt/decrypt and shield/unshield.
 
 ## Honest limitations

@@ -1,14 +1,14 @@
 # BlindGuard — slide deck (HackQuest submission)
 
 Short deck, 8 slides. Export to PDF/PPTX or paste into Google Slides.
-Fill the [CẦN NGƯỜI DÙNG CUNG CẤP: ...] fields before submitting (demo/GitHub/video URLs not known yet — do not invent them). Live contract is **v12** `0x107f59483Dd816CFa36797527704c74c22373F61` (historical v11/v10/v9/v5/v4 in repo evidence). Hosted demo pending — [CẦN NGƯỜI DÙNG CUNG CẤP: ...] fields remain; frontend default addresses are synced to v12 (vault/factory/router/multisig; 96/96 tests, build successful). Factory 0x11c5fabe3f31b3549d8a90a857c90986b712f096 is deployed; judges can create their own vault. Sourcify exact_match all 4 v12 contracts; BscScan testnet verified for all 4 (evidence: `evidence/bscscan-v12-verification.md`).
+Submission version **v14** vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362` (router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13; 224 contract + 96 frontend tests). Demo: https://blindguard8888.github.io/Blind-guard/ · GitHub: https://github.com/BlindGuard8888/Blind-guard · X: https://x.com/NgocNguyen58882/status/2137993441003118846. Historical v12/v11/v10/v9/v5/v4 in repo evidence.
 
 ---
 
 ## 1. BlindGuard 🛡️
 **Approvals you can't read. Limits attackers can't read at rest — probing gets only a binary pass/fail oracle.**
 Confidential approval firewall · Zama track, BNB Privacy Hackathon
-Team: [CẦN NGƯỜI DÙNG CUNG CẤP: team name] · [CẦN NGƯỜI DÙNG CUNG CẤP: member names]
+Team: filled by the owner in the HackQuest form
 
 ## 2. The problem — ButterSwap, 24 Dec 2026
 - Router bug reportedly drained ~$3.2M reportedly (per Blockaid reporting; source below) through **standing unlimited approvals**
@@ -48,8 +48,8 @@ Remove encryption and the product collapses into a readable public allowance. Ol
 - ✅ $40 pull to whitelisted spender settles real cUSDCMock (swap execution outside BlindGuard; v12 smoke, gasUsed 1,861,306) — tx 0xc1b39836c3e180b53dcad267b82575b50fb51181339d3abc6de973c5e883f31a
 - ⛔ $900 Butter-style drain blocked, 0 moved (v12 smoke, gasUsed 1,784,605) — tx 0x50ffbed300d6a396f88c6ca3690058cadae52dd1737c662dcec39f713dc29605
 - ⛔ Frozen $10 blocked, 0 moved, generic Activity event (v12 smoke, gasUsed 1,784,605) — tx 0x11da54c10bf44e059dacfa71652814db86c9778897762acdde38eb0e772f8109
-- Demo: [CẦN NGƯỜI DÙNG CUNG CẤP: demo URL] · Code: [CẦN NGƯỜI DÙNG CUNG CẤP: GitHub URL] · Video: [CẦN NGƯỜI DÙNG CUNG CẤP: video URL]
-- 202 contract + 96 frontend tests pass · coverage 87.16% line / 88.35% statement BlindGuard.sol re-measured on v11, not re-measured on v12 · 1,200-op v11 long fuzz (seed 900011, 0 violations) + 18,600 historical pre-v6 fuzz ops, 0 violations · v11 targeted mutation 5/5 killed + historical pre-v6 mutation 20/20 (fuzz/mutation not re-run for v12) · v12+factory+bound router+multisig live, Sourcify exact_match all 4 (historical v11/v10/v9/v6/v5/v4) · auditor grant/decrypt/revoke proof onchain (v6)
+- Demo: https://blindguard8888.github.io/Blind-guard/ · Code: https://github.com/BlindGuard8888/Blind-guard · Video/X: https://x.com/NgocNguyen58882/status/2137993441003118846
+- 224 contract + 96 frontend tests pass on v14 · coverage 87.16% line / 88.35% statement BlindGuard.sol measured on v11, not re-measured on v14 · 1,200-op v11 long fuzz (seed 900011, 0 violations) + 18,600 historical pre-v6 fuzz ops, 0 violations · v11 targeted mutation 5/5 killed + historical pre-v6 mutation 20/20 (fuzz/mutation not re-run for v12) · v12+factory+bound router+multisig live, Sourcify exact_match all 4 (historical v11/v10/v9/v6/v5/v4) · auditor grant/decrypt/revoke proof onchain (v6)
 
 ## 7. Why it matters
 - Every DeFi user/agent with standing approvals is one router bug from zero

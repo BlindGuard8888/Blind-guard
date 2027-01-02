@@ -1,0 +1,159 @@
+BlindGuard v14 frontend tests — run 2027-01-02
+Command: cd frontend && npm test
+
+> blindguard-frontend@1.0.0 test
+> node --test test/*.test.ts
+
+▶ blindGuardAbi
+  ✔ exposes every function live.ts calls (1.823283ms)
+  ✔ no duplicate function names (0.411667ms)
+  ✔ encrypted inputs are bytes32 handle + bytes proof (1.733387ms)
+  ✔ encrypted state getters return bytes32 handles, views are view (4.227245ms)
+  ✔ all v12 custom errors are in the ABI for readable reverts (3.634117ms)
+  ✔ v12 sensitive-action queue functions have exact signatures (0.509553ms)
+  ✔ Activity event leaks timestamp only, no address/amount (0.358968ms)
+  ✔ removed relationship getters are absent (1.830383ms)
+✔ blindGuardAbi (17.521198ms)
+▶ erc20Abi (USDCMock)
+  ✔ has mint + balanceOf only (0.292088ms)
+✔ erc20Abi (USDCMock) (0.570164ms)
+▶ resolveFactoryAddress (VITE_FACTORY_ADDRESS)
+  ✔ unset/blank = disabled, no error (the shipped default) (3.486274ms)
+  ✔ valid address (trimmed) = configured (0.492418ms)
+  ✔ malformed non-blank = loud config error, still disabled (0.601391ms)
+  ✔ zero address = config error, still disabled (0.268663ms)
+  ✔ help text states no bytecode + operator setup steps (0.6141ms)
+✔ resolveFactoryAddress (VITE_FACTORY_ADDRESS) (8.656673ms)
+▶ blindGuardFactoryAbi
+  ✔ createVaultWithGuardian(address,address) returns address, nonpayable (0.482824ms)
+  ✔ factory event is generic Activity(timestamp), no addresses (0.572969ms)
+✔ blindGuardFactoryAbi (1.529382ms)
+▶ pickLatestVault (v11 rediscovery)
+  ✔ newest vault in page wins (0.536084ms)
+  ✔ empty/malformed/zero -> null (0.290485ms)
+✔ pickLatestVault (v11 rediscovery) (1.433949ms)
+▶ ephemeralIdentityWarning (v11 one-time identity)
+  ✔ distinct spender/recipient produces honest warning (0.637676ms)
+  ✔ same address rejected (0.517596ms)
+✔ ephemeralIdentityWarning (v11 one-time identity) (3.432494ms)
+▶ my-vault persistence + active selection
+  ✔ storage key is versioned (0.749172ms)
+  ✔ serialize/parse round-trip (0.49438ms)
+  ✔ garbage / wrong chain / zero vault -> null (shared fallback) (0.267371ms)
+  ✔ my vault wins by default, shared when preferMine=false or no record (0.292018ms)
+✔ my-vault persistence + active selection (61.369271ms)
+▶ confirmCreateVaultMessage
+  ✔ echoes factory/token/owner + consequence + clipboard warning (0.431487ms)
+  ✔ isZeroAddress (0.201011ms)
+✔ confirmCreateVaultMessage (0.797946ms)
+▶ fix 2912 frontend
+  ✔ (1) own vault is REQUIRED, shared vault inspect-only (1.733669ms)
+  ✔ (2) reverted receipts never pass as success (1.544064ms)
+  ✔ (3) timelock execute/cancel UI + ABI (0.535793ms)
+  ✔ (4) auditor grant excludes balance everywhere (0.775933ms)
+  ✔ (5) no one-time key generation in UI (0.387872ms)
+  ✔ (6) .env.example points at v12 (0.231086ms)
+  ✔ (7) $120 cap uses period-aware functions (0.616264ms)
+  ✔ (8) stored vault re-verification (0.534151ms)
+✔ fix 2912 frontend (8.383063ms)
+▶ config defaults
+  ✔ chain id is BSC testnet 97 (1.39444ms)
+  ✔ default BlindGuard address is the deployed v12 (0.253049ms)
+  ✔ default RPC is the BSC testnet publicnode endpoint (1.713899ms)
+  ✔ explorer is BscScan testnet (0.242723ms)
+  ✔ token/registry addresses are well-formed and distinct (1.750183ms)
+  ✔ USD is 6-decimal base units (0.238307ms)
+  ✔ live mode configured for v12 default, not for empty/garbage (2.192216ms)
+✔ config defaults (76.329832ms)
+▶ address validation
+  ✔ accepts checksummed and lowercase addresses (0.682022ms)
+  ✔ rejects short, long, non-hex, unprefixed, non-string (0.427541ms)
+  ✔ parseAddress trims whitespace (1.084656ms)
+  ✔ parseAddress throws the user-facing message per field (0.780961ms)
+✔ address validation (3.741397ms)
+▶ chain-id guard (97 only)
+  ✔ chainIdToHex(97) is 0x61 (0.21348ms)
+  ✔ parseChainId reads eth_chainId hex and numbers (0.143095ms)
+  ✔ assertChainId passes on 97 (hex or number) (0.225287ms)
+  ✔ assertChainId refuses mainnet 56 and Ethereum 1 (0.183855ms)
+✔ chain-id guard (97 only) (1.048992ms)
+▶ spender-mismatch guard
+  ✔ passes when field matches connected wallet (any case) (0.212488ms)
+  ✔ passes when field is empty/invalid (not needed for spend) (0.101202ms)
+  ✔ throws when field names a different spender (0.099409ms)
+✔ spender-mismatch guard (0.557966ms)
+▶ amount parsing/formatting
+  ✔ dollarsToBase scales by 6 decimals (0.143806ms)
+  ✔ parseUsdAmount parses whole, fractional, $-prefixed (0.345648ms)
+  ✔ parseUsdAmount rejects negative, >6dp, empty, garbage (0.927279ms)
+  ✔ formatUsd renders base units as dollars/cents (0.24678ms)
+  ✔ parse/format round-trip (0.091988ms)
+✔ amount parsing/formatting (2.030122ms)
+▶ demo simulation (mirrors BlindGuard.sol semantics)
+  ✔ initial state: $1000 vault, $50/tx, $120/period (1.857484ms)
+  ✔ legit $40 spend passes and debits balance/spent (0.229033ms)
+  ✔ Butter-style $900 drain blocked by per-tx cap, state untouched (0.216665ms)
+  ✔ spend exactly at per-tx cap passes (4.119644ms)
+  ✔ slow-drain probing hits period cap: 50+50 ok, third 50 blocked (0.410435ms)
+  ✔ spend above balance blocked even under caps (0.276114ms)
+  ✔ frozen policy blocks everything until unfrozen (0.118818ms)
+  ✔ invalid amounts rejected without mutating state (0.457296ms)
+  ✔ reset restores vault but keeps slider-chosen caps (0.671226ms)
+✔ demo simulation (mirrors BlindGuard.sol semantics) (8.811175ms)
+▶ phase-10 env-override + token() guards
+  ✔ default v6 (any case) is not an override; v4/garbage handling (0.214391ms)
+  ✔ override warning names both addresses; null for default (0.312858ms)
+  ✔ assertTokenMatches passes expected cUSDCMock any case (0.602112ms)
+  ✔ assertTokenMatches aborts on wrong/missing token with clear message (0.31984ms)
+✔ phase-10 env-override + token() guards (1.654309ms)
+▶ phase-10 EIP-55 checksum validation
+  ✔ exact checksummed input passes and is returned (0.310035ms)
+  ✔ all-lowercase (no checksum) accepted, returned checksummed for echo (0.136114ms)
+  ✔ mixed-case bad checksum rejected, not silently fixed (0.366229ms)
+  ✔ garbage still gets the enter-address message (0.811166ms)
+✔ phase-10 EIP-55 checksum validation (1.829912ms)
+▶ phase-10 confirm-dialog copy
+  ✔ setPolicy echoes full address, caps, expiry, consequence, clipboard warning (1.256082ms)
+  ✔ grantAuditor warns irrevocable handles + NO balance (includeBalance=false) (0.576835ms)
+  ✔ freeze/revoke echo address + front-run consequence (0.21322ms)
+  ✔ sourcifyUrl is chain-97 contract page (0.115413ms)
+  ✔ demo attacker event identical regardless of outcome (no result leak) (0.175243ms)
+✔ phase-10 confirm-dialog copy (2.571193ms)
+▶ v10 frontend abi
+  ✔ abi has v10 queued policy/withdraw/cooldown functions (0.986439ms)
+✔ v10 frontend abi (2.2953ms)
+▶ v11 metadata-minimized frontend
+  ✔ only generic Activity events, no relationship getters (2.131495ms)
+  ✔ one-time identity + vault rediscovery helpers (0.710435ms)
+✔ v11 metadata-minimized frontend (5.976717ms)
+▶ v12 defaults (deployment-v12.json)
+  ✔ vault/factory/router/multisig/guardian are the v12 addresses (1.089513ms)
+  ✔ no v11 default address remains in src/env/index (0.699518ms)
+  ✔ .gitignore excludes .v12/ and wallets.json (0.296204ms)
+✔ v12 defaults (deployment-v12.json) (66.449925ms)
+▶ v12 sensitive-action queue
+  ✔ ABI has queue/execute + factory allowedToken (1.263704ms)
+  ✔ buildSensitiveAction zeroes unused fields per kind (1.198937ms)
+  ✔ confirm copy is honest: queue changes nothing, no true cancel (0.348452ms)
+  ✔ stored queue params round-trip only for same vault+kind (0.560631ms)
+  ✔ UI buttons exist and are wired; owner-only on shared vault (0.741721ms)
+  ✔ unfreeze/grant route through the queue under a timelock (0.271386ms)
+✔ v12 sensitive-action queue (5.048496ms)
+▶ v8 frontend guards
+  ✔ sanity rejects capPerTx>capPeriod, zero, short period (1.274309ms)
+  ✔ token whitelist only cUSDCMock (0.268533ms)
+  ✔ max loss = min(global, sum period) (0.30694ms)
+  ✔ abi has v8 functions and v11 generic factory Activity (59.702834ms)
+✔ v8 frontend guards (65.455426ms)
+▶ v9 frontend abi
+  ✔ abi has v9 timelock/cooldown/rotate functions (1.023674ms)
+✔ v9 frontend abi (2.363572ms)
+ℹ tests 96
+ℹ suites 24
+ℹ pass 96
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1974.506014
+EXIT:0

@@ -1,13 +1,13 @@
 # BlindGuard — Confidential Approval Firewall
 
-> **$40 passes, $900 is blocked at $0 — and nobody can see the limit.**
+> **$40 passes, $900 is blocked at $0 — and outsiders cannot see the limit.**
 
 **▶ Live demo (one click, REAL transactions, no wallet, no coins): https://blindguard8888.github.io/Blind-guard/**
 · [Video demo (2:55, 174.5s)](evidence/blindguard-v12-web-live-demo.mp4)
 · [X post with video](https://x.com/NgocNguyen58882/status/2137993441003118846)
 · [HackQuest — BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon)
-· [Vault on BscScan](https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61)
-· [Factory on BscScan](https://testnet.bscscan.com/address/0x11c5fabe3f31b3549d8a90a857c90986b712f096)
+· [Vault v14 on BscScan](https://testnet.bscscan.com/address/0xffa0ea96500e6b51ead2e5c7a5e3927aee100362)
+· [Factory v13 on BscScan](https://testnet.bscscan.com/address/0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542)
 
 Live mode creates throwaway wallets in your browser, a capped testnet-only
 sponsor pays their gas, and sends real BSC-testnet transactions: create vault
@@ -29,18 +29,18 @@ self-chosen safety target **23:59 UTC, 14 Jan 2027**, ahead of the published dea
 
 ## Evidence (60-second proof path)
 
-[![Tests](https://img.shields.io/badge/tests-202%20contract%20%2B%2096%20frontend%20passing-brightgreen)](evidence/test-output.txt)
-[![Coverage](https://img.shields.io/badge/BlindGuard.sol-87.16%25%20line%20(v11%20measured%2C%20not%20re-measured%20on%20v12)-brightgreen)](evidence/coverage.txt)
-[![BSC testnet v12](https://img.shields.io/badge/BSC%20testnet-v12%20live-yellow)](https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61)
+[![Tests](https://img.shields.io/badge/tests-224%20contract%20%2B%2096%20frontend%20passing-brightgreen)](evidence/test-output-v14.txt)
+[![Coverage](https://img.shields.io/badge/BlindGuard.sol-87.16%25%20line%20(v11%20measured%2C%20not%20re-measured%20on%20v14)-brightgreen)](evidence/coverage.txt)
+[![BSC testnet v14](https://img.shields.io/badge/BSC%20testnet-v14%20live-yellow)](https://testnet.bscscan.com/address/0xffa0ea96500e6b51ead2e5c7a5e3927aee100362)
 
 
-1. **Live contract v12 + factory `0x11c5fabe3f31b3549d8a90a857c90986b712f096` + bound router `0x229ed252d54412139d37bc2ecc106c94acbdf4e9` + OwnerMultisig sample `0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c` (live demo: https://blindguard8888.github.io/Blind-guard/):** [`0x107f59483Dd816CFa36797527704c74c22373F61`](https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61) (BSC testnet; Sourcify exact_match all 4, matchIds 64254559/64254624/64254633/64254642; BscScan testnet verified for all 4 (evidence: `evidence/bscscan-v12-verification.md`); smoke: legit $40 pass moved $40 tx `0xc1b39836c3e180b53dcad267b82575b50fb51181339d3abc6de973c5e883f31a` gasUsed 1,861,306, $900 drain blocked moved $0 tx `0x50ffbed300d6a396f88c6ca3690058cadae52dd1737c662dcec39f713dc29605` gasUsed 1,784,605, frozen $10 blocked moved $0 tx `0x11da54c10bf44e059dacfa71652814db86c9778897762acdde38eb0e772f8109` gasUsed 1,784,605; historical v11 `0xc6D85CF770e5b375195424330973A3DeD1e503A5`, v5 `0x8f0fe980d5b2f08317a40b26d873776f83f753ad`, v4 `0x2303290061ea14ccec8094eab7cc79726895445c`)
+1. **Submission version v14 (silent duress) vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362` + router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13 `0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542`; historical live contract v12 + factory `0x11c5fabe3f31b3549d8a90a857c90986b712f096` + bound router `0x229ed252d54412139d37bc2ecc106c94acbdf4e9` + OwnerMultisig sample `0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c` (live demo: https://blindguard8888.github.io/Blind-guard/):** [`0x107f59483Dd816CFa36797527704c74c22373F61`](https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61) (BSC testnet; Sourcify exact_match all 4, matchIds 64254559/64254624/64254633/64254642; BscScan testnet verified for all 4 (evidence: `evidence/bscscan-v12-verification.md`); smoke: legit $40 pass moved $40 tx `0xc1b39836c3e180b53dcad267b82575b50fb51181339d3abc6de973c5e883f31a` gasUsed 1,861,306, $900 drain blocked moved $0 tx `0x50ffbed300d6a396f88c6ca3690058cadae52dd1737c662dcec39f713dc29605` gasUsed 1,784,605, frozen $10 blocked moved $0 tx `0x11da54c10bf44e059dacfa71652814db86c9778897762acdde38eb0e772f8109` gasUsed 1,784,605; historical v11 `0xc6D85CF770e5b375195424330973A3DeD1e503A5`, v5 `0x8f0fe980d5b2f08317a40b26d873776f83f753ad`, v4 `0x2303290061ea14ccec8094eab7cc79726895445c`)
 2. **Drain blocked onchain (v12 smoke above; historical v6):** [$900 Butter replay moved $0](https://testnet.bscscan.com/tx/0xb8162d19dc30c7008e7bc52288bed83ea405f7d1851f3dddca17279eb5ef319b) vs [$40 pull to whitelisted spender settled; swap execution is outside BlindGuard](https://testnet.bscscan.com/tx/0x81973145b34e52376e7bc6f0aba7ec6a6f5d1bf308889f133291d04817be3c7a)
-3. **202 contract tests + 96 frontend tests; coverage 87.16% line / 88.35% statement BlindGuard.sol was re-measured on v11 and not re-measured on v12 (v11 coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal v11 suite 192/192)** — verbatim contract output in [`evidence/test-output.txt`](evidence/test-output.txt), verbatim frontend output in [`evidence/frontend-test-output.txt`](evidence/frontend-test-output.txt), coverage in [`evidence/coverage.txt`](evidence/coverage.txt); test suites mapped to what they prove in [`EVIDENCE.md`](EVIDENCE.md) (128 pre-phase-8 tests mapped individually; phase-8/9 tests listed by title in EVIDENCE.md/TEST-REPORT.md)
+3. **224 contract tests + 96 frontend tests (v14); coverage 87.16% line / 88.35% statement BlindGuard.sol was measured on v11 and not re-measured on v14 (v11 coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal v11 suite 192/192)** — verbatim v14 contract output in [`evidence/test-output-v14.txt`](evidence/test-output-v14.txt), verbatim v14 frontend output in [`evidence/frontend-test-output-v14.txt`](evidence/frontend-test-output-v14.txt), coverage in [`evidence/coverage.txt`](evidence/coverage.txt); test suites mapped to what they prove in [`EVIDENCE.md`](EVIDENCE.md) (128 pre-phase-8 tests mapped individually; phase-8/9 tests listed by title in EVIDENCE.md/TEST-REPORT.md)
 4. **Proof sheet + final video:** [`evidence/proof-sheet.html`](evidence/proof-sheet.html) · [`evidence/blindguard-v12-web-live-demo.mp4`](evidence/blindguard-v12-web-live-demo.mp4) (174.5s, 2:55, under the 3-minute limit; real web interface, real testnet transactions) · [X post with video](https://x.com/NgocNguyen58882/status/2137993441003118846)
 5. **Rerun:** see [Reproduce](#reproduce) — contracts `npm ci && npm test` (~2 min), frontend `npm ci && npm test && npm run build && npm run dev`
 
-**Version note:** v12 above is the deployed on-chain contract (factory 0x11c5fabe3f31b3549d8a90a857c90986b712f096), owner = OwnerMultisig 2-of-3 sample `0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c`, timelock 3600s + probe cooldown 3600s enabled. Historical v11/v10/v9/v8/v7/v6 in deployment records (`contracts/deployment-v11.json` etc.); historical v6: `0x13bbf3e0fe1b4f698f988abf4fe8b94514d5fd28`. Test-count history: v9 181 contract + 76 frontend, v10 186 + 77, v11 192 + 78, v12 202 + 96. Sourcify exact_match is documented for all 4 v12 contracts (matchIds 64254559/64254624/64254633/64254642); BscScan testnet verified for all 4 (evidence: `evidence/bscscan-v12-verification.md`); Sourcify status for historical v11 is not claimed in this pack (no v11 matchId/receipt recorded here).
+**Version note:** v14 is the submission version (vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362`, router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13). v13 sealed freeze and v12 below are historical milestones, untouched on-chain. The shared inspect-only vault in the web UI remains the v12 multisig vault; JUDGE MODE creates a fresh vault through the v13 factory. Historical v11/v10/v9/v8/v7/v6 in deployment records (`contracts/deployment-v11.json` etc.); historical v6: `0x13bbf3e0fe1b4f698f988abf4fe8b94514d5fd28`. Test-count history: v9 181 contract + 76 frontend, v10 186 + 77, v11 192 + 78, v12 202 + 96, v13 205 + 96, v14 224 + 96. Sourcify exact_match is documented for all 4 v12 contracts (matchIds 64254559/64254624/64254633/64254642); BscScan testnet verified for all 4 (evidence: `evidence/bscscan-v12-verification.md`); Sourcify status for historical v11 is not claimed in this pack (no v11 matchId/receipt recorded here).
 
 ## The problem: ButterSwap, 24 Dec 2026
 
@@ -92,7 +92,7 @@ selective disclosure** (owner decrypt + expiring read-only auditor grants).
 contracts/contracts/BlindGuard.sol   FHE policy vault (ZamaMultiChainConfig)
 contracts/contracts/interfaces/      Minimal ERC-7984 interface (EIP-7984)
 contracts/contracts/mocks/           Local ERC-7984 test double (tests only)
-contracts/test/                     Hardhat FHEVM tests (202 passing; coverage 87.16% line / 88.35% statement BlindGuard.sol re-measured on v11, not re-measured on v12 (v11 coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal v11 suite 192/192))
+contracts/test/                     Hardhat FHEVM tests (224 passing on v14; coverage 87.16% line / 88.35% statement BlindGuard.sol measured on v11, not re-measured on v14 (v11 coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal v11 suite 192/192))
 contracts/scripts/deploy-and-smoke.ts BSC-testnet deploy + onchain smoke flow
 contracts/ignition/modules/          Deploy module (cUSDCMock wired)
 frontend/                            Vite DEMO simulation + LIVE Zama SDK mode
@@ -143,7 +143,7 @@ Node type-stripping), **npm >= 10**, and **~1 GB free disk** (measured
 No accounts, keys or funds needed for tests/demo; live mode is testnet-only.
 
 ```bash
-# Contracts — 202 tests, ~2 min
+# Contracts — 224 tests
 cd contracts && npm ci && npm test
 
 # Frontend — 96 tests, production build, then dev server
@@ -159,7 +159,7 @@ owner/demo result log — pass and block emit the identical event.
 
 - An injected browser wallet (e.g. MetaMask) with **testnet tBNB** for gas
   (BSC testnet faucet); USDCMock test tokens are mintable from the UI.
-- The frontend defaults are synced to BlindGuard **v12**: vault `0x107f59483Dd816CFa36797527704c74c22373F61`, factory `0x11c5fabe3f31b3549d8a90a857c90986b712f096`, BoundSpendRouter `0x229ed252d54412139d37bc2ecc106c94acbdf4e9`, OwnerMultisig `0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c` (in `frontend/src/config.ts` / `frontend/src/pure.ts`; 96/96 frontend tests, production build successful) — leave
+- The web UI leads with BlindGuard **v14** silent duress (vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362`, router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`). The shared inspect-only vault default remains the historical v12 multisig vault `0x107f59483Dd816CFa36797527704c74c22373F61`; JUDGE MODE creates a fresh vault through the v13 factory `0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542` (96/96 frontend tests, production build successful) — leave
   `VITE_BLINDGUARD_ADDRESS` blank/unset (see `frontend/.env.example`).
   Setting it to anything else shows a red OVERRIDE banner, and every write
   first verifies onchain that the contract's `token()` is the expected
@@ -174,9 +174,11 @@ owner/demo result log — pass and block emit the identical event.
   setPolicy/grantAuditor/freeze/revoke shows a confirm dialog echoing the
   full address, caps/expiry and consequence (clipboard-swap warning included).
 
-## Deployed on BSC testnet (chain 97) — live-contract evidence (v12 current)
+## Deployed on BSC testnet (chain 97) — live-contract evidence (v14 submission version)
 
-**BlindGuard v12 (current):** [`0x107f59483Dd816CFa36797527704c74c22373F61`](https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61)
+**BlindGuard v14 (submission version):** vault [`0xffa0ea96500e6b51ead2e5c7a5e3927aee100362`](https://testnet.bscscan.com/address/0xffa0ea96500e6b51ead2e5c7a5e3927aee100362), BoundSpendRouter `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13 `0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542`. Sourcify match vault 65125372 / router 65125388. Tests: 224 contract + 96 frontend (logs: `evidence/test-output-v14.txt`, `evidence/frontend-test-output-v14.txt`). See `V14-SILENT-DURESS.md`.
+
+**BlindGuard v12 (historical milestone):** [`0x107f59483Dd816CFa36797527704c74c22373F61`](https://testnet.bscscan.com/address/0x107f59483Dd816CFa36797527704c74c22373F61)
 (factory `0x11c5fabe3f31b3549d8a90a857c90986b712f096`, BoundSpendRouter `0x229ed252d54412139d37bc2ecc106c94acbdf4e9`, OwnerMultisig sample `0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c`; Sourcify exact_match all 4 — vault matchId 64254559, factory 64254624, router 64254633, multisig 64254642; BscScan testnet verified for all 4 (evidence: `evidence/bscscan-v12-verification.md`); smoke: legit $40 pass moved $40 tx `0xc1b39836c3e180b53dcad267b82575b50fb51181339d3abc6de973c5e883f31a` gasUsed 1,861,306, $900 drain blocked moved $0 tx `0x50ffbed300d6a396f88c6ca3690058cadae52dd1737c662dcec39f713dc29605` gasUsed 1,784,605, frozen $10 blocked moved $0 tx `0x11da54c10bf44e059dacfa71652814db86c9778897762acdde38eb0e772f8109` gasUsed 1,784,605; full tx list in `contracts/deployment-v12.json`; see `V12-HARDENING.md`). Historical v11 vault `0xc6D85CF770e5b375195424330973A3DeD1e503A5` (metadata-minimized milestone, 192+78 tests; see `V11-HARDENING.md`). Historical v9 vault `0x7881b4c1545e18791e549AF2f2b37Fa714C8d9B0` (Sourcify exact_match, matchId 63887740); historical v6 smoke in `contracts/deployment-v6.json`: shield $1,000, $40 pass, $900 blocked 0, empty-proof reuse reverted, freeze→re-policy stayed frozen→explicit unfreeze, auditor grant/decrypt/revoke, vault $940 decrypted). Historical v5 `0x8f0fe980d5b2f08317a40b26d873776f83f753ad` (phase-8, matchId 63876518).
 Historical v4 `0x2303290061ea14ccec8094eab7cc79726895445c` (phase-5 fixes, Sourcify matchId 63870000).
 Previous v3 `0x3d5735098b2f623398e0b713591572a4f5f0702c` (auditor selective disclosure, Sourcify matchId 63867321).
@@ -196,8 +198,7 @@ summarised in TEST-REPORT.md. Highlights, all verified by owner decryption:
 Redeploy/smoke scripts: `frontend/scripts/deploy-v3-smoke.mjs` and
 `frontend/scripts/smoke-onchain.mjs` (Zama SDK node transport; the Hardhat
 FHEVM plugin helpers do not support live BSC testnet encryption).
-Frontend live mode defaults are synced to the v12 addresses (vault/factory/router/multisig;
-`VITE_BLINDGUARD_ADDRESS` overrides); hosted-demo placeholders remain.
+Frontend live mode: shared inspect-only vault is the historical v12 multisig vault; JUDGE MODE creates a fresh vault via the v13 factory (`VITE_BLINDGUARD_ADDRESS` overrides). Hosted demo: https://blindguard8888.github.io/Blind-guard/
 
 ## Honest limitations
 
@@ -215,7 +216,7 @@ Frontend live mode defaults are synced to the v12 addresses (vault/factory/route
   Rotate caps/spent handles via re-policy before relying on an ex-auditor/re-scope role change (re-policy after revoke/re-scope, before granting a replacement auditor). Auditor balance view is vault-wide, so balance deltas can reveal aggregate other-spender activity even though caps/spent are scoped.
 - Frontend has two clearly labelled modes: a local DEMO simulation (attack
   replay, no wallet) and LIVE mode with real Zama SDK browser
-  encrypt/decrypt + shield/unshield against the deployed contract (v12 live; frontend defaults synced to v12, see above)
+  encrypt/decrypt + shield/unshield against the deployed contracts (v14 submission version; shared inspect-only vault is historical v12, see above)
   (default; `VITE_BLINDGUARD_ADDRESS` override is banner-flagged and
   token()-checked before every write).
 - Indexing: we deliberately do not use Goldsky Turbo Pipelines (requires a

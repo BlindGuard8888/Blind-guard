@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>BlindGuard — Confidential Approval Firewall</title>
-<meta name="description" content="BlindGuard — $40 passes, $900 is blocked at $0 — and nobody can see the limit. Encrypted spending policies on BNB Smart Chain testnet with Zama FHE." />
+<meta name="description" content="BlindGuard — $40 passes, $900 is blocked at $0 — and outsiders cannot see the limit. Encrypted spending policies on BNB Smart Chain testnet with Zama FHE." />
 <link rel="icon" type="image/webp" href="./logo.webp" />
 <meta property="og:title" content="BlindGuard — Confidential Approval Firewall" />
-<meta property="og:description" content="$40 passes, $900 is blocked at $0 — and nobody can see the limit. One click runs a real BSC-testnet lifecycle — no wallet, no coins." />
+<meta property="og:description" content="$40 passes, $900 is blocked at $0 — and outsiders cannot see the limit. One click runs a real BSC-testnet lifecycle — no wallet, no coins." />
 <meta property="og:image" content="https://blindguard8888.github.io/Blind-guard/logo.webp" />
 <link rel="stylesheet" href="/src/style.css" />
 </head>
@@ -29,9 +29,9 @@
   <div class="hero-copy">
   <div class="eyebrow">Confidential approval firewall · Zama FHE</div>
   <h1>Approvals you can&rsquo;t read.<br /><span class="gold">Limits attackers can&rsquo;t read.</span></h1>
-  <p class="hero-oneliner"><b>$40 passes, $900 is blocked at $0 — and nobody can see the limit.</b></p>
+  <p class="hero-oneliner"><b>$40 passes, $900 is blocked at $0 — and outsiders cannot see the limit.</b></p>
   <p class="muted">Silent Duress: the same wallet and spend function. A normal code spends normally. A duress code settles only a small decoy, auto-freezes the main funds, and alerts the guardian — all encrypted.</p>
-  <ul class="points hero-points"><li>Your spending limits stay <b>encrypted onchain</b> (Zama FHE).</li><li>The contract checks every pull <b>without decrypting</b> the limit.</li><li>A hacked router pulling $900 is <b>blocked at exactly $0</b>.</li><li>The attacker never learns how close the limit was.</li></ul>
+  <ul class="points hero-points"><li>Your spending limits stay <b>encrypted onchain</b> (Zama FHE).</li><li>The contract checks every pull <b>without decrypting</b> the limit.</li><li>A hacked router pulling $900 is <b>blocked at exactly $0</b>.</li><li>The attacker does not learn the exact limit — only a binary pass/block outcome.</li></ul>
   <div class="badge" id="liveModeBadge">Zama FHE · BNB Smart Chain Testnet (chain 97) · ERC-7984 cUSDCMock settlement</div>
   <div class="hero-cta">
     <a class="cta primary" href="#judge"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Run the real lifecycle — no wallet, no coins</a>
@@ -39,15 +39,15 @@
   </div>
   </div>
   <div class="hero-art">
-    <img class="hero-logo" src="./logo.webp" alt="BlindGuard logo — a shield guarding a covered eye: the policy executes, nobody sees the numbers" width="300" height="300" />
-    <div class="hero-art-note"><b>$40 passes · $900 blocked at $0</b><span>Same generic public event. The limit is never revealed.</span></div>
+    <img class="hero-logo" src="./logo.webp" alt="BlindGuard logo — a shield guarding a covered eye: the policy executes, outsiders do not see the numbers" width="300" height="300" />
+    <div class="hero-art-note"><b>$40 passes · $900 blocked at $0</b><span>Same generic public event. The exact limit is not revealed to outsiders.</span></div>
   </div>
   </div>
 
   <div class="gate" aria-label="BlindGuard approval firewall: a 40 dollar pull passes through the encrypted policy wall, a 900 dollar drain bounces off at zero">
     <span class="packet packet-ok" aria-hidden="true">$40</span>
     <span class="packet packet-bad" aria-hidden="true">$900</span>
-    <div class="gate-head"><span class="gate-kicker">THE APPROVAL FIREWALL</span><b>Every pull hits the wall first. The wall never shows its numbers.</b></div>
+    <div class="gate-head"><span class="gate-kicker">THE APPROVAL FIREWALL</span><b>Every pull hits the wall first. The wall does not show its numbers to outsiders.</b></div>
     <div class="gate-grid">
       <div class="gate-col gate-in">
         <span class="gate-label">INCOMING PULLS</span>
@@ -72,8 +72,8 @@
     </div>
     <div class="gate-roles">
       <div><b class="gold-t">Owner</b><span>sets the policy, encrypted, before funds move</span></div>
-      <div><b class="red-t">Spender</b><span>can pull, can never read the limit it is checked against</span></div>
-      <div><b class="cyan-t">Auditor</b><span>reads caps and spent only — never the balance</span></div>
+      <div><b class="red-t">Spender</b><span>can pull, cannot read the limit it is checked against</span></div>
+      <div><b class="cyan-t">Auditor</b><span>reads caps and spent only — not the balance</span></div>
     </div>
     <p class="gate-note">Publicly, pass and block emit the identical generic event. An attacker cannot tell which limit stopped them, or how close they were.</p>
   </div>
@@ -139,9 +139,9 @@
   </section>
   <section class="card" id="how">
     <div class="sec-head"><span class="sec-no">04</span><div><h2>How BlindGuard works — in 30 seconds</h2>
-    <p class="muted">The spending limit stays encrypted on-chain. The contract checks the request against the encrypted limit without ever seeing the real number. If the request is over the limit, it transfers exactly 0. Outsiders only see that the transaction was blocked.</p></div></div>
+    <p class="muted">The spending limit stays encrypted on-chain. The contract checks the request against the encrypted limit without seeing the real number. If the request is over the limit, it transfers exactly 0. Outsiders only see that the transaction was blocked.</p></div></div>
     <div class="steps">
-      <div class="step"><span class="step-no">1</span><h3>Policy is encrypted</h3><p>Caps, spent, balance: all FHE ciphertexts. Nobody can read them — not even to probe them.</p></div>
+      <div class="step"><span class="step-no">1</span><h3>Policy is encrypted</h3><p>Caps, spent, balance: all FHE ciphertexts. Outsiders cannot read them; the owner, and a granted auditor within scope, can decrypt what they are granted.</p></div>
       <div class="step"><span class="step-no">2</span><h3>Contract checks ciphertext</h3><p>Encrypted amount vs encrypted caps, compared homomorphically. No decryption. No oracle. No trusted server.</p></div>
       <div class="step"><span class="step-no">3</span><h3>Pass and block look identical</h3><p>Same generic <code>Activity</code> event either way. The attacker cannot tell which limit stopped them.</p></div>
       <div class="step"><span class="step-no">4</span><h3>Owner stays in control</h3><p>Panic freeze · guardian · 2-of-3 multisig · timelock · expiring policies · scoped read-only auditor.</p></div>

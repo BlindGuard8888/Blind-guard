@@ -1,0 +1,658 @@
+
+> blindguard-contracts@1.0.0 test:coverage
+> hardhat test --coverage
+
+
+Warning: This declaration has the same name as another declaration.
+   --> ./contracts/BlindGuard.sol:382:9:
+    |
+382 |         euint64 capPerTx,
+    |         ^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+    --> ./contracts/BlindGuard.sol:1359:5:
+     |
+1359 |     function capPerTx(address spender) external view returns (euint64) {
+     |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning: This declaration has the same name as another declaration.
+   --> ./contracts/BlindGuard.sol:383:9:
+    |
+383 |         euint64 capPeriod,
+    |         ^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+    --> ./contracts/BlindGuard.sol:1363:5:
+     |
+1363 |     function capPeriod(address spender) external view returns (euint64) {
+     |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Compiled 12 Solidity files with solc 0.8.27 (evm target: cancun)
+
+Running Solidity tests
+
+
+Running node:test tests
+
+  BlindGuard (ERC-7984 settlement)
+    1) legit spend settles real ERC-7984 tokens; Butter drain moves zero (592ms)
+    ✔ period cap stops slow-drain probing under the per-tx cap (1655ms)
+    ✔ non-whitelisted attacker reverts; freeze settles zero; revoke reverts (NoPolicy) (562ms)
+    ✔ owner withdraw settles tokens back to owner; non-owner cannot (356ms)
+
+  BlindGuard access control, ACL denials, proofs, events
+    2) non-owner cannot call setPolicy (232ms)
+    ✔ non-owner cannot call freeze (284ms)
+    ✔ non-owner cannot call unfreeze (277ms)
+    ✔ non-owner cannot call revoke (274ms)
+    ✔ non-owner cannot call freezeAll (290ms)
+    ✔ non-owner cannot call unfreezeAll (282ms)
+    ✔ non-owner cannot call withdraw (315ms)
+    ✔ non-owner cannot call grantBalanceView (280ms)
+    ✔ non-owner cannot call grantAuditor (288ms)
+    ✔ non-owner cannot call revokeAuditor (281ms)
+    ✔ refreshAuditorView for unknown auditor reverts even for owner (182ms)
+    ✔ spender cannot decrypt period cap (212ms)
+    ✔ spender cannot decrypt cumulative spent (403ms)
+    ✔ spender cannot decrypt vault balance (394ms)
+    ✔ spender decrypts own lastResult; attacker cannot (409ms)
+    ✔ spender decrypts own lastTransferred; attacker cannot (414ms)
+    ✔ auditor is not shared lastResult/lastTransferred (caps/spent/balance only) (427ms)
+    ✔ input proof bound to another user cannot be replayed by the spender (357ms)
+    ✔ input proof bound to another contract cannot be used on BlindGuard (227ms)
+    ✔ cap input proof bound to non-owner cannot set policy even via owner call (310ms)
+    ✔ pass and block emit identical Activity shape (no outcome leak) (610ms)
+    ✔ management actions emit only generic Activity(timestamp) (404ms)
+    ✔ auditor grant/revoke emit only generic Activity(timestamp) (no scope/expiry leak) (205ms)
+
+  BlindGuard adversarial audit (phase 5)
+    ✔ A1 auditor churn frees slots and spends stay functional (bounded internal list) (883ms)
+    ✔ A2 expired auditors are pruned: slots freed after expiry churn (243ms)
+    ✔ A3 role separation: spender cannot be granted auditor (would read caps) (309ms)
+    ✔ A4 role separation: active auditor cannot be made a spender (371ms)
+    ✔ A5 token contract / guard itself cannot be spender or auditor (365ms)
+    ✔ A6 malicious token lying about transferred cannot wrap spent accounting (828ms)
+    ✔ A7 reentrancy: token callback into colluding router cannot double-spend period cap (414ms)
+    ✔ A8 re-policy resets stale lastResult/lastTransferred (529ms)
+    ✔ A9 owner can decrypt vault balance after spend/withdraw without extra grant tx (493ms)
+    ✔ A10 freezeAll/unfreezeAll emit the same generic Activity event (237ms)
+    ✔ A11 constructor rejects non-ERC7984 token (EOA / wrong contract)
+gas pass2=3801555 block2=3503118
+gas pass=3801591 block=3503106 diff=298485
+    ✔ A12 pass vs block: identical guard event and near-identical gas (1199ms)
+    ✔ A13 withdraw over balance clamps, spent untouched, later spend blocked by balance (728ms)
+    ✔ A14 spender replaying owner cap ciphertext as spend input is rejected (355ms)
+    ✔ A15 freeze front-run bound: spend landing before freeze still capped by period (866ms)
+
+  BlindGuard auditor selective disclosure
+    3) auditor decrypts granted caps/spent/balance, cannot move funds or manage (396ms)
+    ✔ active auditor sees new spent/balance handles after later spends (724ms)
+    ✔ revoke stops future handles; already-granted handle stays decryptable (ACL limit) (712ms)
+    ✔ expiry stops future handles and refresh (628ms)
+    ✔ scope isolation: auditor of router cannot decrypt router2 caps (345ms)
+    ✔ grant validation: zero/owner/past-expiry rejected, max 3 active auditors (343ms)
+    ✔ grant before policy exists; setPolicy shares new handles with active auditor (461ms)
+    ✔ refreshAuditorView by auditor re-shares current handles (238ms)
+    ✔ grantAuditor rejects zero spender; revoke unknown auditor rejects (209ms)
+    ✔ re-policy after auditor revoke rotates caps handles away from auditor (373ms)
+    ✔ auditor sees withdraw balance change while grant active (266ms)
+
+  BlindGuard auditor disclosure — extended
+    ✔ re-grant extends expiry without consuming a second auditor slot (422ms)
+    ✔ re-grant after revoke restores access to future handles (656ms)
+    ✔ re-grant after expiry restores access (420ms)
+    ✔ auditor expiry boundary: at expiry timestamp grant is already inactive (404ms)
+    ✔ max-3 slot is freed when an auditor grant expires (264ms)
+    ✔ re-scoping auditor to another spender cuts future handles of old scope (559ms)
+    ✔ auditor sees vault balance move from other spender, not their spent (534ms)
+    ✔ scoped policy revoked: auditor keeps old caps view, balance still updates (553ms)
+    ✔ two auditors with different scopes each see only their own policy (349ms)
+    ✔ auditor grant expiring does not affect owner or spender operation (423ms)
+    ✔ revoking an already-revoked auditor reverts (229ms)
+    ✔ before any grant, auditor decrypts nothing: period cap, spent, balance denied (365ms)
+    ✔ grant scoped to spender with no policy yet: balance only, caps after setPolicy (560ms)
+
+  BlindGuard amount boundaries + invariants
+    4) one base unit (0.000001) passes and is accounted exactly (364ms)
+    ✔ cap minus one base unit passes (405ms)
+    ✔ twice the per-tx cap blocked; spent, balances, lastTransferred invariant (476ms)
+    ✔ amount equal to whole vault but over cap moves zero, never partial (448ms)
+    ✔ caps above vault: spend exactly the vault passes, next base unit blocks (744ms)
+    ✔ spend above vault within caps settles zero, not a partial fill (448ms)
+    ✔ zero per-tx cap: one base unit blocked, zero amount passes (615ms)
+    ✔ zero period cap: one base unit blocked, zero amount passes (685ms)
+    ✔ both caps zero: policy exists but nothing can move (543ms)
+    ✔ per-tx cap above period cap: period cap is the binding limit (842ms)
+    ✔ uneven accumulation 49+49+22 lands exactly on period cap (1052ms)
+    ✔ blocked overshoot does not consume period headroom (1105ms)
+    ✔ blocked per-tx attempt does not consume period headroom (1074ms)
+    ✔ blocked huge attempt does not poison later legitimate spends (660ms)
+    ✔ deterministic 20-spend sequence matches a plaintext policy model exactly (5029ms)
+    ✔ caps at euint64 max: full-vault spend passes without wraparound (424ms)
+    ✔ period cap at euint64 max with normal per-tx cap accumulates safely (629ms)
+    ✔ amount 2^63 blocked under normal caps (407ms)
+    ✔ amount max-1 after prior spend cannot wrap the period check (673ms)
+    ✔ withdraw zero moves nothing and keeps vault intact (272ms)
+    ✔ withdraw exactly the whole vault empties it (279ms)
+    ✔ withdraw from never-shielded vault is graceful zero without reverting (phase 9) (203ms)
+    ✔ withdraw vault plus one base unit clamps to the vault balance (282ms)
+    ✔ topping up the vault after depletion re-enables in-policy spends (694ms)
+
+  BlindGuard edge cases + access control
+    5) exact per-tx cap passes; cap + 1 base unit blocked (358ms)
+    ✔ zero amount spend passes moving zero, spent unchanged (415ms)
+    ✔ many small spends accumulate to period cap then block (2938ms)
+    ✔ huge amount near euint64 max cannot wrap spent check (653ms)
+    ✔ setPolicy rejects zero spender and past expiry; non-owner cannot manage policy (473ms)
+    ✔ freeze settles zero (no revert), unfreeze restores without resetting spent (1169ms)
+    ✔ freezeAll settles zero for everyone (no revert); unfreezeAll restores (717ms)
+    ✔ revoke blocks; re-policy + explicit unfreeze reactivates with fresh spent (phase 9) (1046ms)
+    ✔ second spender policy is isolated from first (1201ms)
+    ✔ spender cannot decrypt caps; owner can (210ms)
+    ✔ withdraw partial then over-balance clamps to remaining (token safe-transfer) (612ms)
+    ✔ expired policy settles zero (no revert); re-policy restores spends (821ms)
+
+  BlindGuard fuzz (seeded sequence vs plaintext model)
+    6) seed 20261227: 150 random ops vs plaintext model (237ms)
+fuzz seed=20261228 ops=150 stats={"spend":59,"passed":4,"blocked":46,"reverted":9,"policy":21,"withdraw":14,"topup":8,"auditor":21,"freeze":10,"probe":6,"attacker":8} finalVault=2013999999 ownerBal=1566000001
+    ✔ seed 20261228: 150 random ops vs plaintext model (22612ms)
+fuzz seed=20261229 ops=150 stats={"spend":64,"passed":1,"blocked":54,"reverted":9,"policy":17,"withdraw":12,"topup":11,"auditor":9,"freeze":15,"probe":11,"attacker":3} finalVault=424000000 ownerBal=3800000000
+    ✔ seed 20261229: 150 random ops vs plaintext model (25029ms)
+
+  BlindGuard policy lifecycle + expiry
+    7) constructor rejects zero token; owner/token/MAX_AUDITORS/encrypted frozenAll defaults (210ms)
+    ✔ unknown address has no policy/auditor: zero encrypted handles, spend/refresh/revoke revert (213ms)
+    ✔ multiple spenders coexist and re-policy keeps each functional (no public spenders list) (992ms)
+    ✔ re-policy with lower caps replaces limits and resets spent (1004ms)
+    ✔ re-policy with higher caps and later expiry updates encrypted expiry (567ms)
+    ✔ re-policy while individually frozen stays frozen until explicit unfreeze; frozen spend settles zero (phase 9/v11) (869ms)
+    ✔ re-policy while freezeAll active settles zero until unfreezeAll (792ms)
+    ✔ freeze on unknown spender is preserved by later setPolicy and settles zero (phase 8/v11) (837ms)
+    ✔ revoke on unknown spender sets encrypted frozen flag and spend still reverts NoPolicy (239ms)
+    ✔ unfreeze does not reactivate a revoked policy (242ms)
+    ✔ freezeAll + revoke + unfreezeAll: revoked stays revoked, others recover (536ms)
+    ✔ freezing one of three spenders leaves the other two working (1069ms)
+    ✔ spenders share one vault: caps isolated, balance is the shared constraint (1157ms)
+    ✔ spend exactly at the expiry timestamp settles zero, lastResult false (v8 boundary, v11 no revert) (546ms)
+    ✔ spend one second after expiry settles zero, lastResult false (v11) (446ms)
+    ✔ setPolicy with expiry equal to block timestamp reverts InvalidExpiry (236ms)
+    ✔ freeze/unfreeze cannot revive an expired policy (578ms)
+    ✔ re-policy after expiry revives spender with fresh spent (1122ms)
+    ✔ owner cannot be a whitelisted spender (phase-8 role separation) (232ms)
+    ✔ owner withdraw bypasses freezeAll and individual freeze (304ms)
+    ✔ double freeze and double unfreeze are idempotent (711ms)
+    ✔ double freezeAll/unfreezeAll are idempotent and encrypted flag decrypts back (748ms)
+
+  BlindGuard mutation killers
+    8) expired auditor does not get fresh balance handle after owner withdraw (212ms)
+    ✔ partial token transfer: lastResult false, spent counts only what moved (470ms)
+
+  BlindGuard phase-8 re-audit
+    9) fee token: spent counts gross vault debit, period cap holds (564ms)
+    ✔ constructor rejects non-6-decimals token
+    ✔ constructor rejects token whose decimals() reverts
+    ✔ revoke + re-policy cycles keep spender functional after unfreeze (no public spenders list) (909ms)
+    ✔ freeze before first policy is preserved by setPolicy and settles zero (v11) (673ms)
+    ✔ setPolicy rejects owner as spender (195ms)
+    ✔ expired-but-active spender cannot audit any scope or be guardian until revoked; after revoke other scope only (665ms)
+    ✔ auditor balance disclosure is vault-wide, caps remain scoped (206ms)
+
+  BlindGuard phase-9 audit fixes
+    10) P9-1 requestSpend with empty proof reusing lastTransferred handle reverts EmptyProof (382ms)
+    ✔ P9-1 requestSpend with empty proof and zero handle reverts EmptyProof (no lastResult overwrite) (409ms)
+    ✔ P9-1 setPolicy with empty proof on either cap reverts EmptyProof (261ms)
+    ✔ P9-1 withdraw with empty proof reusing vault balance handle reverts EmptyProof (503ms)
+    ✔ P9-3 re-policy while frozen stays frozen until explicit unfreeze; frozen spend settles zero (spent still resets) (1033ms)
+    ✔ P9-3 re-policy after revoke stays frozen until explicit unfreeze; frozen spend settles zero (778ms)
+    ✔ P9-4 mock mirrors OZ ERC7984ZeroBalance for never-funded sender
+    ✔ P9-4 spend from never-shielded vault settles zero, emits generic Activity, no revert (782ms)
+    ✔ P9-4 withdraw from never-shielded vault is graceful zero, emits generic Activity (166ms)
+    ✔ P9-2 management reentrancy: setPolicy mid-spend reverts, spend settles once (519ms)
+    ✔ P9-2 management reentrancy: freeze mid-spend reverts, spend settles once (680ms)
+    ✔ P9-2 management reentrancy: unfreeze mid-spend reverts, spend settles once (848ms)
+    ✔ P9-2 management reentrancy: freezeAll mid-spend reverts, spend settles once (684ms)
+    ✔ P9-2 management reentrancy: unfreezeAll mid-spend reverts, spend settles once (463ms)
+    ✔ P9-2 management reentrancy: revoke mid-spend reverts, spend settles once (724ms)
+    ✔ P9-2 management reentrancy: grantAuditor mid-spend reverts, spend settles once (522ms)
+    ✔ P9-2 management reentrancy: revokeAuditor mid-spend reverts, spend settles once (518ms)
+    ✔ P9-2 management reentrancy: grantBalanceView mid-spend reverts, spend settles once (454ms)
+    ✔ P9-2 management reentrancy: refreshAuditorView mid-spend reverts, spend settles once (447ms)
+    ✔ P9-2 normal management flows unaffected outside spend (831ms)
+
+  BlindGuard v10 hardening, v11 semantics
+    11) timelock covers setPolicy and withdraw; freeze stays instant (397ms)
+    ✔ probe cooldown up to 7 days; shortening is timelocked (267ms)
+    ✔ plain revokeAuditor auto-rotates; updateCaps rotates spent; re-policy handles not shared (961ms)
+    ✔ queued withdraw from previous owner is stale after ownership transfer (413ms)
+    ✔ balance-handle allow cache and v11 period reset (re-anchors to triggering spend) keep decrypts correct (997ms)
+
+  BlindGuard v11 metadata-minimized
+    ✔ ABI has one generic Activity event and no relationship getters (167ms)
+    ✔ expiry/freeze are encrypted owner-decryptable state (277ms)
+    ✔ pass, cap-block and frozen-block share identical Activity log shape; frozen settles 0 (863ms)
+    ✔ expired policy settles 0 with generic event instead of PolicyExpired revert (401ms)
+    ✔ auditor grant/revoke emit only Activity; factory has no address event (187ms)
+
+  BlindGuard v7 features, v11 semantics (factory / global cap / period / ownership / guardian)
+    ✔ factory v11: createVault emits only generic Activity, vault owned by user, vaultsOfPage per-user registry, no VaultCreated/all-vault getters (134ms)
+    ✔ factory: vault is fully functional; invalid token reverts and registers nothing (735ms)
+    ✔ constructor: explicit owner_ wins over deployer; zero owner_ means deployer; token as owner reverts (191ms)
+    ✔ global cap unset: no global limit, globalSpent still accumulates across spenders (745ms)
+    ✔ global cap blocks across spenders; owner decrypts; auditor cannot decrypt global handles (1377ms)
+    ✔ setGlobalCap does not reset spent; lowering below spent fails closed; resetGlobalSpent re-arms; withdraw not counted (2088ms)
+    ✔ period reset v11: spent resets after duration, window re-anchors to triggering spend, expiry/period handles owner-decrypt only (1190ms)
+    ✔ period reset v11: multiple elapsed periods re-anchor to trigger, frozen spend settles 0/false and consumes reset, legacy policy never auto-resets (2028ms)
+    ✔ ownership v11: two-step transfer without pendingOwner getter, pending has no powers, validation, overwrite nomination (547ms)
+    ✔ ownership accept: new owner decrypts caps/spent/balance/global; guardian+auditors cleared; old owner cut off from new handles (1028ms)
+    ✔ guardian v11: freeze/freezeAll only (no guardian getter), frozen spend settles 0/false — cannot unfreeze, withdraw, set policy/cap, or manage roles (1652ms)
+    ✔ guardian: role separation, replacement and removal (480ms)
+
+  BlindGuard v8 hardening, v11 semantics
+    ✔ bound router: initiator/recipient/deadline/nonce enforced, legacy bypass reverts, stranger cannot pull (744ms)
+    ✔ updateCaps preserves spent; tightening does not re-arm budget (947ms)
+    ✔ global cap required + guardian preset at construction (v11: no guardian getter, proven by freeze power); period min 1h (365ms)
+    ✔ guardian freeze only active spender; owner pre-freeze still works; frozen spend settles 0/false (v11) (484ms)
+    ✔ auditor scoped without balance cannot decrypt vault balance, can decrypt caps (v11: no auditorIncludeBalance/auditorMeta getters) (432ms)
+    ✔ withdraw records lastWithdrawn actual (partial over-balance) (175ms)
+    ✔ factory v11: vaultsOfPage pagination + guardian creation, no VaultCreated/all-vault registry getters (136ms)
+
+  BlindGuard v9 hardening, v11 semantics
+    ✔ timelock: cap change/reset/updateCaps queue, early execute reverts, after delay applies, freeze stays instant (578ms)
+    ✔ timelock cancel clears queued actions (176ms)
+    ✔ probe cooldown rate-limits attempts incl. blocked probes (701ms)
+    ✔ revokeAuditorAndRotate: revoked auditor cannot read new caps/spent, owner can, old snapshot remains (538ms)
+    ✔ multisig owner v11: 2-of-3 accepts ownership and freezes (generic Activity only), 1 confirmation cannot execute, frozen spend settles 0/false (544ms)
+    ✔ scoped sharing: out-of-scope auditor without balance gets no caps of other spender (459ms)
+
+
+181 passing (181 nodejs)
+11 failing (11 nodejs)
+
+  1) BlindGuard (ERC-7984 settlement)
+       legit spend settles real ERC-7984 tokens; Butter drain moves zero:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0x3f1a42cf16a483dcd4b46dfae91bd71060d2ed5b2f000000000000007a690500","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","publicKey":"0x04caaaf87ff3d50a7f71c252bb31920f308ea42557e317299e269302f121d7a46013d1c0b9b94a20e5bd668ac2331709b092e2587bcbc907f822b45340e1239f60","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542811","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0x581953c1c343e6c7e29dae2442fe8fb20bbfe0535a1937dcf3b3d1506414dfc902dd7bd22f9bd1c1990835924dc00b0f34d22daea80fc004cf69694f9b7925fc1b)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptUint64 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:418:19)
+       at async TestContext.<anonymous> (test/BlindGuard.ts:81:18)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+  2) BlindGuard access control, ACL denials, proofs, events
+       non-owner cannot call setPolicy:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0xcbbbca076ea986ec8f6fe9e95140746743cdbe521f000000000000007a690500","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","publicKey":"0x04e708890375316a2743d526f77657c7e4031cfcf14a61a03dd41587a9b6a17d41d7718360be16ef953e8a921c41a6064a5659492753002b01a571133e90c41dd9","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542813","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0xa6d10d5f4ea26faa1efddd7fa95122f05f4f0b49086c39285437208c2edc600204551096730fedc3c150cc4359936c6ca19f38c831e7b58f2926d72362c5148b1c)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptUint64 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:418:19)
+       at async TestContext.<anonymous> (test/BlindGuardAccess.ts:104:20)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+  3) BlindGuard auditor selective disclosure
+       auditor decrypts granted caps/spent/balance, cannot move funds or manage:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0x1efb208da968cd0d9beb521208683dcb793e0a10f0000000000000007a690500","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65","publicKey":"0x04f1bacb862e1ccb9fa65db503b7eca8e66996b6ab5b8a5d4c78cdfbfdc24d5bcd46c51e4458de0b480213a2676152cb18c43228696ed8c837ee94295234d538e7","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542829","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0x15cb679fdb8b3095015f977b97821181201209fb0165d18608a8d4f1c2a470ff5afc11a31df953a93b27eae0f6516a1abdbafa41dcb81c4568920aed04e224801b)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptUint64 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:418:19)
+       at async TestContext.<anonymous> (test/BlindGuardAuditor.ts:59:18)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+  4) BlindGuard amount boundaries + invariants
+       one base unit (0.000001) passes and is accounted exactly:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0x3fd63d69c53b9b9c797c1b0d1edc86df58b74b12c1ff0000000000007a690000","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","publicKey":"0x044751e0afe506af007b2b776e11945393a76411c717858e59ceccf489da4e452c13eaa69d651ec7c89da3d757cdd6a50db14b63c5165e79ec9dcf963f5ca144c4","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542839","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0x31e6498f7b5bfc2711eaa3fb5ccfd89a0089c68247aa54aa15fa516b80ae8e637f217c038b71196c557f71f0a7598319854aef261f44a767e56e4400de4bc44a1b)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptBool (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:368:19)
+       at async TestContext.<anonymous> (test/BlindGuardBoundaries.ts:78:18)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+  5) BlindGuard edge cases + access control
+       exact per-tx cap passes; cap + 1 base unit blocked:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0xbd86e8e3d4aff2b5da3c77347f3909f9a4fd6eccacff0000000000007a690000","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","publicKey":"0x04bc213490051afea23162d42e87601225d0a1150a5f2fc3d75309c66074044a82917977274122494496965f4a478596af4158b930f17fe4875548d1ebb8a0443d","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542858","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0xac7e824e60367513d0b3049117147a9041989d11aed8827f9ff9e1e94807cc653393657ecf59b194911072cd789b0606b7c4830fa16ac47599862a05579d25321c)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptBool (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:368:19)
+       at async TestContext.<anonymous> (test/BlindGuardEdge.ts:61:18)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+  6) BlindGuard fuzz (seeded sequence vs plaintext model)
+       seed 20261227: 150 random ops vs plaintext model:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0xbef65c84966136dc59a8be38715370af4fcab9cc95ff0000000000007a690500","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","publicKey":"0x04f0080429c072b644f274bc93a3fad56fdc6c1b17336b1ed3488197295dc7843ab7605e89c35d56ab022a66b701a6a1a90a8ea011dece9019801af9e9bdf727fe","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542868","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0x5506558743dacbf506ce0dc8f82d686c6dada437aac110defab4cb68e78366675bc57e90abcfcd9ed0f03cc64420c8d4d836674e3993b4384ea86bd4ebb860cd1b)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptUint64 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:418:19)
+       at async checkSpent (test/BlindGuardFuzz.ts:139:21)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+  7) BlindGuard policy lifecycle + expiry
+       constructor rejects zero token; owner/token/MAX_AUDITORS/encrypted frozenAll defaults:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0xc4b932c5c8b321238c7cd6ca01d77e672967c3174cff0000000000007a690000","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","publicKey":"0x048ef4fc3a3c3fcc6fa99d7cccdaa34af8e349607c1972da5ec0c3d306a0ebbfc5689b900cd2706b6e2b35eeb7fefe0bfa479f7c58f3cd053797dfb32139da5a05","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542916","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0xa8c68b3ed116b18b7ada976ff29a1056cfab7dbae300279ee5e132d5ed4bf6dd05f39f9aa902bacdd6747ac5ae8041a1a4582a12b5aa3469a52ed1938404fc1c1c)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptBool (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:368:19)
+       at async TestContext.<anonymous> (test/BlindGuardLifecycle.ts:93:18)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+  8) BlindGuard mutation killers
+       expired auditor does not get fresh balance handle after owner withdraw:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0xef4371a67dce8d6970ea1f207aa8de6d90427e85e0ff0000000000007a690500","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65","publicKey":"0x0443629bd76aa60226286850a66703024f889ff39326f5f1fc440625821d2f74acc60bf8e774119e5b56c751015d6366b37317e4ab6b8a0c5556b765799f1f01f2","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542930","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0x1e50d00a87674f236f0de8dac053809d90b10d4ba9d4b84545980a42b924c40e1900587f0449188068527fa6c632cbaa9ee814c55955c1d3f87e892ce9e5f2db1c)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptUint64 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:418:19)
+       at async TestContext.<anonymous> (test/BlindGuardMutationKillers.ts:57:18)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+  9) BlindGuard phase-8 re-audit
+       fee token: spent counts gross vault debit, period cap holds:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0x4205d2a795ac0d2d79697bc692ad4933975aab6d78ff0000000000007a690500","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","publicKey":"0x0472d5b0fcf19b2242a26176d8fc6b1002631d2b6fc04def414824bdc8ae38c2556109b3bf7d4f68682204798ebf0a6227d369fa8de60d887c3df2dec5538147b0","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542931","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0x5705005edf32b51df04b7454d393be893c38d39db5ca7f6640de85e1c9489a7c7e16593be58b02a1fd28da73df41eb36999c402aa958409c3487d0ae807eacad1c)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptUint64 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:418:19)
+       at async TestContext.<anonymous> (test/BlindGuardPhase8.ts:60:18)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+  10) BlindGuard phase-9 audit fixes
+        P9-1 requestSpend with empty proof reusing lastTransferred handle reverts EmptyProof:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0xdc92ec63b4263a2348bf01639fab6cb9e7dc7f616dff0000000000007a690500","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","publicKey":"0x04f4e1382228333a085c9869f4f8ef2aafe391f2b340844bcf402d9977fcb80955c45b75812b3c2957e73acb52e1cf241be0f27c8dc02279df8a6dced360ba8aa3","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542934","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0x268824c3c652c8a143f286cea5b18e6a258dc85429a3b7372a435bd3fe4eaffa0683d3df76e0a95002d91d10b68e89cc8a8f6a9410b581c67353411c9fcf3cbe1c)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptUint64 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:418:19)
+       at async TestContext.<anonymous> (test/BlindGuardPhase9.ts:86:18)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+  11) BlindGuard v10 hardening, v11 semantics
+        timelock covers setPolicy and withdraw; freeze stays instant:
+
+   ContractFunctionExecutionError: The contract function "userDecryptV1" reverted with the following signature:
+   0xab433ef8
+   
+   Unable to decode signature "0xab433ef8" as it was not found on the provided ABI.
+   Make sure you are using the correct ABI and that the error exists on it.
+   You can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xab433ef8.
+    
+   Contract Call:
+     address:   0x901F8942346f7AB3a01F6D7613119Bca447Bb030
+     function:  userDecryptV1((bytes32 handle, address contractAddress)[], (address userAddress, bytes publicKey, address[] contractAddresses, uint256 startTimestamp, uint256 durationDays, bytes extraData), bytes signature)
+     args:                   ([{"handle":"0x6b1813c56c21b305fa020c866e1caa6c3a36272d42ff0000000000007a690000","contractAddress":"0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"}], {"userAddress":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","publicKey":"0x045b99089b593604a97e0e0a303938acf99070ac6bca8e1fe8edda7a7c38bd289362b46585e03bf7200475edcaccce2ed9a3a284451af12665c526e04f75e85dfe","contractAddresses":["0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"],"startTimestamp":"1798542945","durationDays":"365","extraData":"0x0207000000000000000000000000000000000000000000000000000000000000010800000000000000000000000000000000000000000000000000000000000001"}, 0x73dffaa58c10c3eea87265e525bbfb30522ea1535becc59c37fe5db2cbb5725d3175a4045862d928dba7fdf36c8843ba094df50700ff6e74807d83760a027f8b1b)
+   
+   Docs: https://viem.sh/docs/contract/decodeErrorResult
+   Details: VM Exception while processing transaction: reverted with FHEVM KMSVerifier custom error 'CleartextErrorStartTimestampInFuture'
+   Version: viem@2.55.19
+       at getContractError (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/utils/errors/getContractError.ts:82:10)
+       at readContract (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/viem/actions/public/readContract.ts:140:11)
+       at async runUserDecryptOnChain (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:138:16)
+       at async fetchUserDecryptV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecryptV1.ts:208:11)
+       at async Object.fetchUserDecrypt (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/modules/relayer/cleartext/fetchUserDecrypt.ts:14:12)
+       at async fetchKmsSigncryptedSharesV1 (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/fetchKmsSigncryptedSharesV1-p.ts:173:14)
+       at async decryptValuesFromPairs (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/sdk/core/kms/decryptValuesFromPairs.ts:59:28)
+       at async userDecryptOne (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/userDecrypt.ts:59:18)
+       at async FhevmClientHelpersImpl.decryptBool (/home/hatch/workspace/proactivity/blindguard-v11-2912/zama-hackquest/contracts/node_modules/@fhevm/hardhat-plugin-v3/src/internal/FhevmClientHelpers.ts:368:19)
+       at async TestContext.<anonymous> (test/BlindGuardV10.ts:45:18)
+   
+   Solidity stack trace:
+       <UnrecognizedContract>.<unknown> (0x6089d8d39d0808e6deaf322cfb7eecc2b197da0b)
+       <UnrecognizedContract>.<unknown> (0x901f8942346f7ab3a01f6d7613119bca447bb030)
+
+
+Saved html report to /home/hatch/workspace/proactivity/blindguard-v11-hoan-thien-2912/zama-hackquest/contracts/coverage/html
+╔════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                  Coverage Report                                                                   ║
+╚════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ File Coverage                                                                                                                                      ║
+╟──────────────────────────────────────────────┬────────┬─────────────┬──────────────────────────────────────────────────────────────────────────────╢
+║ File Path                                    │ Line % │ Statement % │ Uncovered Lines                                                              ║
+╟──────────────────────────────────────────────┼────────┼─────────────┼──────────────────────────────────────────────────────────────────────────────╢
+║ contracts/OwnerMultisig.sol                  │ 84.38  │ 87.50       │ 39, 42, 74-75, 83                                                            ║
+║ contracts/mocks/RevertingDecimalsERC7984.sol │ 100.00 │ 100.00      │ -                                                                            ║
+║ contracts/BlindGuard.sol                     │ 87.16  │ 88.35       │ 255, 323, 342, 462, 464, 490-492, 501-506, 574, 581, 598, 610-611, 623-639,… ║
+║ contracts/BlindGuardFactory.sol              │ 100.00 │ 100.00      │ -                                                                            ║
+║ contracts/BoundSpendRouter.sol               │ 100.00 │ 100.00      │ -                                                                            ║
+║ contracts/mocks/FeeERC7984.sol               │ 63.64  │ 64.71       │ 18-19, 21, 29, 32-33, 47, 50-51, 56-57, 60                                   ║
+║ contracts/mocks/MaliciousERC7984.sol         │ 80.00  │ 77.78       │ 42, 46, 54, 66, 70-71, 90, 94-95, 104-105, 109                               ║
+║ contracts/mocks/MockERC7984.sol              │ 68.75  │ 69.70       │ 23, 27, 35, 47, 51-52, 76-77, 86-87                                          ║
+║ contracts/mocks/PartialTransferERC7984.sol   │ 64.71  │ 65.71       │ 21-22, 24, 32, 35-36, 50, 53-54, 59-60, 63                                   ║
+║ contracts/mocks/WrongDecimalsERC7984.sol     │ 6.06   │ 6.06        │ 17-18, 20, 25, 28, 31-32, 35-38, 41, 46, 49-50, 55-56, 59-72                 ║
+║ contracts/mocks/Phase9Mocks.sol              │ 100.00 │ 100.00      │ -                                                                            ║
+╟──────────────────────────────────────────────┼────────┼─────────────┼──────────────────────────────────────────────────────────────────────────────╢
+║ Total                                        │ 81.16  │ 82.80       │                                                                              ║
+╚══════════════════════════════════════════════╧════════╧═════════════╧══════════════════════════════════════════════════════════════════════════════╝
+
+
+Test run failed
