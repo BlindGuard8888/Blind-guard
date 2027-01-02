@@ -1,5 +1,5 @@
 // Judge mode: no wallet, no coins, no signatures.
-// Replays a real BlindGuard v12 lifecycle and re-verifies every step
+// Replays a real BlindGuard lifecycle (v12 base + v14 silent duress) and re-verifies every step
 // live against BSC testnet (chain 97) public RPC. It sends NO new
 // transactions: receipts are fetched and checked in the browser, so a
 // judge can click through in under a minute and open any step on
@@ -18,7 +18,7 @@ const EXPLORER = 'https://testnet.bscscan.com';
 const STEPS = [
   {
     id: 'create',
-    title: 'Create a fresh vault through the v12 factory',
+    title: 'Historical: create a fresh vault through the v12 factory',
     hash: '0x4c8088b4df51ba5ed4ef0c2f9cb2893c53d93493d4fbe95b5ab44e22c3994ad7',
     note: 'Vault 0x65fC7D1E9fB0C18D7959f2f78e5f0174410c677D, policy set encrypted ($50/tx, $120/period, $200 global) before any funds moved in.',
   },
@@ -51,6 +51,24 @@ const STEPS = [
     title: 'Enable timelock 3600s, then queue the unfreeze',
     hash: '0x101705e9e6340bb3bbe57d0ac7d039a467aed51a561f3d853a1b6b5269e87a3b',
     note: 'Sensitive actions (unfreeze, grant auditor, change guardian/owner) must queue and wait. Queue tx: 0x24483010899a9507e433659a61fbbbca4358453c26fba564559e12f91548aa58',
+  },
+  {
+    id: 'duress-normal',
+    title: 'Silent duress v14: normal code $40 — passes',
+    hash: '0x114a9bb116b9d87b14f0ec5841dc098ffcd283f872993118969631830bcf6087',
+    note: 'Direct v14 vault 0xffa0ea96500e6b51ead2e5c7a5e3927aee100362. Same wallet, same spend function, encrypted normal code.',
+  },
+  {
+    id: 'duress',
+    title: 'Silent duress v14: forced $900 — only $40 decoy settles',
+    hash: '0xd35cbd0345b83fa6f3916022db19c048515593b95757a16553155be996679c21',
+    note: 'Encrypted duress code: only the $40 total decoy budget settles, main funds auto sealed-freeze, encrypted guardian alert increments. Guardian and owner decrypted alert counter 1.',
+  },
+  {
+    id: 'duress-after',
+    title: 'Silent duress v14: next normal $10 — blocked at $0',
+    hash: '0x9831b2ff6a97b25ed09cb2e520bdbce0442f15132cce6cae8cddcc2e7cf1da48',
+    note: 'Main funds stay sealed-frozen after duress until the owner unfreezes.',
   },
 ] as const;
 

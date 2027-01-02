@@ -2,7 +2,11 @@
 // The browser generates throwaway owner/spender/auditor wallets, a capped
 // testnet-only sponsor pays their gas, and the page sends REAL BSC-testnet
 // (chain 97) transactions: create vault -> encrypted policy -> shield ->
-// $40 passes -> $900 blocked at $0 -> freeze -> auditor -> timelock.
+// $40 passes -> $900 blocked at $0 -> freeze -> auditor -> timelock ->
+// live re-check of the recorded v14 silent-duress vault and receipts.
+// A fresh v14 vault cannot be factory-created safely: the v13 factory
+// is unchanged and a factory embedding the 24,488-byte v14 vault would
+// exceed EIP-170, so duress is verified against the direct v14 vault.
 // Every step links its live BscScan receipt. If the sponsor is empty the
 // replay verifier (judge.ts) still works. Sponsor holds valueless tBNB
 // only, is capped, and must never receive real funds.
@@ -245,6 +249,28 @@ async function runReal() {
     await send(ow, owner, 'Enable timelock 3600s', {
       address: vault, abi: blindGuardAbi, functionName: 'enableTimelock', args: [3600n],
     });
+    // 8. Silent duress v14 — live on-chain re-verification of the direct
+    // v14 vault (factory remains v13; see header note).
+    const V14_VAULT = '0xffa0ea96500e6b51ead2e5c7a5e3927aee100362' as Address;
+    const V14_ROUTER = '0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9' as Address;
+    const [v14Code, v14RouterCode] = await Promise.all([
+      pub.getCode({ address: V14_VAULT }), pub.getCode({ address: V14_ROUTER }),
+    ]);
+    if (!v14Code || v14Code === '0x' || !v14RouterCode || v14RouterCode === '0x') {
+      throw new Error('v14 silent-duress vault/router code not found on BSC testnet.');
+    }
+    log(`<b>Silent duress v14 live check:</b> vault ${addrLink(V14_VAULT)} ` +
+      `(${(v14Code.length - 2) / 2} bytes) · router ${addrLink(V14_ROUTER)} ` +
+      `(${(v14RouterCode.length - 2) / 2} bytes) — code present on chain 97 now.`, 'good');
+    for (const [label, hash] of [
+      ['v14 normal code $40 passed', '0x114a9bb116b9d87b14f0ec5841dc098ffcd283f872993118969631830bcf6087'],
+      ['v14 duress code: forced $900 settled only $40 decoy + auto sealed-freeze + encrypted guardian alert', '0xd35cbd0345b83fa6f3916022db19c048515593b95757a16553155be996679c21'],
+      ['v14 next normal $10 blocked at $0 after duress', '0x9831b2ff6a97b25ed09cb2e520bdbce0442f15132cce6cae8cddcc2e7cf1da48'],
+    ] as const) {
+      const r = await pub.getTransactionReceipt({ hash: hash as Hex });
+      if (r.status !== 'success') throw new Error(`${label} receipt not successful: ${hash}`);
+      log(`<b>${label}</b> — re-verified live, block ${r.blockNumber}, gas ${r.gasUsed}, ${r.logs.length} logs · ${txLink(hash)}`, 'good');
+    }
     const secs = Math.round((Date.now() - t0) / 1000);
     log(`<b>Done in ${secs}s.</b> You just ran a full BlindGuard lifecycle with real transactions — ` +
       `vault ${addrLink(vault)}. Switch Owner / Attacker / Auditor views above to see who can decrypt what. ` +
