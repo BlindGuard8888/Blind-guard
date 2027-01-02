@@ -8,7 +8,9 @@ Deadline: 23:59 UTC, 15 Jan 2027 (Zama track, BNB Privacy Hackathon on HackQuest
 - [x] Tests: 224 contract + 96 frontend passing. Verbatim logs: `evidence/test-output-v14.txt`, `evidence/frontend-test-output-v14.txt`. Coverage re-measured on v14: 89.11% line / 89.65% statement BlindGuard.sol (all-files 83.37% / 84.74%; coverage run 185/224 passing, 39 KMS mock decrypt clock-skew failures under instrumentation, normal v14 suite 224/224; historical v11 coverage 87.16% / 88.35%) (`evidence/coverage.txt`, full log `evidence/coverage-v14-run.log`).
 - [x] Public GitHub: https://github.com/BlindGuard8888/Blind-guard
 - [x] Hosted demo: https://blindguard8888.github.io/Blind-guard/ (JUDGE MODE runs real BSC-testnet transactions, no wallet or test BNB needed)
-- [x] X post with video: https://x.com/NgocNguyen58882/status/2137993441003118846
+- [x] Video (YouTube): https://youtu.be/84OdVz70C7U
+- [x] X post v14 Silent Duress: https://x.com/ngocnguyen58882/status/2139345738912178358
+- [x] X post with video (v12 historical): https://x.com/NgocNguyen58882/status/2137993441003118846
 
 ## Owner actions before final submission
 - [ ] Confirm the HackQuest project fields point at v14 (vault above), the demo and GitHub links above, and the current X post.

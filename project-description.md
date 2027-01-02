@@ -33,7 +33,9 @@ Everything below this heading is historical context, not the current submission,
 **Current contract v14 Silent Duress (BSC testnet, chain 97; router 0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9; factory unchanged v13 0xa49ad0b1289da7dfa26633ebb41e2bd4a7523542; Sourcify match vault 65125372 / router 65125388; historical v12 set Sourcify exact_match + BscScan verified, evidence `evidence/bscscan-v12-verification.md`):** 0xffa0ea96500e6b51ead2e5c7a5e3927aee100362 (https://testnet.bscscan.com/address/0xffa0ea96500e6b51ead2e5c7a5e3927aee100362)
 **Token:** ERC-7984 cUSDCMock `0xbD875FBC6048461f703691793049Da082CeF9e78` (BSC testnet, chain 97)
 **Historical v12 video:** https://x.com/NgocNguyen58882/status/2137993441003118846 — v14 demo/presentation videos are recorded next against this frozen v14 web build.
-**X post:** https://x.com/NgocNguyen58882/status/2137993441003118846
+**Video (YouTube):** https://youtu.be/84OdVz70C7U
+
+**X post (v14 Silent Duress):** https://x.com/ngocnguyen58882/status/2139345738912178358
 
 **Version note:** v14 is the submission version (vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362`, router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13; 224 contract + 96 frontend tests). v12 below is a historical milestone (factory 0x11c5fabe3f31b3549d8a90a857c90986b712f096), owner = OwnerMultisig 2-of-3 sample `0xb8caace47a92247ed1f7eb9e779fdbcdbbd4907c`. Historical v11/v10/v9/v8/v7/v6 in deployment records; historical v6: `0x13bbf3e0fe1b4f698f988abf4fe8b94514d5fd28`.
 

@@ -8,7 +8,9 @@
 ## Links
 - Demo (JUDGE MODE, real BSC-testnet transactions, no wallet or test BNB needed): https://blindguard8888.github.io/Blind-guard/
 - GitHub (public): https://github.com/BlindGuard8888/Blind-guard
-- X post with video: https://x.com/NgocNguyen58882/status/2137993441003118846
+- Video (YouTube): https://youtu.be/84OdVz70C7U
+- X post v14 Silent Duress: https://x.com/ngocnguyen58882/status/2139345738912178358
+- X post with video (v12 historical): https://x.com/NgocNguyen58882/status/2137993441003118846
 - HackQuest: https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon (Zama track)
 
 ## Contracts (BSC testnet 97)

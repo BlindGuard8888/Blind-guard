@@ -4,7 +4,7 @@
 
 
 Short deck, 8 slides. Export to PDF/PPTX or paste into Google Slides.
-Submission version **v14** vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362` (router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13; 224 contract + 96 frontend tests). Demo: https://blindguard8888.github.io/Blind-guard/ · GitHub: https://github.com/BlindGuard8888/Blind-guard · X: https://x.com/NgocNguyen58882/status/2137993441003118846. Historical v12/v11/v10/v9/v5/v4 in repo evidence.
+Submission version **v14** vault `0xffa0ea96500e6b51ead2e5c7a5e3927aee100362` (router `0x7d28a953030d41a8deb35e25e0ca57adfa3f61a9`, factory unchanged v13; 224 contract + 96 frontend tests). Demo: https://blindguard8888.github.io/Blind-guard/ · GitHub: https://github.com/BlindGuard8888/Blind-guard · Video: https://youtu.be/84OdVz70C7U · X v14: https://x.com/ngocnguyen58882/status/2139345738912178358. Historical v12/v11/v10/v9/v5/v4 in repo evidence.
 
 ---
 
@@ -66,7 +66,7 @@ Remove encryption and the product collapses into a readable public allowance. Ol
 - ✅ $40 pull to whitelisted spender settles real cUSDCMock (swap execution outside BlindGuard; v12 smoke, gasUsed 1,861,306) — tx 0xc1b39836c3e180b53dcad267b82575b50fb51181339d3abc6de973c5e883f31a
 - ⛔ $900 Butter-style drain blocked, 0 moved (v12 smoke, gasUsed 1,784,605) — tx 0x50ffbed300d6a396f88c6ca3690058cadae52dd1737c662dcec39f713dc29605
 - ⛔ Frozen $10 blocked, 0 moved, generic Activity event (v12 smoke, gasUsed 1,784,605) — tx 0x11da54c10bf44e059dacfa71652814db86c9778897762acdde38eb0e772f8109
-- Demo: https://blindguard8888.github.io/Blind-guard/ · Code: https://github.com/BlindGuard8888/Blind-guard · Video/X: https://x.com/NgocNguyen58882/status/2137993441003118846
+- Demo: https://blindguard8888.github.io/Blind-guard/ · Code: https://github.com/BlindGuard8888/Blind-guard · Video: https://youtu.be/84OdVz70C7U · X v14: https://x.com/ngocnguyen58882/status/2139345738912178358
 - 224 contract + 96 frontend tests pass on v14 · coverage 89.11% line / 89.65% statement BlindGuard.sol re-measured on v14 (historical v11: 87.16% / 88.35%) · 1,200-op v11 long fuzz (seed 900011, 0 violations) + 18,600 historical pre-v6 fuzz ops, 0 violations · v11 targeted mutation 5/5 killed + historical pre-v6 mutation 20/20 (fuzz/mutation not re-run for v12) · historical v12 set, Sourcify exact_match all 4 (historical v11/v10/v9/v6/v5/v4) · auditor grant/decrypt/revoke proof onchain (v6)
 
 ## 7. Why it matters

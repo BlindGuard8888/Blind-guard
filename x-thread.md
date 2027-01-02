@@ -1,8 +1,11 @@
-# BlindGuard — published X post (v12 historical) + v14 Silent Duress update draft
+# BlindGuard — published X posts (v14 Silent Duress current + v12 historical)
 
-> The published post below is the historical v12 post. The v14 Silent Duress update draft at the end of this file has not been posted yet.
+> Current v14 Silent Duress X post: https://x.com/ngocnguyen58882/status/2139345738912178358
+> Video (YouTube): https://youtu.be/84OdVz70C7U
+> The thread below is the historical v12 post. The v14 update text at the end of this file is the published v14 update.
 
-Published: https://x.com/NgocNguyen58882/status/2137993441003118846
+Published v14: https://x.com/ngocnguyen58882/status/2139345738912178358
+Published v12 (historical, video): https://x.com/NgocNguyen58882/status/2137993441003118846
 
 The published post carries the final video directly on X: 174.5 seconds (2:55), real web interface driving real BSC testnet 97 transactions, 16 successful transactions. Video file: `evidence/blindguard-v12-web-live-demo.mp4`.
 
@@ -36,7 +39,7 @@ Video: https://x.com/NgocNguyen58882/status/2137993441003118846
 
 ---
 
-## v14 Silent Duress update draft (not yet posted)
+## v14 Silent Duress update (published: https://x.com/ngocnguyen58882/status/2139345738912178358)
 
 1/ BlindGuard v14 adds Silent Duress: the same wallet, the same spend function, two encrypted codes. A normal code spends normally. A duress code settles only a small decoy, auto-freezes the main funds, and alerts the guardian — all encrypted. @zama FHE, BSC testnet. #ZamaDeveloperProgram
 
