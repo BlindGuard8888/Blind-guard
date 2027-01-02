@@ -389,8 +389,7 @@ Real-wallet click-through remains a user-only step.
    (no browser harness in repo) — stated, not claimed.
 5. **Link check:** `evidence/link-check.md` — 32 unique URLs, 0 dead
    (BscScan bot-blocks curl but the scoped v2/v3 25 tx + 2 addresses verified via RPC; v4 recorded separately, historical v5;
-   Sourcify match confirmed). Demo/GitHub/video placeholders remain
-   in the HackQuest form by the owner.
+   Sourcify match confirmed). Demo/GitHub/video links are entered by the owner in the HackQuest form.
 6. **Mainnet path (not mainnet-ready as-is):** `evidence/mainnet-readiness.md` — logic is chain-portable (ZamaMultiChainConfig routes chain 56), but mainnet needs a **new deployment** (token address immutable in constructor; 6-decimals token required), a production wrapper/SDK and an independent audit. Ecosystem is not live: no public BSC-mainnet ERC-7984 wrapper/registry yet, SDK has no bsc preset. No mainnet deploy attempted.
 
 Final counts (phase 8): **136 contract tests (128 + 8 phase-8), coverage 87.16% line / 88.35% statement BlindGuard.sol re-measured on v11 (coverage run 181/192 passing; 11 KMS decrypt clock-skew failures, normal suite 192/192); 38/38 frontend tests; frontend build green; historical v5 `0x8f0fe980d5b2f08317a40b26d873776f83f753ad`, Sourcify exact_match creation+runtime, matchId 63876518).**

@@ -3,7 +3,7 @@
 > **$40 passes, $900 is blocked at $0 — and outsiders cannot see the limit.**
 
 **▶ Live demo (one click, REAL transactions, no wallet, no coins): https://blindguard8888.github.io/Blind-guard/**
-· [Video demo (2:55, 174.5s)](evidence/blindguard-v12-web-live-demo.mp4)
+· [Video demo (2:55, 174.5s, v12 historical)](evidence/blindguard-v12-web-live-demo.mp4)
 · [X post with video](https://x.com/NgocNguyen58882/status/2137993441003118846)
 · [HackQuest — BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon)
 · [Vault v14 on BscScan](https://testnet.bscscan.com/address/0xffa0ea96500e6b51ead2e5c7a5e3927aee100362)
