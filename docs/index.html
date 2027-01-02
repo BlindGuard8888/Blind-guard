@@ -81,7 +81,7 @@
   <div class="stats">
     <div class="stat"><b>0</b><span>policy numbers publicly decrypted</span></div>
     <div class="stat"><b>$900 → $0</b><span>drain blocked, zero moved</span></div>
-    <div class="stat"><b>202 + 96</b><span>contract + frontend tests passing</span></div>
+    <div class="stat"><b>224 + 96</b><span>contract + frontend tests passing</span></div>
     <div class="stat"><b>4 / 4</b><span>contracts Sourcify exact_match + BscScan verified</span></div>
     <div class="stat"><b>16 tx</b><span>real lifecycle, every receipt linked</span></div>
   </div>
@@ -120,6 +120,8 @@
       <li><b>Timelock 3600s</b><span>Sensitive changes queue first and execute only after the delay.</span></li>
       <li><b>Verify everything</b><span>Every step links its BscScan receipt; source is Sourcify exact_match.</span></li>
     </ol>
+    <p class="keyline"><b>Click to run a full demo with a temporary wallet. No MetaMask or test BNB needed.</b></p>
+    <ul class="points"><li><b>Silent Duress, in short:</b> forced spend $900 → only the $40 decoy moves → main funds auto sealed-freeze, guardian alert stays encrypted.</li></ul>
     <div class="btns">
       <button id="judgeRealBtn"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span> Run REAL lifecycle — no wallet, no coins</button>
       <button id="judgeRunBtn">Verify recorded lifecycle</button>
@@ -136,7 +138,8 @@
     <ul class="points"><li>A router bug drained ~$3.2–4.3M through <b>standing unlimited approvals</b>.</li><li>Victims signed nothing new.</li><li>A public limit does not fix it — attackers read it and drain just under it.</li><li>BlindGuard keeps the limit itself <b>encrypted</b>.</li></ul>
   </section>
   <section class="card" id="how">
-    <div class="sec-head"><span class="sec-no">04</span><div><h2>How BlindGuard works — in 30 seconds</h2></div></div>
+    <div class="sec-head"><span class="sec-no">04</span><div><h2>How BlindGuard works — in 30 seconds</h2>
+    <p class="muted">The spending limit stays encrypted on-chain. The contract checks the request against the encrypted limit without ever seeing the real number. If the request is over the limit, it transfers exactly 0. Outsiders only see that the transaction was blocked.</p></div></div>
     <div class="steps">
       <div class="step"><span class="step-no">1</span><h3>Policy is encrypted</h3><p>Caps, spent, balance: all FHE ciphertexts. Nobody can read them — not even to probe them.</p></div>
       <div class="step"><span class="step-no">2</span><h3>Contract checks ciphertext</h3><p>Encrypted amount vs encrypted caps, compared homomorphically. No decryption. No oracle. No trusted server.</p></div>
@@ -163,7 +166,16 @@
       <div class="proof"><b>Video demo (2:55)</b><p>Real web UI driving real testnet transactions: create → policy → shield → $40 passes → $900 blocked at $0 → freeze → auditor → timelock. <a href="https://github.com/BlindGuard8888/Blind-guard/blob/main/evidence/blindguard-v12-web-live-demo.mp4">Watch on GitHub</a></p></div>
       <div class="proof"><b>Source &amp; docs</b><p><a href="https://github.com/BlindGuard8888/Blind-guard">GitHub repository</a> — contracts, frontend, evidence, security review and submission pack. Built for the <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">BNB Privacy Hackathon</a> (Zama track).</p></div>
     </div>
-    <h3>Honest limits — stated up front</h3>
+    <h3>Honest Limits — stated up front</h3>
+    <p class="muted">BlindGuard hides the spending limit, the reason for blocking, and the freeze schedule.</p>
+    <p class="muted"><b>What remains public:</b></p>
+    <ul class="limits">
+      <li>Wallet addresses involved</li>
+      <li>Transaction timing</li>
+      <li>The fact that a transaction happened</li>
+      <li>Token transfer events</li>
+    </ul>
+    <p class="keyline">This is <b>metadata-minimized confidentiality, not full anonymity</b>.</p>
     <ul class="limits">
       <li>BlindGuard protects funds <b>inside the vault</b>. Approvals already granted to other contracts must still be revoked separately.</li>
       <li>Metadata is reduced, not erased: wallet relationships, timing and token transfer events remain visible. This is confidentiality of amounts and policy — not anonymity.</li>
